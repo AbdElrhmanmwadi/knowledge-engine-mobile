@@ -1,4 +1,4 @@
-package com.example.knowledge_engine_mobile
+package com.abdwadi.knowledgeengine
 
 import io.flutter.embedding.android.FlutterActivity
 

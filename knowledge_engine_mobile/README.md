@@ -27,7 +27,7 @@ flutter test
 
 ## Release (Android)
 
-1. Set your own `applicationId` in `android/app/build.gradle.kts`.
+1. The application id is `com.abdwadi.knowledgeengine`; it cannot change after publishing.
 2. Create a keystore and `android/key.properties` (both git-ignored; back them up safely):
 
    ```properties
