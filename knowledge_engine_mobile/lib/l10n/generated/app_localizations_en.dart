@@ -249,6 +249,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String get projectReadySubtitle => 'Pick what you want to do next.';
 
   @override
+  String get voiceHeroTitle => 'Speak with your\nknowledge';
+
+  @override
+  String get voiceHeroSubtitle =>
+      'Transcribe recordings · voice chat · hear answers';
+
+  @override
   String get voiceTitle => 'Voice Studio';
 
   @override

@@ -10,7 +10,7 @@ class SectionLabel extends StatelessWidget {
     return Text(
       label.toUpperCase(),
       style:  TextStyle(
-        color: const Color(0xFF8891B0),
+        color: Theme.of(context).colorScheme.onSurface.withValues(alpha: 0.6),
         fontSize: 11.sp,
         fontWeight: FontWeight.w700,
         letterSpacing: 1.4,

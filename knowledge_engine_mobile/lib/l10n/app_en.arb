@@ -115,6 +115,8 @@
   "projectReadyTitle": "Your project\nis ready",
   "projectReadySubtitle": "Pick what you want to do next.",
 
+  "voiceHeroTitle": "Speak with your\nknowledge",
+  "voiceHeroSubtitle": "Transcribe recordings · voice chat · hear answers",
   "voiceTitle": "Voice Studio",
   "micAccessOff": "Microphone access is off. Enable it in system settings.",
   "audioSource": "Audio Source",

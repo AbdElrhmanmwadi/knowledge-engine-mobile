@@ -16,6 +16,7 @@ import 'package:knowledge_engine_mobile/app.dart';
 import 'package:knowledge_engine_mobile/core/config/constants.dart';
 import 'package:knowledge_engine_mobile/core/network/dio_client.dart';
 import 'package:knowledge_engine_mobile/core/onboarding/onboarding_provider.dart';
+import 'package:knowledge_engine_mobile/core/theme/app_theme.dart';
 import 'package:knowledge_engine_mobile/core/theme/theme_controller.dart';
 import 'package:knowledge_engine_mobile/features/agent/presentation/providers/agent_provider.dart';
 import 'package:knowledge_engine_mobile/features/auth/presentation/pages/login_page.dart';
@@ -26,6 +27,7 @@ import 'package:knowledge_engine_mobile/features/projects/presentation/pages/pro
 import 'package:knowledge_engine_mobile/features/projects/presentation/providers/projects_notifier.dart';
 import 'package:knowledge_engine_mobile/features/projects/presentation/providers/recent_projects_provider.dart';
 import 'package:knowledge_engine_mobile/features/rag/data/repositories/search_repository.dart';
+import 'package:knowledge_engine_mobile/features/voice/presentation/pages/voice_page.dart';
 import 'package:knowledge_engine_mobile/l10n/generated/app_localizations.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -225,6 +227,44 @@ void main() {
       }
     }
   });
+
+  for (final (name, theme) in [
+    ('light', AppTheme.lightTheme),
+    ('dark', AppTheme.darkTheme),
+  ]) {
+    testWidgets('voice page text is readable in the $name theme', (tester) async {
+      late ThemeData data;
+      await tester.pumpWidget(
+        ScreenUtilInit(
+          designSize: const Size(375, 812),
+          builder: (_, _) => ProviderScope(
+            child: MaterialApp(
+              theme: data = theme(),
+              localizationsDelegates: AppLocalizations.localizationsDelegates,
+              supportedLocales: AppLocalizations.supportedLocales,
+              home: const VoicePage(projectId: 1),
+            ),
+          ),
+        ),
+      );
+      await tester.pump(const Duration(milliseconds: 100));
+      double contrast(Color a, Color b) {
+        final x = a.computeLuminance() + 0.05, y = b.computeLuminance() + 0.05;
+        return x > y ? x / y : y / x;
+      }
+
+      for (final (text, background) in [
+        ('Tap to record', data.cardColor),
+        ('Speak with your\nknowledge', data.scaffoldBackgroundColor),
+      ]) {
+        final color = tester.widget<Text>(find.text(text)).style!.color!;
+        expect(contrast(color, background), greaterThan(4.5), reason: text);
+      }
+      // Dispose the page and let its providers' last timers run.
+      await tester.pumpWidget(const SizedBox());
+      await tester.pump(const Duration(seconds: 1));
+    });
+  }
 
   testWidgets('a theme change keeps the page and sign-out leads to login', (
     tester,

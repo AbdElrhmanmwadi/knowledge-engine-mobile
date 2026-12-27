@@ -69,7 +69,7 @@ class OutputCard extends StatelessWidget {
               style: TextStyle(
                 color: isEmpty
                     ? textSecondary.withValues(alpha: 0.5)
-                    : const Color(0xFFF0F2FF),
+                    : Theme.of(context).colorScheme.onSurface,
                 fontSize: 14.sp,
                 height: 1.6,
                 fontStyle: isEmpty ? FontStyle.italic : FontStyle.normal,

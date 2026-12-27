@@ -73,9 +73,9 @@ class _VoicePageState extends ConsumerState<VoicePage>
     const accent = AppTheme.accentColor;
     const teal = AppTheme.voiceColor;
     final accentSoft = accent.withValues(alpha: 0.08);
-    const card = AppTheme.surfaceColor;
-    const textPrimary = AppTheme.textPrimary;
-    const textSecondary = AppTheme.textSecondary;
+    final card = theme.cardColor;
+    final textPrimary = theme.colorScheme.onSurface;
+    final textSecondary = textPrimary.withValues(alpha: 0.7);
     const error = AppTheme.errorColor;
     const warning = AppTheme.warningColor;
 

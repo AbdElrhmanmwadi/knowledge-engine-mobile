@@ -152,7 +152,7 @@ class _SearchResultCard extends StatelessWidget {
                 child: RichText(
                   text: TextSpan(
                     style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                          color: AppTheme.textPrimary,
+                          color: Theme.of(context).colorScheme.onSurface,
                         ),
                     children: [
                       TextSpan(

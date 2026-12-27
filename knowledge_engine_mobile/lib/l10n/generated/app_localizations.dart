@@ -542,6 +542,18 @@ abstract class AppLocalizations {
   /// **'Pick what you want to do next.'**
   String get projectReadySubtitle;
 
+  /// No description provided for @voiceHeroTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Speak with your\nknowledge'**
+  String get voiceHeroTitle;
+
+  /// No description provided for @voiceHeroSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Transcribe recordings · voice chat · hear answers'**
+  String get voiceHeroSubtitle;
+
   /// No description provided for @voiceTitle.
   ///
   /// In en, this message translates to:

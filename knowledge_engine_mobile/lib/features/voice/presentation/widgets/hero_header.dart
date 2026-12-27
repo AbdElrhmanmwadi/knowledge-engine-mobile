@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
+import '../../../../l10n/l10n.dart';
+
 import 'wave_painter.dart';
 
 class HeroHeader extends StatelessWidget {
@@ -37,7 +39,7 @@ class HeroHeader extends StatelessWidget {
               begin: Alignment.topLeft,
               end: Alignment.bottomRight,
               colors: [
-                const Color(0xFF0D0F14),
+                Theme.of(context).scaffoldBackgroundColor,
                 accentSoft.withValues(alpha: 0.35),
                 teal.withValues(alpha: 0.12),
               ],
@@ -116,22 +118,22 @@ class HeroHeader extends StatelessWidget {
               ),
               SizedBox(height: 10.h),
                Text(
-                'Speak with your\nknowledge',
+                context.l10n.voiceHeroTitle,
                 style: TextStyle(
                   fontFamily: 'Georgia',
                   fontSize: 26.sp,
                   fontWeight: FontWeight.w700,
-                  color: const Color(0xFFF0F2FF),
+                  color: Theme.of(context).colorScheme.onSurface,
                   height: 1.2,
                   letterSpacing: -0.3,
                 ),
               ),
               SizedBox(height: 6.h),
               Text(
-                'Transcribe recordings · voice chat · hear answers',
+                context.l10n.voiceHeroSubtitle,
                 style: TextStyle(
                   fontSize: 13.sp,
-                  color: const Color(0xFFF0F2FF).withValues(alpha: 0.55),
+                  color: Theme.of(context).colorScheme.onSurface.withValues(alpha: 0.55),
                   letterSpacing: 0.1,
                 ),
               ),

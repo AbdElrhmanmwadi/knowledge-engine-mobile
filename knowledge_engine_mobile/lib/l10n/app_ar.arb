@@ -115,6 +115,8 @@
   "projectReadyTitle": "مشروعك\nجاهز",
   "projectReadySubtitle": "اختر ما تريد فعله بعد.",
 
+  "voiceHeroTitle": "تحدّث مع\nمعرفتك",
+  "voiceHeroSubtitle": "فرّغ التسجيلات · دردش صوتياً · استمع للإجابات",
   "voiceTitle": "استوديو الصوت",
   "micAccessOff": "إمكانية استخدام الميكروفون متوقفة. فعّلها في إعدادات النظام.",
   "audioSource": "مصدر الصوت",

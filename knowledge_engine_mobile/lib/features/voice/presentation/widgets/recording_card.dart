@@ -103,7 +103,7 @@ class RecordingCard extends StatelessWidget {
                     Text(
                       isRecording ? context.l10n.recording : context.l10n.tapToRecord,
                       style: TextStyle(
-                        color: isRecording ? error : const Color(0xFFF0F2FF),
+                        color: isRecording ? error : Theme.of(context).colorScheme.onSurface,
                         fontWeight: FontWeight.w600,
                         fontSize: 15.sp,
                       ),

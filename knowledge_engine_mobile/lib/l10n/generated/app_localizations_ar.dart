@@ -249,6 +249,13 @@ class AppLocalizationsAr extends AppLocalizations {
   String get projectReadySubtitle => 'اختر ما تريد فعله بعد.';
 
   @override
+  String get voiceHeroTitle => 'تحدّث مع\nمعرفتك';
+
+  @override
+  String get voiceHeroSubtitle =>
+      'فرّغ التسجيلات · دردش صوتياً · استمع للإجابات';
+
+  @override
   String get voiceTitle => 'استوديو الصوت';
 
   @override
