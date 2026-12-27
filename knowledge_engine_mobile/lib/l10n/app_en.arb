@@ -366,5 +366,9 @@
   "feedbackNotHelpful": "Not helpful",
   "feedbackCommentHint": "What went wrong? (optional)",
   "feedbackSend": "Send",
-  "feedbackError": "Couldn’t submit feedback. Please try again."
+  "feedbackError": "Couldn’t submit feedback. Please try again.",
+
+  "newProject": "New project",
+  "continueWithGoogle": "Continue with Google",
+  "googleSignInFailed": "Google sign-in failed. Please try again."
 }

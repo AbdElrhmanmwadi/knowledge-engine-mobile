@@ -4,6 +4,7 @@ import 'dart:math';
 import 'package:dio/dio.dart';
 
 import '../utils/app_logger.dart';
+import 'request_replay.dart';
 
 /// Retries transient failures (network drops, timeouts, gateway 5xx) with
 /// exponential backoff and jitter, so a brief connectivity blip doesn't surface
@@ -65,7 +66,9 @@ class RetryInterceptor extends Interceptor {
     }
 
     try {
-      final response = await _dioProvider().fetch<dynamic>(options);
+      final response = await _dioProvider().fetch<dynamic>(
+        prepareForReplay(options),
+      );
       handler.resolve(response);
     } on DioException catch (e) {
       handler.next(e);

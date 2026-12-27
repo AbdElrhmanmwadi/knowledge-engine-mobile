@@ -13,8 +13,8 @@ void main() {
     // Build the router directly so the test does not depend on secure-storage
     // platform channels during session restore.
     final router = createRouter(
-      hasSeenOnboarding: true,
-      authStatus: AuthStatus.unauthenticated,
+      hasSeenOnboarding: () => true,
+      authStatus: () => AuthStatus.unauthenticated,
     );
 
     await tester.pumpWidget(

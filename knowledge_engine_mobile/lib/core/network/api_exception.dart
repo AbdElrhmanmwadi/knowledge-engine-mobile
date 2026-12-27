@@ -27,23 +27,15 @@ class ApiException implements Exception {
 
     // Try to extract error message from response
     if (responseData is Map<String, dynamic>) {
-      // Check for 'message' field
-      if (responseData.containsKey('message')) {
-        message = responseData['message'] as String;
-      }
-      // Check for 'error' field
-      else if (responseData.containsKey('error')) {
-        message = responseData['error'] as String;
-      }
-      // Check for 'detail' field
-      else if (responseData.containsKey('detail')) {
-        message = responseData['detail'] as String;
+      for (final key in const ['message', 'error', 'detail']) {
+        final text = _readMessage(responseData[key]);
+        if (text != null) {
+          message = text;
+          break;
+        }
       }
 
-      // Try to get error code
-      if (responseData.containsKey('code')) {
-        code = responseData['code'] as String;
-      }
+      code = responseData['code']?.toString();
     } else if (responseData is String) {
       message = responseData;
     }
@@ -54,6 +46,22 @@ class ApiException implements Exception {
       originalException: originalException,
       stackTrace: stackTrace,
     );
+  }
+
+  /// Reads an error description. FastAPI sends `detail` as a plain string for
+  /// most errors but as a list of `{loc, msg, type}` for validation errors (422).
+  static String? _readMessage(dynamic value) {
+    if (value is String) {
+      return value.trim().isEmpty ? null : value;
+    }
+    if (value is Map) {
+      return _readMessage(value['msg'] ?? value['message']);
+    }
+    if (value is List) {
+      final parts = value.map(_readMessage).whereType<String>().toList();
+      return parts.isEmpty ? null : parts.join('\n');
+    }
+    return null;
   }
 
   /// Network error exception

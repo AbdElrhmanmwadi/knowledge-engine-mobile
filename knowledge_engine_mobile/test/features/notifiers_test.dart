@@ -1,0 +1,239 @@
+import 'dart:async';
+import 'dart:convert';
+import 'dart:io';
+import 'dart:typed_data';
+
+import 'package:dio/dio.dart';
+import 'package:file_picker/file_picker.dart';
+// ignore: implementation_imports
+import 'package:file_picker/src/platform/file_picker_platform_interface.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:flutter_secure_storage/flutter_secure_storage.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:knowledge_engine_mobile/app.dart';
+import 'package:knowledge_engine_mobile/core/config/constants.dart';
+import 'package:knowledge_engine_mobile/core/network/dio_client.dart';
+import 'package:knowledge_engine_mobile/core/onboarding/onboarding_provider.dart';
+import 'package:knowledge_engine_mobile/core/theme/theme_controller.dart';
+import 'package:knowledge_engine_mobile/features/agent/presentation/providers/agent_provider.dart';
+import 'package:knowledge_engine_mobile/features/auth/presentation/pages/login_page.dart';
+import 'package:knowledge_engine_mobile/features/auth/presentation/providers/auth_notifier.dart';
+import 'package:knowledge_engine_mobile/features/dashboard/presentation/pages/dashboard_page.dart';
+import 'package:knowledge_engine_mobile/features/files/presentation/providers/files_provider.dart';
+import 'package:knowledge_engine_mobile/features/projects/presentation/pages/projects_page.dart';
+import 'package:knowledge_engine_mobile/features/projects/presentation/providers/projects_notifier.dart';
+import 'package:knowledge_engine_mobile/features/projects/presentation/providers/recent_projects_provider.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+
+import '../support/fakes.dart';
+
+class SignedIn extends AuthNotifier {
+  @override
+  AuthStatus build() => AuthStatus.authenticated;
+}
+
+class OneFilePicker extends FilePickerPlatform {
+  OneFilePicker(this.file);
+
+  final File file;
+
+  @override
+  Future<FilePickerResult?> pickFiles({
+    String? dialogTitle,
+    String? initialDirectory,
+    FileType type = FileType.any,
+    List<String>? allowedExtensions,
+    Function(FilePickerStatus)? onFileLoading,
+    int compressionQuality = 0,
+    bool allowMultiple = false,
+    bool withData = false,
+    bool withReadStream = false,
+    bool lockParentWindow = false,
+    bool readSequential = false,
+    bool cancelUploadOnWindowBlur = true,
+  }) async =>
+      
+        FilePickerResult([
+          PlatformFile(name: 'a.txt', path: file.path, size: file.lengthSync()),
+        ]);
+}
+
+void main() {
+  TestWidgetsFlutterBinding.ensureInitialized();
+
+  late FakeAdapter adapter;
+  late FutureOr<ResponseBody> Function(RequestOptions) reply;
+
+  setUp(() {
+    SharedPreferences.setMockInitialValues({
+      'recent_projects': ['7', '8'],
+    });
+    FlutterSecureStorage.setMockInitialValues({});
+    reply = (_) => jsonReply(200, <String, dynamic>{});
+    adapter = FakeAdapter((options) => reply(options));
+    DioClient().dio.httpClientAdapter = adapter;
+  });
+
+  ProviderContainer signedIn() {
+    final container = ProviderContainer(
+      overrides: [authNotifierProvider.overrideWith(SignedIn.new)],
+    );
+    addTearDown(container.dispose);
+    return container;
+  }
+
+  Future<void> settle() => Future<void>.delayed(const Duration(milliseconds: 30));
+
+  test('opening another chat stops the running answer for good', () async {
+    final stream = StreamController<Uint8List>();
+    void emit(String event, Object data) => stream.add(
+          utf8.encode('event: $event\ndata: ${jsonEncode(data)}\n\n'),
+        );
+    reply = (options) => options.path.contains('/chat/')
+        ? ResponseBody(stream.stream, 200, headers: {
+            Headers.contentTypeHeader: ['text/event-stream'],
+          })
+        : jsonReply(200, {
+            'session': {
+              'session_id': 2,
+              'project_id': 1,
+              'title': 'other',
+              'messages': [
+                {'role': 'user', 'content': 'stored question'},
+                {'role': 'assistant', 'content': 'stored answer'},
+              ],
+            },
+          });
+
+    final container = signedIn();
+    final provider = agentNotifierProvider(1);
+    container.listen(provider, (_, _) {});
+    final notifier = container.read(provider.notifier)..updateInput('first');
+    final sending = notifier.sendMessage();
+    await settle();
+    emit('meta', {'session_id': 1, 'sources': <dynamic>[]});
+    emit('delta', {'text': 'partial'});
+    await settle();
+    expect(container.read(provider).value!.messages.last.content, 'partial');
+
+    await notifier.openSession(2);
+    if (!stream.isClosed) emit('delta', {'text': ' LATE'});
+    await settle();
+    unawaited(stream.close());
+    await sending;
+
+    final state = container.read(provider).value!;
+    expect(state.errorMessage, isNull);
+    expect(state.sessionId, 2);
+    expect(state.isSending, isFalse);
+    expect(state.messages.map((m) => m.content), [
+      'stored question',
+      'stored answer',
+    ]);
+  });
+
+  test('signing out forgets recent projects', () async {
+    final container = signedIn();
+    expect(await container.read(recentProjectsProvider.future), [7, 8]);
+    await container.read(authNotifierProvider.notifier).logout();
+    expect(container.read(authNotifierProvider), AuthStatus.unauthenticated);
+    expect(await container.read(recentProjectsProvider.future), isEmpty);
+  });
+
+  test('a new project uses the id chosen by the server', () async {
+    reply = (_) => jsonReply(201, {
+          'signal': 'project_create_success',
+          'project_id': 4242,
+          'project_uuid': 'u',
+        });
+    final container = signedIn();
+    await container.read(projectsNotifierProvider.future);
+    final id =
+        await container.read(projectsNotifierProvider.notifier).createProject();
+    expect(id, 4242);
+    expect(adapter.paths, ['/api/v1/projects']);
+    expect(await container.read(recentProjectsProvider.future), [4242, 7, 8]);
+  });
+
+  test('overlap must be smaller than the chunk', () async {
+    final folder = Directory.systemTemp.createTempSync();
+    addTearDown(() => folder.deleteSync(recursive: true));
+    final file = File('${folder.path}/a.txt')..writeAsStringSync('hello');
+    FilePickerPlatform.instance = OneFilePicker(file);
+    reply = (_) => jsonReply(200, {
+          'signal': 'file_upload_success',
+          'file_id': 'a.txt',
+        });
+    final container = signedIn();
+    final provider = filesNotifierProvider(1);
+    container.listen(provider, (_, _) {});
+    await container.read(provider.future);
+    final notifier = container.read(provider.notifier)
+      ..updateChunkSize('200')
+      ..updateOverlapSize('200');
+    await notifier.selectFile();
+    await notifier.uploadFile();
+    expect(container.read(provider).value!.fileId, 'a.txt');
+    await notifier.processFile();
+    expect(
+      container.read(provider).value!.overlapSizeError,
+      contains('smaller'),
+    );
+    expect(adapter.paths, isNot(contains(ApiConstants.processFile(1))));
+  });
+
+  test('xlsx is not offered because the backend cannot read it', () {
+    expect(SupportedFileTypes.isSupported('a.xlsx'), isFalse);
+    expect(SupportedFileTypes.isSupported('A.PDF'), isTrue);
+  });
+
+  test('signing out does not recreate the router', () async {
+    SharedPreferences.setMockInitialValues({'hasSeenOnboarding': true});
+    final container = signedIn();
+    await container.read(onboardingCompletedProvider.future);
+    final router = container.read(routerProvider);
+    await container.read(authNotifierProvider.notifier).logout();
+    expect(identical(container.read(routerProvider), router), isTrue);
+  });
+
+  testWidgets('a theme change keeps the page and sign-out leads to login', (
+    tester,
+  ) async {
+    SharedPreferences.setMockInitialValues({'hasSeenOnboarding': true});
+    reply = (_) => jsonReply(200, {'projects': <dynamic>[]});
+    final container = signedIn();
+    await tester.pumpWidget(
+      ScreenUtilInit(
+        designSize: const Size(375, 812),
+        builder: (_, _) => UncontrolledProviderScope(
+          container: container,
+          child: const KnowledgeEngineApp(),
+        ),
+      ),
+    );
+    Future<void> settlePage() async {
+      for (var i = 0; i < 5; i++) {
+        await tester.pump(const Duration(milliseconds: 300));
+      }
+    }
+
+    await settlePage();
+    expect(find.byType(ProjectsPage), findsOneWidget);
+    unawaited(container.read(routerProvider).push('/dashboard', extra: 7));
+    await settlePage();
+    expect(find.byType(DashboardPage), findsOneWidget);
+
+    await container
+        .read(themeModeProvider.notifier)
+        .setTheme(ThemeMode.dark);
+    await settlePage();
+    expect(find.byType(DashboardPage), findsOneWidget);
+
+    await container.read(authNotifierProvider.notifier).logout();
+    await settlePage();
+    expect(find.byType(LoginPage), findsOneWidget);
+    expect(find.byType(DashboardPage), findsNothing);
+  });
+}

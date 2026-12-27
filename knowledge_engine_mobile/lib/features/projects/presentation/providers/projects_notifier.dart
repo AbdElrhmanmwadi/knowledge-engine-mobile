@@ -1,5 +1,6 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+import '../../../../core/network/user_friendly_error.dart';
 import '../../data/repositories/projects_repository.dart';
 import '../../data/repositories/projects_api_repository.dart';
 import 'recent_projects_provider.dart';
@@ -98,6 +99,35 @@ class ProjectsNotifier extends AsyncNotifier<ProjectsState> {
     if (projectId <= 0) return;
     await repository.addRecentProject(projectId);
     ref.invalidate(recentProjectsProvider);
+  }
+
+  /// Create a project with a server-chosen id. Returns its id, or null when it
+  /// failed (the error is then shown on the page).
+  Future<int?> createProject() async {
+    final current = state.maybeWhen(
+      data: (s) => s,
+      orElse: () => ProjectsState(),
+    );
+    state = AsyncValue.data(current.copyWith(isLoading: true));
+    try {
+      final project = await apiRepository.createProject();
+      await repository.addRecentProject(project.projectId);
+      ref.invalidate(recentProjectsProvider);
+      ref.invalidate(projectsListProvider);
+      state = AsyncValue.data(current.copyWith(isLoading: false));
+      return project.projectId;
+    } catch (error) {
+      state = AsyncValue.data(
+        current.copyWith(
+          isLoading: false,
+          errorMessage: UserFriendlyError.message(
+            error,
+            fallback: 'Couldn’t create the project. Please try again.',
+          ),
+        ),
+      );
+      return null;
+    }
   }
 
   /// Save project to recent projects list

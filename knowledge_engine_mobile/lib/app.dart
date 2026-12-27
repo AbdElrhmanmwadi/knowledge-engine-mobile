@@ -35,6 +35,25 @@ const _localizationsDelegates = [
   GlobalCupertinoLocalizations.delegate,
 ];
 
+/// The app's single router. Theme or language changes must not recreate it, or
+/// the user would be thrown back to the first page; sign-in and sign-out only
+/// re-run its redirect.
+final routerProvider = Provider<GoRouter>((ref) {
+  final refresh = ValueNotifier<int>(0);
+  ref.listen(authNotifierProvider, (_, _) => refresh.value++);
+  final router = createRouter(
+    hasSeenOnboarding: () =>
+        ref.read(onboardingCompletedProvider).asData?.value ?? false,
+    authStatus: () => ref.read(authNotifierProvider),
+    refreshListenable: refresh,
+  );
+  ref.onDispose(() {
+    router.dispose();
+    refresh.dispose();
+  });
+  return router;
+});
+
 /// Main application widget with routing configuration
 class KnowledgeEngineApp extends ConsumerWidget {
   const KnowledgeEngineApp({super.key});
@@ -60,11 +79,6 @@ class KnowledgeEngineApp extends ConsumerWidget {
       );
     }
 
-    final hasSeenOnboarding = onboardingCompleted.maybeWhen(
-      data: (value) => value,
-      orElse: () => false,
-    );
-
     return MaterialApp.router(
       title: 'Knowledge Engine',
       locale: locale,
@@ -74,10 +88,7 @@ class KnowledgeEngineApp extends ConsumerWidget {
       theme: AppTheme.lightTheme(),
       darkTheme: AppTheme.darkTheme(),
       themeMode: themeMode,
-      routerConfig: createRouter(
-        hasSeenOnboarding: hasSeenOnboarding,
-        authStatus: authStatus,
-      ),
+      routerConfig: ref.watch(routerProvider),
       debugShowCheckedModeBanner: false,
     );
   }
@@ -95,18 +106,20 @@ const Set<String> _publicPaths = {
 
 /// GoRouter configuration
 GoRouter createRouter({
-  required bool hasSeenOnboarding,
-  required AuthStatus authStatus,
+  required bool Function() hasSeenOnboarding,
+  required AuthStatus Function() authStatus,
+  Listenable? refreshListenable,
 }) => GoRouter(
+  refreshListenable: refreshListenable,
   // An authenticated user must always land in the app, even if the cached
   // onboarding flag is stale from the pre-login session.
-  initialLocation: authStatus == AuthStatus.authenticated
+  initialLocation: authStatus() == AuthStatus.authenticated
       ? '/projects'
-      : !hasSeenOnboarding
+      : !hasSeenOnboarding()
           ? '/onboarding'
           : '/login',
   redirect: (context, state) {
-    final isAuthenticated = authStatus == AuthStatus.authenticated;
+    final isAuthenticated = authStatus() == AuthStatus.authenticated;
     final location = state.matchedLocation;
     final isPublic = _publicPaths.contains(location);
 

@@ -366,5 +366,9 @@
   "feedbackNotHelpful": "غير مفيدة",
   "feedbackCommentHint": "ما الخطأ في الإجابة؟ (اختياري)",
   "feedbackSend": "إرسال",
-  "feedbackError": "تعذّر إرسال الملاحظة. حاول مرة أخرى."
+  "feedbackError": "تعذّر إرسال الملاحظة. حاول مرة أخرى.",
+
+  "newProject": "مشروع جديد",
+  "continueWithGoogle": "المتابعة باستخدام Google",
+  "googleSignInFailed": "تعذّر تسجيل الدخول عبر Google. حاول مرة أخرى."
 }

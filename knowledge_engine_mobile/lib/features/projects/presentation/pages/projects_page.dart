@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter/services.dart';
@@ -144,6 +146,22 @@ class _ProjectsPageState extends ConsumerState<ProjectsPage> {
                           notifier.rememberProject(id);
                           context.push('/dashboard', extra: id);
                         },
+                      ),
+
+                      SizedBox(height: 12.h),
+                      OutlinedButton.icon(
+                        onPressed: state.isLoading
+                            ? null
+                            : () async {
+                                final id = await notifier.createProject();
+                                if (id != null && context.mounted) {
+                                  unawaited(
+                                    context.push('/dashboard', extra: id),
+                                  );
+                                }
+                              },
+                        icon: Icon(Icons.add_rounded, size: 18.r),
+                        label: Text(l10n.newProject),
                       ),
 
                       SizedBox(height: 28.h),

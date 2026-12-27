@@ -11,6 +11,8 @@ class ApiConstants {
   static String listProjects({int page = 1, int pageSize = 50}) =>
       '$basePath/projects?page=$page&page_size=$pageSize';
 
+  static const String createProject = '$basePath/projects';
+
   // Data endpoints
   static String uploadFile(int projectId) => '$dataPath/upload/$projectId';
   static String listProjectFiles(int projectId) => '$dataPath/files/$projectId';
@@ -76,7 +78,6 @@ class SupportedFileTypes {
     '.docx',
     '.csv',
     '.html',
-    '.xlsx',
   ];
 
   static const Map<String, String> mimeTypes = {
@@ -87,8 +88,6 @@ class SupportedFileTypes {
         'application/vnd.openxmlformats-officedocument.wordprocessingml.document',
     '.csv': 'text/csv',
     '.html': 'text/html',
-    '.xlsx':
-        'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',
   };
 
   static bool isSupported(String fileName) {

@@ -526,21 +526,24 @@ class FilesNotifier extends AsyncNotifier<FilesState> {
     final overlapValid =
         currentState.overlapSize >= ValidationConstants.minOverlapSize &&
             currentState.overlapSize <= ValidationConstants.maxOverlapSize;
+    final overlapFits = currentState.overlapSize < currentState.chunkSize;
 
     _updateState(currentState.copyWith(
       chunkSizeError: chunkValid
           ? null
           : 'Chunk size must be between ${ValidationConstants.minChunkSize} and ${ValidationConstants.maxChunkSize}.',
       overlapSizeError: overlapValid
-          ? null
+          ? (overlapFits
+              ? null
+              : 'Overlap size must be smaller than the chunk size.')
           : 'Overlap size must be between ${ValidationConstants.minOverlapSize} and ${ValidationConstants.maxOverlapSize}.',
     ));
 
-    if (!chunkValid || !overlapValid) {
+    if (!chunkValid || !overlapValid || !overlapFits) {
       _setError('Please correct the processing parameters and try again.');
     }
 
-    return chunkValid && overlapValid;
+    return chunkValid && overlapValid && overlapFits;
   }
 
   void _setError(String message) {

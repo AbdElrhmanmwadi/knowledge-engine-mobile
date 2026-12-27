@@ -1,3 +1,5 @@
+import '../../../../core/network/auth_interceptor.dart';
+
 /// Failure raised by auth operations, carrying the HTTP status code so the
 /// UI can map it to a localized message per the backend contract:
 ///
@@ -12,6 +14,10 @@ class AuthFailure implements Exception {
   const AuthFailure({required this.message, this.statusCode});
 
   bool get isNetworkError => statusCode == null;
+
+  /// The server refused the credentials, as opposed to a temporary failure
+  /// (offline, 429, 5xx) that says nothing about the session.
+  bool get isSessionRejected => isSessionRejection(statusCode);
 
   bool get isGoogleOnlyAccount =>
       statusCode == 403 &&

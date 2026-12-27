@@ -1699,6 +1699,24 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Couldn’t submit feedback. Please try again.'**
   String get feedbackError;
+
+  /// No description provided for @newProject.
+  ///
+  /// In en, this message translates to:
+  /// **'New project'**
+  String get newProject;
+
+  /// No description provided for @continueWithGoogle.
+  ///
+  /// In en, this message translates to:
+  /// **'Continue with Google'**
+  String get continueWithGoogle;
+
+  /// No description provided for @googleSignInFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Google sign-in failed. Please try again.'**
+  String get googleSignInFailed;
 }
 
 class _AppLocalizationsDelegate

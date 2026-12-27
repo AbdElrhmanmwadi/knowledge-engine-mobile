@@ -11,6 +11,13 @@ class AppConfig {
     defaultValue: '',
   );
 
+  /// OAuth **web** client id, the same value as the backend's
+  /// `GOOGLE_CLIENT_ID`, passed as `--dart-define=GOOGLE_SERVER_CLIENT_ID=...`.
+  /// The Google button is hidden while this is empty.
+  static const String googleServerClientId = String.fromEnvironment(
+    'GOOGLE_SERVER_CLIENT_ID',
+  );
+
   /// Production backend. Replace with the real HTTPS domain before shipping a
   /// release build, or supply it via `--dart-define=API_BASE_URL=...`.
   /// Must be HTTPS — plain HTTP is blocked by default on iOS/Android release.

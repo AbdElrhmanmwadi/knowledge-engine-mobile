@@ -884,4 +884,13 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get feedbackError => 'Couldn’t submit feedback. Please try again.';
+
+  @override
+  String get newProject => 'New project';
+
+  @override
+  String get continueWithGoogle => 'Continue with Google';
+
+  @override
+  String get googleSignInFailed => 'Google sign-in failed. Please try again.';
 }

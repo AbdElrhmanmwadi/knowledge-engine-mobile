@@ -139,6 +139,10 @@ class AgentNotifier extends AsyncNotifier<AgentState> {
   CancelToken? _cancelToken;
   bool _disposed = false;
 
+  /// Bumped whenever another conversation takes over the screen. Work started
+  /// under an older value must not touch the state any more.
+  int _epoch = 0;
+
   @override
   AgentState build() {
     _repository = AgentRepository();
@@ -168,12 +172,20 @@ class AgentNotifier extends AsyncNotifier<AgentState> {
 
   /// Reset to a brand new conversation (clears the active session id).
   void startNewConversation() {
+    _leaveConversation();
     _update(_currentState.copyWith(
       sessionId: null,
       messages: const <ChatMessage>[],
       input: '',
+      isSending: false,
       errorMessage: null,
     ));
+  }
+
+  /// Stop any answer that is still streaming into the current conversation.
+  void _leaveConversation() {
+    _epoch++;
+    cancelStreaming();
   }
 
   /// Send a message and stream the answer token-by-token via SSE.
@@ -193,6 +205,7 @@ class AgentNotifier extends AsyncNotifier<AgentState> {
     ];
     final assistantIndex = seeded.length - 1;
 
+    final epoch = _epoch;
     final cancelToken = CancelToken();
     _cancelToken = cancelToken;
 
@@ -217,6 +230,7 @@ class AgentNotifier extends AsyncNotifier<AgentState> {
       );
 
       await for (final event in stream) {
+        if (epoch != _epoch) return;
         switch (event.event) {
           case 'meta':
             sessionId = _asInt(event.data['session_id']) ?? sessionId;
@@ -245,6 +259,8 @@ class AgentNotifier extends AsyncNotifier<AgentState> {
         }
       }
 
+      if (epoch != _epoch) return;
+
       // Finalize only if the stream ended without an explicit `done` event,
       // so we don't clobber the authoritative answer.
       if (!finalized) {
@@ -253,6 +269,7 @@ class AgentNotifier extends AsyncNotifier<AgentState> {
       }
       _update(_currentState.copyWith(sessionId: sessionId, isSending: false));
     } catch (error) {
+      if (epoch != _epoch) return;
       _handleStreamError(error, assistantIndex);
     } finally {
       if (identical(_cancelToken, cancelToken)) {
@@ -296,6 +313,7 @@ class AgentNotifier extends AsyncNotifier<AgentState> {
       return;
     }
 
+    final epoch = _epoch;
     final previousRating = message.rating;
     _setMessageAt(
       index,
@@ -311,8 +329,10 @@ class AgentNotifier extends AsyncNotifier<AgentState> {
         sessionId: current.sessionId,
         comment: comment,
       );
+      if (epoch != _epoch) return;
       _setMessageAt(index, (m) => m.copyWith(isSubmittingFeedback: false));
     } catch (error) {
+      if (epoch != _epoch) return;
       _setMessageAt(
         index,
         (m) => m.copyWith(
@@ -439,14 +459,23 @@ class AgentNotifier extends AsyncNotifier<AgentState> {
 
   /// Load a stored session and make it the active conversation.
   Future<void> openSession(int sessionId) async {
+    _leaveConversation();
+    final epoch = _epoch;
     final current = _currentState;
-    _update(current.copyWith(isSending: true, errorMessage: null));
+    _update(current.copyWith(
+      isSending: true,
+      errorMessage: null,
+      messages: current.messages
+          .map((m) => m.isStreaming ? m.copyWith(isStreaming: false) : m)
+          .toList(growable: false),
+    ));
 
     try {
       final session = await _repository.getSession(
         current.currentProjectId,
         sessionId,
       );
+      if (epoch != _epoch) return;
       _update(_currentState.copyWith(
         sessionId: session.sessionId,
         messages: session.messages
@@ -455,6 +484,7 @@ class AgentNotifier extends AsyncNotifier<AgentState> {
         isSending: false,
       ));
     } catch (error) {
+      if (epoch != _epoch) return;
       _update(_currentState.copyWith(
         isSending: false,
         errorMessage: UserFriendlyError.message(
@@ -486,9 +516,11 @@ class AgentNotifier extends AsyncNotifier<AgentState> {
 
     // If the deleted session was the active one, drop back to a fresh chat.
     if (updated.sessionId == sessionId) {
+      _leaveConversation();
       _update(updated.copyWith(
         sessions: remaining,
         sessionId: null,
+        isSending: false,
         messages: const <ChatMessage>[],
       ));
     } else {

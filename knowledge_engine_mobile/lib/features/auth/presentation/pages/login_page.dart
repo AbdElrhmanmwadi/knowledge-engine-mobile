@@ -3,7 +3,9 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../../../core/config/app_config.dart';
 import '../../../../l10n/l10n.dart';
+import '../../data/google_id_token.dart';
 import '../../data/models/auth_failure.dart';
 import '../providers/auth_notifier.dart';
 import '../widgets/auth_widgets.dart';
@@ -38,6 +40,26 @@ class _LoginPageState extends ConsumerState<LoginPage> {
     _emailController.dispose();
     _passwordController.dispose();
     super.dispose();
+  }
+
+  Future<void> _submitGoogle() async {
+    setState(() {
+      _errorMessage = null;
+      _showVerifyLink = false;
+      _isSubmitting = true;
+    });
+    try {
+      final idToken = await requestGoogleIdToken();
+      if (idToken == null || !mounted) return;
+      await ref
+          .read(authNotifierProvider.notifier)
+          .loginWithGoogle(idToken: idToken);
+    } catch (error) {
+      if (!mounted) return;
+      setState(() => _errorMessage = context.l10n.googleSignInFailed);
+    } finally {
+      if (mounted) setState(() => _isSubmitting = false);
+    }
   }
 
   Future<void> _submit() async {
@@ -158,6 +180,13 @@ class _LoginPageState extends ConsumerState<LoginPage> {
           onPressed: _submit,
           icon: Icons.login_rounded,
         ),
+        if (AppConfig.googleServerClientId.isNotEmpty) ...[
+          SizedBox(height: 12.h),
+          OutlinedButton(
+            onPressed: _isSubmitting ? null : _submitGoogle,
+            child: Text(l10n.continueWithGoogle),
+          ),
+        ],
       ],
     );
   }

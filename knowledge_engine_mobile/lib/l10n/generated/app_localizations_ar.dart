@@ -880,4 +880,14 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get feedbackError => 'تعذّر إرسال الملاحظة. حاول مرة أخرى.';
+
+  @override
+  String get newProject => 'مشروع جديد';
+
+  @override
+  String get continueWithGoogle => 'المتابعة باستخدام Google';
+
+  @override
+  String get googleSignInFailed =>
+      'تعذّر تسجيل الدخول عبر Google. حاول مرة أخرى.';
 }
