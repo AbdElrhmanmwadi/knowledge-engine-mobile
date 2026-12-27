@@ -159,9 +159,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get ready => 'READY';
 
   @override
-  String addYourDocuments(Object projectId) {
-    return 'Add your${projectId}documents';
-  }
+  String get addYourDocuments => 'Add your\ndocuments';
 
   @override
   String get uploadPrepareIndexSubtitle =>
@@ -218,9 +216,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get askRightLabel => 'Ask AI';
 
   @override
-  String askHeroTitle(Object projectId) {
-    return 'Search & ask across${projectId}your knowledge';
-  }
+  String get askHeroTitle => 'Search & ask across\nyour knowledge';
 
   @override
   String get askHeroSubtitle => 'Search your documents and get answers';
@@ -247,9 +243,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get featureTranslateDesc => 'Translate & download';
 
   @override
-  String projectReadyTitle(Object projectId) {
-    return 'Your project${projectId}is ready';
-  }
+  String get projectReadyTitle => 'Your project\nis ready';
 
   @override
   String get projectReadySubtitle => 'Pick what you want to do next.';
@@ -274,14 +268,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get actions => 'Actions';
 
   @override
-  String speechToText(Object projectId) {
-    return 'Speech${projectId}to Text';
-  }
+  String get speechToText => 'Speech to Text';
 
   @override
-  String voiceChat(Object projectId) {
-    return 'Voice${projectId}Chat';
-  }
+  String get voiceChat => 'Voice Chat';
 
   @override
   String get textToSpeech => 'Text to Speech';
@@ -299,9 +289,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get fileTranslationTitle => 'File Translation';
 
   @override
-  String translateHeroTitle(Object projectId) {
-    return 'Translate project${projectId}files';
-  }
+  String get translateHeroTitle => 'Translate project files';
 
   @override
   String get translateHeroSubtitle =>
@@ -371,6 +359,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get stop => 'Stop';
+
+  @override
+  String get send => 'Send';
 
   @override
   String get play => 'Play';

@@ -153,7 +153,7 @@ class _AskHero extends StatelessWidget {
               ),
               SizedBox(height: 10.h),
               Text(
-                context.l10n.askHeroTitle(projectId),
+                context.l10n.askHeroTitle,
                 style: TextStyle(
                   fontFamily: 'Georgia',
                   fontSize: 26.sp,

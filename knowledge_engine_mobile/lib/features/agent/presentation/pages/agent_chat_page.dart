@@ -608,6 +608,9 @@ class _SendButton extends StatelessWidget {
           child: Center(
             child: Icon(
               isSending ? Icons.stop_rounded : Icons.arrow_upward_rounded,
+              semanticLabel: isSending
+                  ? context.l10n.stop
+                  : context.l10n.send,
               color: scheme.onPrimary,
               size: 22.w,
             ),

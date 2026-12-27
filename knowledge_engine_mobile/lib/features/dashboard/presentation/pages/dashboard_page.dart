@@ -145,7 +145,7 @@ class _DashboardHero extends StatelessWidget {
               ),
               const SizedBox(height: 10),
               Text(
-                context.l10n.projectReadyTitle(projectId),
+                context.l10n.projectReadyTitle,
                 style: TextStyle(
                   fontFamily: 'Georgia',
                   fontSize: 26,
@@ -209,7 +209,7 @@ class _FeatureGrid extends StatelessWidget {
         onTap: () => context.push('/voice', extra: projectId),
       ),
       _Feature(
-        title: context.l10n.translateHeroTitle(projectId),
+        title: context.l10n.translateHeroTitle,
         description: context.l10n.featureTranslateDesc,
         icon: Icons.translate_rounded,
         color: Theme.of(context).colorScheme.tertiaryContainer, 

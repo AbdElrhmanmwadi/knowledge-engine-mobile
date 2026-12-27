@@ -159,9 +159,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get ready => 'جاهز';
 
   @override
-  String addYourDocuments(Object projectId) {
-    return 'أضف$projectIdمستنداتك';
-  }
+  String get addYourDocuments => 'أضف\nمستنداتك';
 
   @override
   String get uploadPrepareIndexSubtitle =>
@@ -218,9 +216,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get askRightLabel => 'اسأل الذكاء الاصطناعي';
 
   @override
-  String askHeroTitle(Object projectId) {
-    return 'ابحث واسأل عبر$projectIdمعرفتك';
-  }
+  String get askHeroTitle => 'ابحث واسأل عبر\nمعرفتك';
 
   @override
   String get askHeroSubtitle => 'ابحث في مستنداتك واحصل على إجابات';
@@ -247,9 +243,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get featureTranslateDesc => 'ترجم وحمل';
 
   @override
-  String projectReadyTitle(Object projectId) {
-    return 'مشروعك$projectIdجاهز';
-  }
+  String get projectReadyTitle => 'مشروعك\nجاهز';
 
   @override
   String get projectReadySubtitle => 'اختر ما تريد فعله بعد.';
@@ -274,14 +268,10 @@ class AppLocalizationsAr extends AppLocalizations {
   String get actions => 'الإجراءات';
 
   @override
-  String speechToText(Object projectId) {
-    return 'النص$projectIdمن الكلام';
-  }
+  String get speechToText => 'النص من الكلام';
 
   @override
-  String voiceChat(Object projectId) {
-    return 'دردشة$projectIdصوتية';
-  }
+  String get voiceChat => 'دردشة صوتية';
 
   @override
   String get textToSpeech => 'نص إلى كلام';
@@ -299,9 +289,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get fileTranslationTitle => 'ترجمة الملفات';
 
   @override
-  String translateHeroTitle(Object projectId) {
-    return 'ترجم$projectIdملفات المشروع';
-  }
+  String get translateHeroTitle => 'ترجم ملفات المشروع';
 
   @override
   String get translateHeroSubtitle =>
@@ -371,6 +359,9 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get stop => 'إيقاف';
+
+  @override
+  String get send => 'إرسال';
 
   @override
   String get play => 'تشغيل';

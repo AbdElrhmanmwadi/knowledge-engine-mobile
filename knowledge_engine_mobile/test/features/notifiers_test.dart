@@ -25,6 +25,8 @@ import 'package:knowledge_engine_mobile/features/files/presentation/providers/fi
 import 'package:knowledge_engine_mobile/features/projects/presentation/pages/projects_page.dart';
 import 'package:knowledge_engine_mobile/features/projects/presentation/providers/projects_notifier.dart';
 import 'package:knowledge_engine_mobile/features/projects/presentation/providers/recent_projects_provider.dart';
+import 'package:knowledge_engine_mobile/features/rag/data/repositories/search_repository.dart';
+import 'package:knowledge_engine_mobile/l10n/generated/app_localizations.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../support/fakes.dart';
@@ -196,6 +198,32 @@ void main() {
     final router = container.read(routerProvider);
     await container.read(authNotifierProvider.notifier).logout();
     expect(identical(container.read(routerProvider), router), isTrue);
+  });
+
+  test('search results remember what was searched for', () async {
+    reply = (_) => jsonReply(200, {
+          'signal': 'vector_search_success',
+          'search_result': <dynamic>[],
+        });
+    final response =
+        await SearchRepository().search(projectId: 1, text: 'opening hours');
+    expect(response.query, 'opening hours');
+  });
+
+  testWidgets('page titles do not contain the project number', (tester) async {
+    for (final locale in AppLocalizations.supportedLocales) {
+      final l10n = await AppLocalizations.delegate.load(locale);
+      for (final title in [
+        l10n.projectReadyTitle,
+        l10n.addYourDocuments,
+        l10n.askHeroTitle,
+        l10n.translateHeroTitle,
+        l10n.speechToText,
+        l10n.voiceChat,
+      ]) {
+        expect(title, isNot(contains(RegExp(r'[0-9{}]'))));
+      }
+    }
   });
 
   testWidgets('a theme change keeps the page and sign-out leads to login', (

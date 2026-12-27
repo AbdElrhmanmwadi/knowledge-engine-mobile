@@ -79,8 +79,7 @@
     }
   },
   "ready": "جاهز",
-  "addYourDocuments": "أضف{projectId}مستنداتك",
-  "@addYourDocuments": { "placeholders": { "projectId": {} } },
+  "addYourDocuments": "أضف\nمستنداتك",
   "uploadPrepareIndexSubtitle": "رفع · تجهيز · فهرسة إلى قاعدة المعرفة",
   "stepUpload": "رفع",
   "stepPrepare": "تحضير",
@@ -103,8 +102,7 @@
   "askPageTitle": "اسأل وابحث",
   "askLeftLabel": "بحث",
   "askRightLabel": "اسأل الذكاء الاصطناعي",
-  "askHeroTitle": "ابحث واسأل عبر{projectId}معرفتك",
-  "@askHeroTitle": { "placeholders": { "projectId": {} } },
+  "askHeroTitle": "ابحث واسأل عبر\nمعرفتك",
   "askHeroSubtitle": "ابحث في مستنداتك واحصل على إجابات",
 
   "workspaceTitle": "مساحة العمل",
@@ -114,8 +112,7 @@
   "featureVoiceTitle": "الصوت",
   "featureVoiceDesc": "تحدث، نسخ، استمع",
   "featureTranslateDesc": "ترجم وحمل",
-  "projectReadyTitle": "مشروعك{projectId}جاهز",
-  "@projectReadyTitle": { "placeholders": { "projectId": {} } },
+  "projectReadyTitle": "مشروعك\nجاهز",
   "projectReadySubtitle": "اختر ما تريد فعله بعد.",
 
   "voiceTitle": "استوديو الصوت",
@@ -124,18 +121,15 @@
   "settings": "الإعدادات",
   "ragLimit": "عدد المصادر المستخدمة",
   "actions": "الإجراءات",
-  "speechToText": "النص{projectId}من الكلام",
-  "@speechToText": { "placeholders": { "projectId": {} } },
-  "voiceChat": "دردشة{projectId}صوتية",
-  "@voiceChat": { "placeholders": { "projectId": {} } },
+  "speechToText": "النص من الكلام",
+  "voiceChat": "دردشة صوتية",
   "textToSpeech": "نص إلى كلام",
   "ttsHint": "أدخل نصًا للتوليد…",
   "transcript": "النص",
   "answerLabel": "الإجابة",
 
   "fileTranslationTitle": "ترجمة الملفات",
-  "translateHeroTitle": "ترجم{projectId}ملفات المشروع",
-  "@translateHeroTitle": { "placeholders": { "projectId": {} } },
+  "translateHeroTitle": "ترجم ملفات المشروع",
   "translateHeroSubtitle": "إنشاء مهام · تتبع التقدّم · تنزيل النتائج"
   ,
   "languageExample": "مثال: en"
@@ -167,6 +161,7 @@
   ,
   "synthesize": "تحويل إلى كلام",
   "stop": "إيقاف",
+  "send": "إرسال",
   "play": "تشغيل",
   "playLastVoiceReplyTooltip": "تشغيل آخر رد صوتي فقط"
   ,

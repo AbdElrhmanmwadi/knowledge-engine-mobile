@@ -79,8 +79,7 @@
     }
   },
   "ready": "READY",
-  "addYourDocuments": "Add your{projectId}documents",
-  "@addYourDocuments": { "placeholders": { "projectId": {} } },
+  "addYourDocuments": "Add your\ndocuments",
   "uploadPrepareIndexSubtitle": "Upload · prepare · index into knowledge base",
   "stepUpload": "Upload",
   "stepPrepare": "Prepare",
@@ -103,8 +102,7 @@
   "askPageTitle": "Ask & Search",
   "askLeftLabel": "Search",
   "askRightLabel": "Ask AI",
-  "askHeroTitle": "Search & ask across{projectId}your knowledge",
-  "@askHeroTitle": { "placeholders": { "projectId": {} } },
+  "askHeroTitle": "Search & ask across\nyour knowledge",
   "askHeroSubtitle": "Search your documents and get answers",
 
   "workspaceTitle": "Workspace",
@@ -114,8 +112,7 @@
   "featureVoiceTitle": "Voice",
   "featureVoiceDesc": "Speak, transcribe, listen",
   "featureTranslateDesc": "Translate & download",
-  "projectReadyTitle": "Your project{projectId}is ready",
-  "@projectReadyTitle": { "placeholders": { "projectId": {} } },
+  "projectReadyTitle": "Your project\nis ready",
   "projectReadySubtitle": "Pick what you want to do next.",
 
   "voiceTitle": "Voice Studio",
@@ -124,18 +121,15 @@
   "settings": "Settings",
   "ragLimit": "Sources to use",
   "actions": "Actions",
-  "speechToText": "Speech{projectId}to Text",
-  "@speechToText": { "placeholders": { "projectId": {} } },
-  "voiceChat": "Voice{projectId}Chat",
-  "@voiceChat": { "placeholders": { "projectId": {} } },
+  "speechToText": "Speech to Text",
+  "voiceChat": "Voice Chat",
   "textToSpeech": "Text to Speech",
   "ttsHint": "Enter text to synthesize…",
   "transcript": "Transcript",
   "answerLabel": "Answer",
 
   "fileTranslationTitle": "File Translation",
-  "translateHeroTitle": "Translate project{projectId}files",
-  "@translateHeroTitle": { "placeholders": { "projectId": {} } },
+  "translateHeroTitle": "Translate project files",
   "translateHeroSubtitle": "Create jobs · track progress · download results"
   ,
   "languageExample": "e.g. en"
@@ -167,6 +161,7 @@
   ,
   "synthesize": "Synthesize",
   "stop": "Stop",
+  "send": "Send",
   "play": "Play",
   "playLastVoiceReplyTooltip": "Play last voice-chat reply only"
   ,

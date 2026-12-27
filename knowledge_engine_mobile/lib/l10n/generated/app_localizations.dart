@@ -371,8 +371,8 @@ abstract class AppLocalizations {
   /// No description provided for @addYourDocuments.
   ///
   /// In en, this message translates to:
-  /// **'Add your{projectId}documents'**
-  String addYourDocuments(Object projectId);
+  /// **'Add your\ndocuments'**
+  String get addYourDocuments;
 
   /// No description provided for @uploadPrepareIndexSubtitle.
   ///
@@ -479,8 +479,8 @@ abstract class AppLocalizations {
   /// No description provided for @askHeroTitle.
   ///
   /// In en, this message translates to:
-  /// **'Search & ask across{projectId}your knowledge'**
-  String askHeroTitle(Object projectId);
+  /// **'Search & ask across\nyour knowledge'**
+  String get askHeroTitle;
 
   /// No description provided for @askHeroSubtitle.
   ///
@@ -533,8 +533,8 @@ abstract class AppLocalizations {
   /// No description provided for @projectReadyTitle.
   ///
   /// In en, this message translates to:
-  /// **'Your project{projectId}is ready'**
-  String projectReadyTitle(Object projectId);
+  /// **'Your project\nis ready'**
+  String get projectReadyTitle;
 
   /// No description provided for @projectReadySubtitle.
   ///
@@ -581,14 +581,14 @@ abstract class AppLocalizations {
   /// No description provided for @speechToText.
   ///
   /// In en, this message translates to:
-  /// **'Speech{projectId}to Text'**
-  String speechToText(Object projectId);
+  /// **'Speech to Text'**
+  String get speechToText;
 
   /// No description provided for @voiceChat.
   ///
   /// In en, this message translates to:
-  /// **'Voice{projectId}Chat'**
-  String voiceChat(Object projectId);
+  /// **'Voice Chat'**
+  String get voiceChat;
 
   /// No description provided for @textToSpeech.
   ///
@@ -623,8 +623,8 @@ abstract class AppLocalizations {
   /// No description provided for @translateHeroTitle.
   ///
   /// In en, this message translates to:
-  /// **'Translate project{projectId}files'**
-  String translateHeroTitle(Object projectId);
+  /// **'Translate project files'**
+  String get translateHeroTitle;
 
   /// No description provided for @translateHeroSubtitle.
   ///
@@ -757,6 +757,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Stop'**
   String get stop;
+
+  /// No description provided for @send.
+  ///
+  /// In en, this message translates to:
+  /// **'Send'**
+  String get send;
 
   /// No description provided for @play.
   ///

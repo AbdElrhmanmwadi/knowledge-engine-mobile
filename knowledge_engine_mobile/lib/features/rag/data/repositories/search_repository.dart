@@ -36,11 +36,13 @@ class SearchRepository {
     required String text,
     int limit = AppConfig.defaultSearchLimit,
   }) async {
-    final response = await _apiService.search(
+    final reply = await _apiService.search(
       projectId: projectId,
       text: text,
       limit: limit,
     );
+    // The server does not echo the query, and the result header shows it.
+    final response = reply.copyWith(query: text);
 
     _rememberSearch(
       SearchRecord(

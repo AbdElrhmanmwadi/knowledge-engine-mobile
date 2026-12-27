@@ -79,7 +79,7 @@ class AnswerDisplayWidget extends ConsumerWidget {
           ),
           SizedBox(height: 14.h),
 
-          // ── Signal + actions ──────────────────────────────────────
+          // ── Actions ──────────────────────────────────────
           // Hidden while streaming — the payload (signal, debug) isn't final yet.
           if (state.isAnswering)
             SizedBox(height: 16.h)
@@ -91,10 +91,6 @@ class AnswerDisplayWidget extends ConsumerWidget {
               children: [
                 Row(
                   children: [
-                    _MiniPill(
-                      label: 'Signal: ${response.signal}',
-                      color: Theme.of(context).textTheme.bodyMedium?.color ?? Theme.of(context).colorScheme.onSurface,
-                    ),
                     const Spacer(),
                     // Copy
                     _IconAction(

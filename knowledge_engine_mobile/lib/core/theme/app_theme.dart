@@ -83,14 +83,15 @@ class AppTheme {
       ),
       // App Bar
       appBarTheme: AppBarTheme(
-        backgroundColor: primaryColor,
-        foregroundColor: Colors.white,
+        // Pages draw the bar over their light background: white icons vanish on it.
+        backgroundColor: backgroundColor,
+        foregroundColor: lightTextPrimary,
         elevation: 0,
         centerTitle: false,
         titleTextStyle: TextStyle(
           fontSize: 20.sp,
           fontWeight: FontWeight.w600,
-          color: Colors.white,
+          color: lightTextPrimary,
         ),
       ),
       // Text themes
