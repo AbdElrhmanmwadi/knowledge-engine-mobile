@@ -13,12 +13,16 @@ class ProjectPage extends StatelessWidget {
     required this.title,
     required this.body,
     this.actions,
+    this.bottomBar,
   });
 
   final int projectId;
   final String title;
   final Widget body;
   final List<Widget>? actions;
+
+  /// Stays under [body] and fills the screen edges with its own color.
+  final Widget? bottomBar;
 
   @override
   Widget build(BuildContext context) {
@@ -50,7 +54,25 @@ class ProjectPage extends StatelessWidget {
         toolbarHeight: 64,
         actions: actions,
       ),
-      body: SafeArea(top: false, child: body),
+      body: Column(
+        children: [
+          Expanded(
+            child: SafeArea(
+              top: false,
+              bottom: bottomBar == null,
+              child: body,
+            ),
+          ),
+          if (bottomBar != null)
+            Material(
+              color: context.colors.surface,
+              shape: Border(
+                top: BorderSide(color: context.colors.outlineVariant),
+              ),
+              child: SafeArea(top: false, child: bottomBar!),
+            ),
+        ],
+      ),
     );
   }
 }

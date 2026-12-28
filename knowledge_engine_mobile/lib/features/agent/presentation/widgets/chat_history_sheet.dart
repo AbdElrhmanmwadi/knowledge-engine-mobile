@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../../core/theme/app_colors.dart';
 import '../../../../core/theme/app_spacing.dart';
+import '../../../../core/widgets/answer_text.dart';
 import '../../../../core/widgets/app_banner.dart';
 import '../../../../core/widgets/app_dialogs.dart';
 import '../../../../core/widgets/empty_state.dart';
@@ -99,6 +100,11 @@ class _ChatHistorySheet extends ConsumerWidget {
                       : session.title,
                   maxLines: 2,
                   overflow: TextOverflow.ellipsis,
+                  textDirection: contentDirection(session.title),
+                  // Read in its own direction, aligned like the other rows.
+                  textAlign: Directionality.of(context) == TextDirection.rtl
+                      ? TextAlign.right
+                      : TextAlign.left,
                   style: context.text.bodyLarge,
                 ),
                 trailing: IconButton(

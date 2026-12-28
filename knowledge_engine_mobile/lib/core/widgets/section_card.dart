@@ -42,7 +42,12 @@ class SectionCard extends StatelessWidget {
                 const SizedBox(height: AppSpacing.xs),
                 Text(subtitle!, style: context.text.bodySmall),
               ],
-              const SizedBox(height: AppSpacing.lg),
+              // A button beside the title already brings its own space.
+              SizedBox(
+                height: trailing == null || subtitle != null
+                    ? AppSpacing.lg
+                    : AppSpacing.xs,
+              ),
             ],
             child,
           ],

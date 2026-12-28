@@ -28,7 +28,7 @@ class AuthScaffold extends StatelessWidget {
     final navigator = Navigator.of(context);
     return Scaffold(
       appBar: AppBar(
-        backgroundColor: Colors.transparent,
+        backgroundColor: Theme.of(context).scaffoldBackgroundColor,
         shape: const Border(),
         automaticallyImplyLeading: navigator.canPop(),
         actions: const [

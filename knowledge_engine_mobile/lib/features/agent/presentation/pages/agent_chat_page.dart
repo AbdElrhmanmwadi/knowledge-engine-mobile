@@ -80,6 +80,8 @@ class _AgentChatPageState extends ConsumerState<AgentChatPage> {
   }
 
   Future<void> _openHistory() async {
+    // Otherwise the keyboard comes back when the sheet closes.
+    FocusManager.instance.primaryFocus?.unfocus();
     // The sheet rebuilds by itself when the conversations finish loading.
     unawaited(_notifier.loadSessions());
     final sessionId = await showChatHistory(context, widget.projectId);
@@ -132,6 +134,13 @@ class _AgentChatPageState extends ConsumerState<AgentChatPage> {
         ),
         const SizedBox(width: AppSpacing.xs),
       ],
+      bottomBar: _InputBar(
+        controller: _inputController,
+        isSending: state.isSending,
+        onSend: _send,
+        onStop: _notifier.cancelStreaming,
+        onVoiceText: _setInput,
+      ),
       body: Column(
         children: [
           Expanded(
@@ -156,13 +165,6 @@ class _AgentChatPageState extends ConsumerState<AgentChatPage> {
               ),
               child: AppBanner.error(localizeMessage(l10n, error)),
             ),
-          _InputBar(
-            controller: _inputController,
-            isSending: state.isSending,
-            onSend: _send,
-            onStop: _notifier.cancelStreaming,
-            onVoiceText: _setInput,
-          ),
         ],
       ),
     );
@@ -377,61 +379,55 @@ class _InputBar extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
-    return DecoratedBox(
-      decoration: BoxDecoration(
-        color: context.colors.surface,
-        border: Border(top: BorderSide(color: context.colors.outlineVariant)),
-      ),
-      child: Center(
-        heightFactor: 1,
-        child: ConstrainedBox(
-          constraints: const BoxConstraints(
-            maxWidth: AppSpacing.pageWidth + 2 * AppSpacing.lg,
+    return Center(
+      heightFactor: 1,
+      child: ConstrainedBox(
+        constraints: const BoxConstraints(
+          maxWidth: AppSpacing.pageWidth + 2 * AppSpacing.lg,
+        ),
+        child: Padding(
+          padding: const EdgeInsets.symmetric(
+            horizontal: AppSpacing.lg,
+            vertical: AppSpacing.sm,
           ),
-          child: Padding(
-            padding: const EdgeInsets.symmetric(
-              horizontal: AppSpacing.lg,
-              vertical: AppSpacing.sm,
-            ),
-            child: Row(
-              crossAxisAlignment: CrossAxisAlignment.end,
-              children: [
-                Expanded(
-                  child: TextField(
-                    controller: controller,
-                    minLines: 1,
-                    maxLines: 5,
-                    textInputAction: TextInputAction.send,
-                    onSubmitted: isSending ? null : (_) => onSend(),
-                    decoration: InputDecoration(
-                      hintText: l10n.agentInputHint,
-                      suffixIcon: VoiceInputButton(
-                        enabled: !isSending,
-                        onTranscribed: onVoiceText,
-                        onError: (message) => showToast(context, message),
-                      ),
+          child: Row(
+            crossAxisAlignment: CrossAxisAlignment.end,
+            children: [
+              Expanded(
+                child: TextField(
+                  controller: controller,
+                  minLines: 1,
+                  maxLines: 5,
+                  textInputAction: TextInputAction.send,
+                  onSubmitted: isSending ? null : (_) => onSend(),
+                  decoration: InputDecoration(
+                    hintText: l10n.agentInputHint,
+                    suffixIcon: VoiceInputButton(
+                      enabled: !isSending,
+                      onTranscribed: onVoiceText,
+                      onError: (message) => showToast(context, message),
                     ),
                   ),
                 ),
-                const SizedBox(width: AppSpacing.sm),
-                ValueListenableBuilder(
-                  valueListenable: controller,
-                  builder: (context, value, _) => IconButton.filled(
-                    tooltip: isSending ? l10n.stop : l10n.send,
-                    onPressed: isSending
-                        ? onStop
-                        : value.text.trim().isEmpty
-                            ? null
-                            : onSend,
-                    icon: Icon(
-                      isSending
-                          ? Icons.stop_rounded
-                          : Icons.arrow_upward_rounded,
-                    ),
+              ),
+              const SizedBox(width: AppSpacing.sm),
+              ValueListenableBuilder(
+                valueListenable: controller,
+                builder: (context, value, _) => IconButton.filled(
+                  tooltip: isSending ? l10n.stop : l10n.send,
+                  onPressed: isSending
+                      ? onStop
+                      : value.text.trim().isEmpty
+                          ? null
+                          : onSend,
+                  icon: Icon(
+                    isSending
+                        ? Icons.stop_rounded
+                        : Icons.arrow_upward_rounded,
                   ),
                 ),
-              ],
-            ),
+              ),
+            ],
           ),
         ),
       ),

@@ -138,9 +138,15 @@ abstract final class AppTheme {
           shape: buttonShape,
           backgroundColor: colors.surface,
           foregroundColor: colors.onSurface,
-          side: BorderSide(color: colors.outline),
           textStyle: text.labelLarge,
           disabledForegroundColor: colors.onSurfaceVariant,
+          disabledBackgroundColor: disabledFill,
+        ).copyWith(
+          side: WidgetStateProperty.resolveWith(
+            (states) => states.contains(WidgetState.disabled)
+                ? BorderSide.none
+                : BorderSide(color: colors.outline),
+          ),
         ),
       ),
       textButtonTheme: TextButtonThemeData(

@@ -94,6 +94,8 @@ class _DashboardPageState extends State<DashboardPage> {
     // Tablets and phones on their side have width to spare but little height.
     final useRail = size.width >= 720 || size.width > size.height * 1.2;
 
+    final isRtl = Directionality.of(context) == TextDirection.rtl;
+
     final body = IndexedStack(
       index: _section.index,
       sizing: StackFit.expand,
@@ -115,28 +117,40 @@ class _DashboardPageState extends State<DashboardPage> {
         body: useRail
             ? Row(
                 children: [
-                  SafeArea(
-                    right: false,
-                    child: NavigationRail(
-                      scrollable: true,
-                      labelType: NavigationRailLabelType.all,
-                      selectedIndex: _section.index,
-                      onDestinationSelected: (index) =>
-                          _show(ProjectSection.values[index]),
-                      destinations: [
-                        for (final section in ProjectSection.values)
-                          if (_destination(section)
-                              case (final icon, final selected, final label))
-                            NavigationRailDestination(
-                              icon: Icon(icon),
-                              selectedIcon: Icon(selected),
-                              label: Text(label),
-                            ),
-                      ],
+                  ColoredBox(
+                    color: Theme.of(context).colorScheme.surface,
+                    child: SafeArea(
+                      left: !isRtl,
+                      right: isRtl,
+                      child: NavigationRail(
+                        scrollable: true,
+                        labelType: NavigationRailLabelType.all,
+                        selectedIndex: _section.index,
+                        onDestinationSelected: (index) =>
+                            _show(ProjectSection.values[index]),
+                        destinations: [
+                          for (final section in ProjectSection.values)
+                            if (_destination(section)
+                                case (final icon, final selected, final label))
+                              NavigationRailDestination(
+                                icon: Icon(icon),
+                                selectedIcon: Icon(selected),
+                                label: Text(label),
+                              ),
+                        ],
+                      ),
                     ),
                   ),
                   const VerticalDivider(width: 1),
-                  Expanded(child: body),
+                  Expanded(
+                    // The rail already keeps clear of the notch on its side.
+                    child: MediaQuery.removePadding(
+                      context: context,
+                      removeLeft: !isRtl,
+                      removeRight: isRtl,
+                      child: body,
+                    ),
+                  ),
                 ],
               )
             : body,

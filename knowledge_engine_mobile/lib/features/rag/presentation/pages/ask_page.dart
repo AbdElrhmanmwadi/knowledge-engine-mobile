@@ -37,15 +37,15 @@ class _AskPageState extends State<AskPage> {
                 setState(() => _searching = value.single),
           ),
           // Both stay alive so switching never loses a question or a result.
-          Visibility(
-            visible: !_searching,
-            maintainState: true,
-            child: AskView(projectId: widget.projectId),
-          ),
-          Visibility(
-            visible: _searching,
-            maintainState: true,
-            child: SearchView(projectId: widget.projectId),
+          Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              for (final (visible, view) in [
+                (!_searching, AskView(projectId: widget.projectId)),
+                (_searching, SearchView(projectId: widget.projectId)),
+              ])
+                Visibility(visible: visible, maintainState: true, child: view),
+            ],
           ),
         ],
       ),
