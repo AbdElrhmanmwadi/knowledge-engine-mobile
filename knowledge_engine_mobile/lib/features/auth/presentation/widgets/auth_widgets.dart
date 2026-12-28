@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../../../../core/theme/app_colors.dart';
+import '../../../../core/theme/app_icons.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/theme/brand_colors.dart';
 import '../../../../core/widgets/brand_title.dart';
@@ -145,8 +146,8 @@ class _AuthTextFieldState extends State<AuthTextField> {
                     : context.l10n.hidePassword,
                 icon: Icon(
                   _obscured
-                      ? Icons.visibility_outlined
-                      : Icons.visibility_off_outlined,
+                      ? AppIcons.show
+                      : AppIcons.hide,
                 ),
                 onPressed: widget.enabled
                     ? () => setState(() => _obscured = !_obscured)

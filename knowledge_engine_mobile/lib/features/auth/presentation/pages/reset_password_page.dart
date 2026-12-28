@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../../../core/config/constants.dart';
+import '../../../../core/theme/app_icons.dart';
 import '../../../../core/widgets/app_banner.dart';
 import '../../../../l10n/l10n.dart';
 import '../providers/auth_notifier.dart';
@@ -101,7 +102,7 @@ class _ResetPasswordPageState extends ConsumerState<ResetPasswordPage> {
         subtitle: l10n.passwordChangedSubtitle,
         children: [
           Icon(
-            Icons.check_circle_outline_rounded,
+            AppIcons.done,
             size: 48,
             color: Theme.of(context).colorScheme.primary,
           ),
@@ -147,7 +148,7 @@ class _ResetPasswordPageState extends ConsumerState<ResetPasswordPage> {
             controller: _tokenController,
             label: l10n.resetTokenLabel,
             hint: l10n.resetTokenHint,
-            icon: Icons.vpn_key_outlined,
+            icon: AppIcons.code,
             textInputAction: TextInputAction.next,
             errorText: _tokenError,
             enabled: !_isSubmitting,
@@ -158,7 +159,7 @@ class _ResetPasswordPageState extends ConsumerState<ResetPasswordPage> {
           controller: _passwordController,
           label: l10n.newPassword,
           hint: l10n.authPasswordRule,
-          icon: Icons.lock_outline_rounded,
+          icon: AppIcons.password,
           obscureText: true,
           textInputAction: TextInputAction.next,
           errorText: _passwordError,
@@ -168,7 +169,7 @@ class _ResetPasswordPageState extends ConsumerState<ResetPasswordPage> {
         AuthTextField(
           controller: _confirmController,
           label: l10n.confirmPassword,
-          icon: Icons.lock_reset_rounded,
+          icon: AppIcons.password,
           obscureText: true,
           textInputAction: TextInputAction.done,
           errorText: _confirmError,

@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../../../core/config/app_config.dart';
+import '../../../../core/theme/app_icons.dart';
 import '../../../../core/widgets/app_banner.dart';
 import '../../../../l10n/l10n.dart';
 import '../../data/google_id_token.dart';
@@ -134,7 +135,7 @@ class _LoginPageState extends ConsumerState<LoginPage> {
           controller: _emailController,
           label: l10n.email,
           hint: l10n.emailHint,
-          icon: Icons.alternate_email_rounded,
+          icon: AppIcons.email,
           keyboardType: TextInputType.emailAddress,
           textInputAction: TextInputAction.next,
           autofillHints: const [AutofillHints.username, AutofillHints.email],
@@ -145,7 +146,7 @@ class _LoginPageState extends ConsumerState<LoginPage> {
         AuthTextField(
           controller: _passwordController,
           label: l10n.password,
-          icon: Icons.lock_outline_rounded,
+          icon: AppIcons.password,
           obscureText: true,
           textInputAction: TextInputAction.done,
           autofillHints: const [AutofillHints.password],

@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../../../../core/theme/app_colors.dart';
+import '../../../../core/theme/app_icons.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../l10n/l10n.dart';
 
@@ -83,14 +84,14 @@ class _FeedbackBarState extends State<FeedbackBar> {
             const SizedBox(width: AppSpacing.xs),
             _button(
               1,
-              Icons.thumb_up_outlined,
-              Icons.thumb_up_rounded,
+              AppIcons.like,
+              AppIcons.likeFilled,
               l10n.feedbackHelpful,
             ),
             _button(
               -1,
-              Icons.thumb_down_outlined,
-              Icons.thumb_down_rounded,
+              AppIcons.dislike,
+              AppIcons.dislikeFilled,
               l10n.feedbackNotHelpful,
             ),
           ],
@@ -108,7 +109,7 @@ class _FeedbackBarState extends State<FeedbackBar> {
               labelText: l10n.feedbackCommentHint,
               suffixIcon: IconButton(
                 tooltip: l10n.send,
-                icon: const Icon(Icons.send_rounded),
+                icon: const Icon(AppIcons.send),
                 onPressed: widget.isSubmitting ? null : _sendComment,
               ),
             ),

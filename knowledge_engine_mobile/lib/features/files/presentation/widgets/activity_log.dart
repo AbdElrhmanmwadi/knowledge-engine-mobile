@@ -4,6 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:intl/intl.dart';
 
 import '../../../../core/theme/app_colors.dart';
+import '../../../../core/theme/app_icons.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/widgets/app_button.dart';
 import '../../../../core/widgets/app_dialogs.dart';
@@ -35,7 +36,7 @@ class ActivityLog extends ConsumerWidget {
         padding: const EdgeInsets.symmetric(horizontal: AppSpacing.lg),
         child: MoreOptions(
           title: l10n.activityLog,
-          icon: Icons.history_rounded,
+          icon: AppIcons.history,
           children: [
             for (final entry in log.reversed)
               Padding(
@@ -45,17 +46,17 @@ class ActivityLog extends ConsumerWidget {
                   children: [
                     switch (entry.kind) {
                       StatusLogKind.info => Icon(
-                          Icons.info_outline_rounded,
+                          AppIcons.info,
                           size: 18,
                           color: context.colors.onSurfaceVariant,
                         ),
                       StatusLogKind.success => Icon(
-                          Icons.check_circle_outline_rounded,
+                          AppIcons.done,
                           size: 18,
                           color: context.status.success,
                         ),
                       StatusLogKind.error => Icon(
-                          Icons.error_outline_rounded,
+                          AppIcons.error,
                           size: 18,
                           color: context.colors.error,
                         ),
@@ -76,7 +77,7 @@ class ActivityLog extends ConsumerWidget {
               children: [
                 AppButton(
                   label: l10n.copy,
-                  icon: Icons.copy_rounded,
+                  icon: AppIcons.copy,
                   kind: AppButtonKind.text,
                   onPressed: () async {
                     await Clipboard.setData(
@@ -93,7 +94,7 @@ class ActivityLog extends ConsumerWidget {
                 ),
                 AppButton(
                   label: l10n.clear,
-                  icon: Icons.clear_all_rounded,
+                  icon: AppIcons.clear,
                   kind: AppButtonKind.text,
                   onPressed: ref
                       .read(filesNotifierProvider(projectId).notifier)

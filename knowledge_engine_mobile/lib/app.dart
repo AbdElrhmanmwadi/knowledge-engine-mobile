@@ -4,6 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'core/localization/locale_controller.dart';
 import 'core/onboarding/onboarding_provider.dart';
+import 'core/theme/app_icons.dart';
 import 'core/theme/app_theme.dart';
 import 'core/widgets/app_button.dart';
 import 'core/widgets/empty_state.dart';
@@ -184,7 +185,7 @@ GoRouter createRouter({
     appBar: AppBar(title: Text(context.l10n.error)),
     body: Center(
       child: EmptyState(
-        icon: Icons.explore_off_outlined,
+        icon: AppIcons.notFound,
         title: context.l10n.routeNotFound(state.matchedLocation),
         action: AppButton(
           label: context.l10n.goToProjects,

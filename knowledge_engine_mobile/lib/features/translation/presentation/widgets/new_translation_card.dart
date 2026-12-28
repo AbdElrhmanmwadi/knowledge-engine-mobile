@@ -4,6 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../../core/config/constants.dart';
 import '../../../../core/models/project_file.dart';
 import '../../../../core/theme/app_colors.dart';
+import '../../../../core/theme/app_icons.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/widgets/app_banner.dart';
 import '../../../../core/widgets/app_button.dart';
@@ -56,6 +57,7 @@ class NewTranslationCard extends ConsumerWidget {
 
     Widget language(String label, String value, ValueChanged<String> update) =>
         DropdownButtonFormField<String>(
+          icon: const Icon(AppIcons.expand),
           // Rebuilt when the stored languages arrive after the first frame.
           key: ValueKey('$label$value'),
           initialValue: value,
@@ -84,7 +86,7 @@ class NewTranslationCard extends ConsumerWidget {
           if (file.isEmpty)
             AppButton(
               label: l10n.chooseFile,
-              icon: Icons.folder_open_rounded,
+              icon: AppIcons.documents,
               kind: AppButtonKind.secondary,
               onPressed:
                   state.isCreatingJob ? null : () => _pickFile(context, ref),
@@ -93,7 +95,7 @@ class NewTranslationCard extends ConsumerWidget {
             Row(
               children: [
                 Icon(
-                  Icons.description_outlined,
+                  AppIcons.file,
                   color: context.colors.onSurfaceVariant,
                 ),
                 const SizedBox(width: AppSpacing.md),
@@ -199,7 +201,7 @@ class _FileSheet extends ConsumerWidget {
               if (items.isEmpty)
                 Center(
                   child: EmptyState(
-                    icon: Icons.note_add_outlined,
+                    icon: AppIcons.addFile,
                     title: l10n.noFilesInProject,
                     action: onAddDocuments == null
                         ? null

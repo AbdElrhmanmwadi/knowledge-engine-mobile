@@ -4,6 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../l10n/l10n.dart';
 import '../localization/locale_controller.dart';
 import '../theme/app_colors.dart';
+import '../theme/app_icons.dart';
 import '../theme/app_spacing.dart';
 import '../theme/theme_controller.dart';
 import 'app_button.dart';
@@ -71,7 +72,7 @@ class _AppSettingsSheet extends ConsumerWidget {
             const SizedBox(height: AppSpacing.xl),
             AppButton(
               label: l10n.logout,
-              icon: Icons.logout_rounded,
+              icon: AppIcons.signOut,
               kind: AppButtonKind.secondary,
               onPressed: () {
                 Navigator.of(context).pop();
@@ -135,7 +136,7 @@ class AppSettingsButton extends StatelessWidget {
   @override
   Widget build(BuildContext context) => IconButton(
         tooltip: context.l10n.settings,
-        icon: const Icon(Icons.settings_outlined),
+        icon: const Icon(AppIcons.settings),
         onPressed: () => showAppSettings(context, onSignOut: onSignOut),
       );
 }

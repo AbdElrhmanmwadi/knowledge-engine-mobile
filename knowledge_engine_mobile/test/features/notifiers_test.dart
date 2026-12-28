@@ -142,6 +142,20 @@ void main() {
     ]);
   });
 
+  test('a session rejected at start forgets recent projects', () async {
+    FlutterSecureStorage.setMockInitialValues({
+      for (final key in ['auth_access_token', 'auth_refresh_token']) key: 'old',
+    });
+    reply = (_) => jsonReply(401, {'detail': 'revoked'});
+    final container = ProviderContainer();
+    addTearDown(container.dispose);
+    container.listen(authNotifierProvider, (_, _) {});
+    await settle();
+    expect(adapter.paths, isNotEmpty);
+    expect(container.read(authNotifierProvider), AuthStatus.unauthenticated);
+    expect(await container.read(recentProjectsProvider.future), isEmpty);
+  });
+
   test('signing out forgets recent projects', () async {
     final container = signedIn();
     expect(await container.read(recentProjectsProvider.future), [7, 8]);

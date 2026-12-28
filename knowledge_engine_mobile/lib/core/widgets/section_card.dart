@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../theme/app_colors.dart';
+import '../theme/app_icons.dart';
 import '../theme/app_spacing.dart';
 
 /// A titled block of a page.
@@ -72,7 +73,7 @@ class MoreOptions extends StatelessWidget {
     required this.title,
     required this.children,
     this.subtitle,
-    this.icon = Icons.tune_rounded,
+    this.icon = AppIcons.options,
     this.initiallyExpanded = false,
     this.onChanged,
   });

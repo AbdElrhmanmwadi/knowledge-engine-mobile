@@ -7,6 +7,7 @@ import 'package:permission_handler/permission_handler.dart';
 import 'package:record/record.dart';
 
 import '../../../../core/network/user_friendly_error.dart';
+import '../../../../core/theme/app_icons.dart';
 import '../../../../l10n/l10n.dart';
 import '../../../../l10n/messages.dart';
 import '../../data/repositories/voice_repository.dart';
@@ -173,7 +174,7 @@ class _VoiceInputButtonState extends State<VoiceInputButton> {
               foregroundColor: scheme.onError,
             )
           : null,
-      icon: Icon(_isRecording ? Icons.stop_rounded : Icons.mic_none_rounded),
+      icon: Icon(_isRecording ? AppIcons.stop : AppIcons.voice),
     );
   }
 }

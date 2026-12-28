@@ -59,7 +59,7 @@ dependencies:
   just_audio: ^0.10.5
   permission_handler: ^12.0.1
   google_sign_in: ^7.2.0
-
+  iconsax_plus: ^1.0.0
 dev_dependencies:
   flutter_test:
     sdk: flutter
@@ -131,6 +131,8 @@ flutter:
 flutter_native_splash:
   color: "#063F3A"
   image: assets/app_icon/app_icon.png
+  android_12:
+    color: "#063F3A"
   android: true
   ios: true
   web: false

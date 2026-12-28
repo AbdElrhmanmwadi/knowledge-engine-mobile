@@ -5,6 +5,7 @@ import 'package:intl/intl.dart';
 import '../../../../core/config/constants.dart';
 import '../../../../core/models/project_file.dart';
 import '../../../../core/theme/app_colors.dart';
+import '../../../../core/theme/app_icons.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/widgets/app_banner.dart';
 import '../../../../core/widgets/section_card.dart';
@@ -29,7 +30,7 @@ class ProjectFilesCard extends ConsumerWidget {
       title: l10n.projectFiles,
       trailing: IconButton(
         tooltip: l10n.refresh,
-        icon: const Icon(Icons.refresh_rounded),
+        icon: const Icon(AppIcons.refresh),
         onPressed: files.isLoading
             ? null
             : () => ref.invalidate(projectFilesProvider(projectId)),
@@ -93,7 +94,7 @@ class ProjectFileTile extends StatelessWidget {
       contentPadding: EdgeInsets.zero,
       minTileHeight: 76,
       leading: ToneAvatar(
-        icon: Icons.description_outlined,
+        icon: AppIcons.file,
         // One colour per file type.
         seed: SupportedFileTypes.extensions.indexOf(
           '.${file.fileName.split('.').last.toLowerCase()}',
@@ -106,7 +107,7 @@ class ProjectFileTile extends StatelessWidget {
         style: context.text.bodyLarge,
       ),
       subtitle: details.isEmpty ? null : Text(details),
-      trailing: selected ? const Icon(Icons.check_rounded) : null,
+      trailing: selected ? const Icon(AppIcons.done) : null,
       selected: selected,
       onTap: onTap,
     );

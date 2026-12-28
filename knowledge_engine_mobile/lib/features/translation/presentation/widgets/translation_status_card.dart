@@ -5,6 +5,7 @@ import 'package:intl/intl.dart';
 import '../../../../core/config/constants.dart';
 import '../../../../core/models/project_file.dart';
 import '../../../../core/theme/app_colors.dart';
+import '../../../../core/theme/app_icons.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/widgets/app_badge.dart';
 import '../../../../core/widgets/app_banner.dart';
@@ -60,22 +61,22 @@ class TranslationStatusCard extends ConsumerWidget {
         JobStatus.completed => AppBadge(
             label: l10n.statusCompleted,
             tone: BannerTone.success,
-            icon: Icons.check_rounded,
+            icon: AppIcons.done,
           ),
         JobStatus.failed => AppBadge(
             label: l10n.statusFailed,
             tone: BannerTone.error,
-            icon: Icons.close_rounded,
+            icon: AppIcons.error,
           ),
         JobStatus.processing => AppBadge(
             label: l10n.statusProcessing,
             tone: BannerTone.info,
-            icon: Icons.sync_rounded,
+            icon: AppIcons.refresh,
           ),
         _ => AppBadge(
             label: l10n.statusPending,
             tone: BannerTone.warning,
-            icon: Icons.schedule_rounded,
+            icon: AppIcons.waiting,
           ),
       },
       child: Column(
@@ -123,14 +124,14 @@ class TranslationStatusCard extends ConsumerWidget {
           if (completed)
             AppButton(
               label: state.isDownloading ? l10n.downloading : l10n.download,
-              icon: Icons.download_rounded,
+              icon: AppIcons.download,
               loading: state.isDownloading,
               onPressed: () => _download(context, notifier),
             )
           else if (!failed)
             AppButton(
               label: state.isCheckingStatus ? l10n.checking : l10n.refresh,
-              icon: Icons.refresh_rounded,
+              icon: AppIcons.refresh,
               kind: AppButtonKind.secondary,
               loading: state.isCheckingStatus,
               onPressed: state.canCheck ? notifier.checkJobStatus : null,
@@ -152,6 +153,7 @@ class TranslationStatusCard extends ConsumerWidget {
                 ),
                 const SizedBox(height: AppSpacing.sm),
                 DropdownButtonFormField<int>(
+                  icon: const Icon(AppIcons.expand),
                   initialValue: state.refreshIntervalSeconds,
                   decoration:
                       InputDecoration(labelText: l10n.refreshIntervalLabel),

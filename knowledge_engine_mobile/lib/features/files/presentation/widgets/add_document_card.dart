@@ -4,6 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../../core/config/constants.dart';
 import '../../../../core/theme/app_colors.dart';
+import '../../../../core/theme/app_icons.dart';
 import '../../../../core/theme/app_radius.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/theme/brand_colors.dart';
@@ -39,7 +40,7 @@ class AddDocumentCard extends ConsumerWidget {
           if (fileName == null) ...[
             AppButton(
               label: l10n.chooseFile,
-              icon: Icons.attach_file_rounded,
+              icon: AppIcons.attach,
               onPressed: notifier.selectFile,
             ),
             const SizedBox(height: AppSpacing.sm),
@@ -55,7 +56,7 @@ class AddDocumentCard extends ConsumerWidget {
               const SizedBox(height: AppSpacing.md),
               AppButton(
                 label: l10n.addAnotherDocument,
-                icon: Icons.add_rounded,
+                icon: AppIcons.add,
                 onPressed: state.isBusy ? null : notifier.selectFile,
               ),
             ] else ...[

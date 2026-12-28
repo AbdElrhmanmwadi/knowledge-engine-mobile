@@ -45,9 +45,11 @@ class AuthNotifier extends Notifier<AuthStatus> {
     try {
       final tokens = await _repository.restoreSession();
       if (state == AuthStatus.unknown) {
-        state = tokens != null
-            ? AuthStatus.authenticated
-            : AuthStatus.unauthenticated;
+        if (tokens == null) {
+          await _endSession();
+        } else {
+          state = AuthStatus.authenticated;
+        }
       }
     } catch (_) {
       if (state == AuthStatus.unknown) {

@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../../core/theme/app_colors.dart';
+import '../../../../core/theme/app_icons.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/widgets/answer_text.dart';
 import '../../../../core/widgets/app_banner.dart';
@@ -85,7 +86,7 @@ class _ChatHistorySheet extends ConsumerWidget {
             else if (sessions.isEmpty && state.sessionsError == null)
               Center(
                 child: EmptyState(
-                  icon: Icons.forum_outlined,
+                  icon: AppIcons.chatFilled,
                   title: l10n.agentNoSessions,
                 ),
               ),
@@ -93,7 +94,7 @@ class _ChatHistorySheet extends ConsumerWidget {
               ListTile(
                 contentPadding: EdgeInsets.zero,
                 selected: session.sessionId == state.sessionId,
-                leading: const Icon(Icons.chat_bubble_outline_rounded),
+                leading: const Icon(AppIcons.chat),
                 title: Text(
                   session.title.trim().isEmpty
                       ? l10n.agentUntitledSession
@@ -109,7 +110,7 @@ class _ChatHistorySheet extends ConsumerWidget {
                 ),
                 trailing: IconButton(
                   tooltip: l10n.agentDeleteSession,
-                  icon: const Icon(Icons.delete_outline_rounded),
+                  icon: const Icon(AppIcons.delete),
                   onPressed: () => _delete(context, ref, session.sessionId),
                 ),
                 onTap: () => Navigator.of(context).pop(session.sessionId),

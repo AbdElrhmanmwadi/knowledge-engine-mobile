@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../theme/app_colors.dart';
+import '../theme/app_icons.dart';
 import '../theme/app_radius.dart';
 
 enum BannerTone { info, success, warning, error }
@@ -32,22 +33,22 @@ class AppBanner extends StatelessWidget {
   Widget build(BuildContext context) {
     final (icon, color, fill) = switch (tone) {
       BannerTone.info => (
-          Icons.info_outline_rounded,
+          AppIcons.info,
           context.colors.onPrimaryContainer,
           context.colors.primaryContainer,
         ),
       BannerTone.success => (
-          Icons.check_circle_outline_rounded,
+          AppIcons.done,
           context.status.success,
           context.status.successContainer,
         ),
       BannerTone.warning => (
-          Icons.warning_amber_rounded,
+          AppIcons.warning,
           context.status.warning,
           context.status.warningContainer,
         ),
       BannerTone.error => (
-          Icons.error_outline_rounded,
+          AppIcons.error,
           context.colors.onErrorContainer,
           context.colors.errorContainer,
         ),

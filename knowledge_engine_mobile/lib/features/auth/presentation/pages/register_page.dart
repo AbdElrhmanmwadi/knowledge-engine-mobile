@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../../../core/config/constants.dart';
+import '../../../../core/theme/app_icons.dart';
 import '../../../../core/widgets/app_banner.dart';
 import '../../../../l10n/l10n.dart';
 import '../providers/auth_notifier.dart';
@@ -98,7 +99,7 @@ class _RegisterPageState extends ConsumerState<RegisterPage> {
         subtitle: l10n.checkYourEmailSubtitle,
         children: [
           Icon(
-            Icons.mark_email_unread_outlined,
+            AppIcons.emailSent,
             size: 48,
             color: Theme.of(context).colorScheme.primary,
           ),
@@ -143,7 +144,7 @@ class _RegisterPageState extends ConsumerState<RegisterPage> {
           controller: _emailController,
           label: l10n.email,
           hint: l10n.emailHint,
-          icon: Icons.alternate_email_rounded,
+          icon: AppIcons.email,
           keyboardType: TextInputType.emailAddress,
           textInputAction: TextInputAction.next,
           autofillHints: const [AutofillHints.email],
@@ -154,7 +155,7 @@ class _RegisterPageState extends ConsumerState<RegisterPage> {
         AuthTextField(
           controller: _usernameController,
           label: l10n.username,
-          icon: Icons.person_outline_rounded,
+          icon: AppIcons.person,
           textInputAction: TextInputAction.next,
           autofillHints: const [AutofillHints.newUsername],
           errorText: _usernameError,
@@ -165,7 +166,7 @@ class _RegisterPageState extends ConsumerState<RegisterPage> {
           controller: _passwordController,
           label: l10n.password,
           hint: l10n.authPasswordRule,
-          icon: Icons.lock_outline_rounded,
+          icon: AppIcons.password,
           obscureText: true,
           textInputAction: TextInputAction.done,
           autofillHints: const [AutofillHints.newPassword],

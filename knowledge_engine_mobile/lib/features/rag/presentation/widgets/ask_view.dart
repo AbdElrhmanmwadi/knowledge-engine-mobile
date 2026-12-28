@@ -4,6 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../../core/config/constants.dart';
 import '../../../../core/theme/app_colors.dart';
+import '../../../../core/theme/app_icons.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/widgets/answer_text.dart';
 import '../../../../core/widgets/app_banner.dart';
@@ -96,7 +97,7 @@ class _AskViewState extends ConsumerState<AskView> {
               if (state.isAnswering)
                 AppButton(
                   label: l10n.stop,
-                  icon: Icons.stop_rounded,
+                  icon: AppIcons.stop,
                   kind: AppButtonKind.secondary,
                   onPressed: notifier.cancelAnswer,
                 )
@@ -145,7 +146,7 @@ class _Answer extends StatelessWidget {
           : finished
               ? IconButton(
                   tooltip: l10n.copy,
-                  icon: const Icon(Icons.copy_rounded, size: 20),
+                  icon: const Icon(AppIcons.copy, size: 20),
                   onPressed: () async {
                     await Clipboard.setData(ClipboardData(text: answer));
                     if (context.mounted) showToast(context, l10n.copied);
@@ -211,7 +212,7 @@ class _TechnicalDetails extends StatelessWidget {
 
     return MoreOptions(
       title: l10n.technicalDetails,
-      icon: Icons.code_rounded,
+      icon: AppIcons.technical,
       children: [
         if (response.retrievedChunks case final count?)
           Text(l10n.sourceCount(count), style: context.text.bodySmall),
@@ -221,7 +222,7 @@ class _TechnicalDetails extends StatelessWidget {
           alignment: AlignmentDirectional.centerStart,
           child: AppButton(
             label: l10n.copy,
-            icon: Icons.copy_rounded,
+            icon: AppIcons.copy,
             kind: AppButtonKind.text,
             onPressed: () async {
               await Clipboard.setData(ClipboardData(text: text));

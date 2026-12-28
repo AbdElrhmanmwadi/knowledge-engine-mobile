@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../../../../core/theme/app_icons.dart';
 import '../../../../core/theme/brand_colors.dart';
 import '../../../../l10n/l10n.dart';
 import '../../../agent/presentation/pages/agent_chat_page.dart';
@@ -62,28 +63,28 @@ class _DashboardPageState extends State<DashboardPage> {
     final l10n = context.l10n;
     return switch (section) {
       ProjectSection.chat => (
-        Icons.chat_bubble_outline_rounded,
-        Icons.chat_bubble_rounded,
+        AppIcons.chat,
+        AppIcons.chatFilled,
         l10n.navChat,
       ),
       ProjectSection.documents => (
-        Icons.folder_outlined,
-        Icons.folder_rounded,
+        AppIcons.documents,
+        AppIcons.documentsFilled,
         l10n.documents,
       ),
       ProjectSection.ask => (
-        Icons.manage_search_rounded,
-        Icons.manage_search_rounded,
+        AppIcons.ask,
+        AppIcons.askFilled,
         l10n.navAsk,
       ),
       ProjectSection.voice => (
-        Icons.mic_none_rounded,
-        Icons.mic_rounded,
+        AppIcons.voice,
+        AppIcons.voiceFilled,
         l10n.navVoice,
       ),
       ProjectSection.translate => (
-        Icons.translate_rounded,
-        Icons.translate_rounded,
+        AppIcons.translate,
+        AppIcons.translateFilled,
         l10n.navTranslate,
       ),
     };

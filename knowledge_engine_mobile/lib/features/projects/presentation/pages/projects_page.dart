@@ -7,6 +7,7 @@ import 'package:go_router/go_router.dart';
 import 'package:intl/intl.dart';
 
 import '../../../../core/theme/app_colors.dart';
+import '../../../../core/theme/app_icons.dart';
 import '../../../../core/theme/app_radius.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/theme/brand_colors.dart';
@@ -129,7 +130,7 @@ class _ProjectsPageState extends ConsumerState<ProjectsPage> {
         actions: [
           IconButton(
             tooltip: l10n.openByNumber,
-            icon: const Icon(Icons.tag_rounded),
+            icon: const Icon(AppIcons.number),
             onPressed: _openByNumber,
           ),
           AppSettingsButton(onSignOut: _signOut),
@@ -149,7 +150,7 @@ class _ProjectsPageState extends ConsumerState<ProjectsPage> {
           const SizedBox(height: 20),
           AppButton(
             label: creating ? l10n.creating : l10n.newProject,
-            icon: Icons.add_rounded,
+            icon: AppIcons.add,
             kind: AppButtonKind.accent,
             loading: creating,
             onPressed: _create,
@@ -190,7 +191,7 @@ class _ProjectsPageState extends ConsumerState<ProjectsPage> {
           else if (entries.isEmpty && !server.hasError)
             Center(
               child: EmptyState(
-                icon: Icons.create_new_folder_outlined,
+                icon: AppIcons.addFolder,
                 title: l10n.noProjectsYet,
                 message: l10n.noProjectsHint,
               ),
@@ -237,7 +238,7 @@ class _ProjectTile extends StatelessWidget {
           borderRadius: AppRadius.card,
         ),
         child: Icon(
-          Icons.delete_outline_rounded,
+          AppIcons.delete,
           color: context.colors.onErrorContainer,
         ),
       ),
@@ -248,7 +249,7 @@ class _ProjectTile extends StatelessWidget {
           onTap: onOpen,
           minTileHeight: 80,
           contentPadding: EdgeInsets.zero,
-          leading: ToneAvatar(icon: Icons.folder_outlined, seed: entry.id),
+          leading: ToneAvatar(icon: AppIcons.documentsFilled, seed: entry.id),
           title: Text(l10n.projectNumber(entry.id)),
           subtitle: deleting
               ? Text(l10n.deleting)
@@ -272,14 +273,14 @@ class _ProjectTile extends StatelessWidget {
                   children: [
                     PopupMenuButton<void>(
                       tooltip: l10n.moreActionsFor(entry.id),
-                      icon: const Icon(Icons.more_vert_rounded),
+                      icon: const Icon(AppIcons.more),
                       itemBuilder: (_) => [
                         PopupMenuItem(
                           onTap: onDelete,
                           child: Row(
                             children: [
                               Icon(
-                                Icons.delete_outline_rounded,
+                                AppIcons.delete,
                                 color: context.colors.error,
                               ),
                               const SizedBox(width: AppSpacing.md),
@@ -292,7 +293,7 @@ class _ProjectTile extends StatelessWidget {
                         ),
                       ],
                     ),
-                    const DirectionalIcon(Icons.chevron_right_rounded),
+                    const DirectionalIcon(AppIcons.open),
                   ],
                 ),
         ),

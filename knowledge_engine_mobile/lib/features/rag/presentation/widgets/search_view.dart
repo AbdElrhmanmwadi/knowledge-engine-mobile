@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../../core/config/constants.dart';
 import '../../../../core/theme/app_colors.dart';
+import '../../../../core/theme/app_icons.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/widgets/app_banner.dart';
 import '../../../../core/widgets/app_button.dart';
@@ -42,7 +43,7 @@ class SearchView extends ConsumerWidget {
                 onSubmitted: (_) => notifier.performSearch(),
                 decoration: InputDecoration(
                   labelText: l10n.searchQuery,
-                  prefixIcon: const Icon(Icons.search_rounded),
+                  prefixIcon: const Icon(AppIcons.search),
                 ),
               ),
               MoreOptions(
@@ -109,7 +110,7 @@ class SearchView extends ConsumerWidget {
                       ],
                       MoreOptions(
                         title: l10n.technicalDetails,
-                        icon: Icons.code_rounded,
+                        icon: AppIcons.technical,
                         children: [
                           for (final (index, item)
                               in response.searchResults.indexed)

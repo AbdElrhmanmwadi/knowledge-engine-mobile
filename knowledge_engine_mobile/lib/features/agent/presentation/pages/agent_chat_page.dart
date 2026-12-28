@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../../core/theme/app_colors.dart';
+import '../../../../core/theme/app_icons.dart';
 import '../../../../core/theme/app_radius.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/theme/brand_colors.dart';
@@ -125,12 +126,12 @@ class _AgentChatPageState extends ConsumerState<AgentChatPage> {
       actions: [
         IconButton(
           tooltip: l10n.agentHistory,
-          icon: const Icon(Icons.history_rounded),
+          icon: const Icon(AppIcons.history),
           onPressed: _openHistory,
         ),
         IconButton(
           tooltip: l10n.agentNewChat,
-          icon: const Icon(Icons.add_comment_outlined),
+          icon: const Icon(AppIcons.newChat),
           disabledColor: BrandColors.onFieldMuted.withValues(alpha: 0.5),
           onPressed: state.hasMessages ? _startNewChat : null,
         ),
@@ -371,17 +372,17 @@ class _EmptyChat extends ConsumerWidget {
       child: SingleChildScrollView(
         child: noDocuments
             ? EmptyState(
-                icon: Icons.note_add_outlined,
+                icon: AppIcons.addFile,
                 title: l10n.chatNeedsDocuments,
                 message: l10n.chatNeedsDocumentsBody,
                 action: AppButton(
                   label: l10n.addDocument,
-                  icon: Icons.add_rounded,
+                  icon: AppIcons.add,
                   onPressed: onAddDocuments,
                 ),
               )
             : EmptyState(
-                icon: Icons.chat_bubble_outline_rounded,
+                icon: AppIcons.chatFilled,
                 title: l10n.agentEmptyTitle,
                 message: l10n.agentEmptyBody,
               ),
@@ -465,7 +466,7 @@ class _InputBar extends StatelessWidget {
                       ? null
                       : onSend,
                   icon: Icon(
-                    isSending ? Icons.stop_rounded : Icons.arrow_upward_rounded,
+                    isSending ? AppIcons.stop : AppIcons.send,
                   ),
                 ),
               ),

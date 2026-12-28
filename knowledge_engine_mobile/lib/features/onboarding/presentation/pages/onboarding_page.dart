@@ -1,9 +1,11 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import '../../../../core/onboarding/onboarding_provider.dart';
 import '../../../../core/theme/app_colors.dart';
+import '../../../../core/theme/app_icons.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/theme/brand_colors.dart';
 import '../../../../core/widgets/app_button.dart';
@@ -60,17 +62,17 @@ class _OnboardingPageState extends ConsumerState<OnboardingPage> {
     final l10n = context.l10n;
     final slides = [
       _OnboardingSlide(
-        icon: Icons.auto_stories_rounded,
+        icon: AppIcons.documentsFilled,
         title: l10n.onboardingOrganizeTitle,
         body: l10n.onboardingOrganizeBody,
       ),
       _OnboardingSlide(
-        icon: Icons.manage_search_rounded,
+        icon: AppIcons.askFilled,
         title: l10n.onboardingAskTitle,
         body: l10n.onboardingAskBody,
       ),
       _OnboardingSlide(
-        icon: Icons.translate_rounded,
+        icon: AppIcons.translateFilled,
         title: l10n.onboardingFormatsTitle,
         body: l10n.onboardingFormatsBody,
       ),
@@ -79,68 +81,72 @@ class _OnboardingPageState extends ConsumerState<OnboardingPage> {
 
     return Scaffold(
       backgroundColor: context.brand.field,
-      body: SafeArea(
-        child: Center(
-          child: ConstrainedBox(
-            constraints: const BoxConstraints(maxWidth: 480),
-            child: Padding(
-              padding: const EdgeInsets.all(AppSpacing.xl),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.stretch,
-                children: [
-                  Row(
-                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                    children: [
-                      const IconTheme(
-                        data: IconThemeData(color: BrandColors.onField),
-                        child: AppSettingsButton(),
-                      ),
-                      TextButton(
-                        onPressed: _saving ? null : _finish,
-                        style: TextButton.styleFrom(
-                          foregroundColor: BrandColors.onField,
-                        ),
-                        child: Text(l10n.skip),
-                      ),
-                    ],
-                  ),
-                  Expanded(
-                    child: PageView.builder(
-                      controller: _controller,
-                      itemCount: slides.length,
-                      onPageChanged: (value) => setState(() => _index = value),
-                      itemBuilder: (context, index) =>
-                          _OnboardingPanel(slide: slides[index]),
-                    ),
-                  ),
-                  Semantics(
-                    label: l10n.stepOf(_index + 1, slides.length),
-                    child: Row(
-                      mainAxisAlignment: MainAxisAlignment.center,
+      body: AnnotatedRegion(
+        value: SystemUiOverlayStyle.light,
+        child: SafeArea(
+          child: Center(
+            child: ConstrainedBox(
+              constraints: const BoxConstraints(maxWidth: 480),
+              child: Padding(
+                padding: const EdgeInsets.all(AppSpacing.xl),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    Row(
+                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       children: [
-                        for (var i = 0; i < slides.length; i++)
-                          Container(
-                            width: i == _index ? 24 : 8,
-                            height: 8,
-                            margin: const EdgeInsets.symmetric(horizontal: 4),
-                            decoration: BoxDecoration(
-                              color: i == _index
-                                  ? BrandColors.accent
-                                  : BrandColors.onFieldMuted,
-                              borderRadius: BorderRadius.circular(4),
-                            ),
+                        const IconTheme(
+                          data: IconThemeData(color: BrandColors.onField),
+                          child: AppSettingsButton(),
+                        ),
+                        TextButton(
+                          onPressed: _saving ? null : _finish,
+                          style: TextButton.styleFrom(
+                            foregroundColor: BrandColors.onField,
                           ),
+                          child: Text(l10n.skip),
+                        ),
                       ],
                     ),
-                  ),
-                  const SizedBox(height: AppSpacing.xl),
-                  AppButton(
-                    label: isLast ? l10n.getStarted : l10n.next,
-                    loading: _saving,
-                    kind: AppButtonKind.accent,
-                    onPressed: _next,
-                  ),
-                ],
+                    Expanded(
+                      child: PageView.builder(
+                        controller: _controller,
+                        itemCount: slides.length,
+                        onPageChanged: (value) =>
+                            setState(() => _index = value),
+                        itemBuilder: (context, index) =>
+                            _OnboardingPanel(slide: slides[index]),
+                      ),
+                    ),
+                    Semantics(
+                      label: l10n.stepOf(_index + 1, slides.length),
+                      child: Row(
+                        mainAxisAlignment: MainAxisAlignment.center,
+                        children: [
+                          for (var i = 0; i < slides.length; i++)
+                            Container(
+                              width: i == _index ? 24 : 8,
+                              height: 8,
+                              margin: const EdgeInsets.symmetric(horizontal: 4),
+                              decoration: BoxDecoration(
+                                color: i == _index
+                                    ? BrandColors.accent
+                                    : BrandColors.onFieldMuted,
+                                borderRadius: BorderRadius.circular(4),
+                              ),
+                            ),
+                        ],
+                      ),
+                    ),
+                    const SizedBox(height: AppSpacing.xl),
+                    AppButton(
+                      label: isLast ? l10n.getStarted : l10n.next,
+                      loading: _saving,
+                      kind: AppButtonKind.accent,
+                      onPressed: _next,
+                    ),
+                  ],
+                ),
               ),
             ),
           ),

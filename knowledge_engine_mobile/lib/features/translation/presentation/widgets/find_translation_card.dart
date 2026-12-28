@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../../core/theme/app_icons.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/widgets/app_banner.dart';
 import '../../../../core/widgets/app_button.dart';
@@ -29,7 +30,7 @@ class FindTranslationCard extends ConsumerWidget {
         padding: const EdgeInsets.symmetric(horizontal: AppSpacing.lg),
         child: MoreOptions(
           title: l10n.findTranslation,
-          icon: Icons.search_rounded,
+          icon: AppIcons.search,
           children: [
             TextField(
               enabled: !state.isBusy,

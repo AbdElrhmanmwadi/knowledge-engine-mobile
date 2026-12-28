@@ -6,6 +6,7 @@ import 'package:permission_handler/permission_handler.dart';
 
 import '../../../../core/config/constants.dart';
 import '../../../../core/theme/app_colors.dart';
+import '../../../../core/theme/app_icons.dart';
 import '../../../../core/theme/app_radius.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/theme/brand_colors.dart';
@@ -129,7 +130,7 @@ class _RecordingCard extends StatelessWidget {
                       ? colors.onError
                       : BrandColors.onAccent,
                 ),
-                icon: Icon(recording ? Icons.stop_rounded : Icons.mic_rounded),
+                icon: Icon(recording ? AppIcons.stop : AppIcons.voiceFilled),
                 onPressed: state.isBusy
                     ? null
                     : () {
@@ -174,7 +175,7 @@ class _RecordingCard extends StatelessWidget {
               child: Row(
                 children: [
                   Icon(
-                    Icons.check_circle_outline_rounded,
+                    AppIcons.done,
                     size: 20,
                     color: context.status.success,
                   ),
@@ -198,7 +199,7 @@ class _RecordingCard extends StatelessWidget {
           else
             AppButton(
               label: l10n.pickAudioFile,
-              icon: Icons.audio_file_outlined,
+              icon: AppIcons.audioFile,
               kind: AppButtonKind.secondary,
               onPressed: state.isBusy || recording
                   ? null
@@ -264,7 +265,7 @@ class _ResultCard extends StatelessWidget {
           Expanded(child: Text(label, style: context.text.titleSmall)),
           IconButton(
             tooltip: context.l10n.copy,
-            icon: const Icon(Icons.copy_rounded, size: 20),
+            icon: const Icon(AppIcons.copy, size: 20),
             onPressed: () async {
               await Clipboard.setData(ClipboardData(text: text));
               if (context.mounted) showToast(context, context.l10n.copied);
@@ -299,8 +300,8 @@ class _ResultCard extends StatelessWidget {
               AppButton(
                 label: state.isPlayingAudio ? l10n.stop : l10n.listenToAnswer,
                 icon: state.isPlayingAudio
-                    ? Icons.stop_rounded
-                    : Icons.volume_up_outlined,
+                    ? AppIcons.stop
+                    : AppIcons.listen,
                 kind: AppButtonKind.secondary,
                 onPressed: state.isPlayingAudio
                     ? notifier.stopPlayback
@@ -362,8 +363,8 @@ class _ReadAloudCard extends StatelessWidget {
             AppButton(
               label: state.isPlayingAudio ? l10n.stop : l10n.play,
               icon: state.isPlayingAudio
-                  ? Icons.stop_rounded
-                  : Icons.play_arrow_rounded,
+                  ? AppIcons.stop
+                  : AppIcons.play,
               onPressed: state.isPlayingAudio
                   ? notifier.stopPlayback
                   : state.isBusy

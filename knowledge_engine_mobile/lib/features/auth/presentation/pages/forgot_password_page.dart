@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../../../core/theme/app_icons.dart';
 import '../../../../core/widgets/app_banner.dart';
 import '../../../../l10n/l10n.dart';
 import '../providers/auth_notifier.dart';
@@ -116,7 +117,7 @@ class _ForgotPasswordPageState extends ConsumerState<ForgotPasswordPage> {
           controller: _emailController,
           label: l10n.email,
           hint: l10n.emailHint,
-          icon: Icons.alternate_email_rounded,
+          icon: AppIcons.email,
           keyboardType: TextInputType.emailAddress,
           textInputAction: TextInputAction.done,
           errorText: _emailError,

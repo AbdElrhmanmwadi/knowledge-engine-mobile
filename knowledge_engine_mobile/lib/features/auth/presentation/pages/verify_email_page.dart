@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../../../core/theme/app_icons.dart';
 import '../../../../core/widgets/app_banner.dart';
 import '../../../../l10n/l10n.dart';
 import '../providers/auth_notifier.dart';
@@ -81,7 +82,7 @@ class _VerifyEmailPageState extends ConsumerState<VerifyEmailPage> {
         subtitle: l10n.emailVerifiedSubtitle,
         children: [
           Icon(
-            Icons.verified_outlined,
+            AppIcons.verified,
             size: 48,
             color: Theme.of(context).colorScheme.primary,
           ),
@@ -114,7 +115,7 @@ class _VerifyEmailPageState extends ConsumerState<VerifyEmailPage> {
           controller: _tokenController,
           label: l10n.verificationTokenLabel,
           hint: l10n.verificationTokenHint,
-          icon: Icons.vpn_key_outlined,
+          icon: AppIcons.code,
           textInputAction: TextInputAction.done,
           errorText: _tokenError,
           onSubmitted: (_) => _submit(),

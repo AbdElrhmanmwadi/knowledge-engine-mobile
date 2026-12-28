@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import '../../l10n/l10n.dart';
 import '../models/project_file.dart';
 import '../theme/app_colors.dart';
+import '../theme/app_icons.dart';
 import '../theme/app_radius.dart';
 import '../theme/app_spacing.dart';
 import 'answer_text.dart';
@@ -31,7 +32,7 @@ class SourceList extends StatelessWidget {
   Widget build(BuildContext context) {
     return MoreOptions(
       title: context.l10n.sourceCount(passages.length),
-      icon: Icons.menu_book_outlined,
+      icon: AppIcons.sources,
       children: [
         for (final passage in passages)
           Padding(

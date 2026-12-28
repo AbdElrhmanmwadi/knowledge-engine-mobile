@@ -1,7 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
+import '../widgets/directional_icon.dart';
 import 'app_colors.dart';
+import 'app_icons.dart';
 import 'app_radius.dart';
 import 'app_spacing.dart';
 import 'brand_colors.dart';
@@ -92,6 +94,9 @@ abstract final class AppTheme {
         titleTextStyle: text.headlineMedium!.copyWith(
           color: BrandColors.onField,
         ),
+      ),
+      actionIconTheme: ActionIconThemeData(
+        backButtonIconBuilder: (_) => const DirectionalIcon(AppIcons.back),
       ),
       navigationBarTheme: NavigationBarThemeData(
         backgroundColor: colors.surface,
