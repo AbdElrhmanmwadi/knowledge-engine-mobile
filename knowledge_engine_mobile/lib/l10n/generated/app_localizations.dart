@@ -101,7 +101,7 @@ abstract class AppLocalizations {
   /// No description provided for @appTitle.
   ///
   /// In en, this message translates to:
-  /// **'Knowledge Engine'**
+  /// **'Voxora'**
   String get appTitle;
 
   /// No description provided for @error.
@@ -671,7 +671,7 @@ abstract class AppLocalizations {
   /// No description provided for @registerSubtitle.
   ///
   /// In en, this message translates to:
-  /// **'Set up your Knowledge Engine account'**
+  /// **'Set up your Voxora account'**
   String get registerSubtitle;
 
   /// No description provided for @username.

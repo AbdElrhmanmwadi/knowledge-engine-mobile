@@ -90,12 +90,12 @@ BEGIN
         BLOCK "040904e4"
         BEGIN
             VALUE "CompanyName", "com.abdwadi" "\0"
-            VALUE "FileDescription", "knowledge_engine_mobile" "\0"
+            VALUE "FileDescription", "Voxora" "\0"
             VALUE "FileVersion", VERSION_AS_STRING "\0"
             VALUE "InternalName", "knowledge_engine_mobile" "\0"
             VALUE "LegalCopyright", "Copyright (C) 2026 com.abdwadi. All rights reserved." "\0"
             VALUE "OriginalFilename", "knowledge_engine_mobile.exe" "\0"
-            VALUE "ProductName", "knowledge_engine_mobile" "\0"
+            VALUE "ProductName", "Voxora" "\0"
             VALUE "ProductVersion", VERSION_AS_STRING "\0"
         END
     END

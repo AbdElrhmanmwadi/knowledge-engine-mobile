@@ -1,6 +1,6 @@
 {
   "@@locale": "ar",
-  "appTitle": "محرك المعرفة",
+  "appTitle": "Voxora",
   "error": "خطأ",
   "goToProjects": "الانتقال إلى المشاريع",
   "routeNotFound": "المسار غير موجود: {location}",
@@ -95,7 +95,7 @@
   "forgotPasswordQuestion": "هل نسيت كلمة المرور؟",
   "noAccountCreateOne": "ليس لديك حساب؟ أنشئ حسابًا",
   "registerTitle": "إنشاء حساب",
-  "registerSubtitle": "أنشئ حسابك في محرك المعرفة",
+  "registerSubtitle": "أنشئ حسابك في Voxora",
   "username": "اسم المستخدم",
   "createAccount": "إنشاء حساب",
   "creatingAccount": "جارٍ إنشاء الحساب…",

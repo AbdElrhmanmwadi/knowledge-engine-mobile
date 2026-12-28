@@ -9,7 +9,7 @@ class AppLocalizationsAr extends AppLocalizations {
   AppLocalizationsAr([String locale = 'ar']) : super(locale);
 
   @override
-  String get appTitle => 'محرك المعرفة';
+  String get appTitle => 'Voxora';
 
   @override
   String get error => 'خطأ';
@@ -324,7 +324,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get registerTitle => 'إنشاء حساب';
 
   @override
-  String get registerSubtitle => 'أنشئ حسابك في محرك المعرفة';
+  String get registerSubtitle => 'أنشئ حسابك في Voxora';
 
   @override
   String get username => 'اسم المستخدم';

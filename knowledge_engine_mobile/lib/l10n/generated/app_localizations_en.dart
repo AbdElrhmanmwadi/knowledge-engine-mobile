@@ -9,7 +9,7 @@ class AppLocalizationsEn extends AppLocalizations {
   AppLocalizationsEn([String locale = 'en']) : super(locale);
 
   @override
-  String get appTitle => 'Knowledge Engine';
+  String get appTitle => 'Voxora';
 
   @override
   String get error => 'Error';
@@ -322,7 +322,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get registerTitle => 'Create account';
 
   @override
-  String get registerSubtitle => 'Set up your Knowledge Engine account';
+  String get registerSubtitle => 'Set up your Voxora account';
 
   @override
   String get username => 'Username';

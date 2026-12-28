@@ -63,7 +63,7 @@ class KnowledgeEngineApp extends ConsumerWidget {
 
     if (onboardingCompleted.isLoading || authStatus == AuthStatus.unknown) {
       return MaterialApp(
-        title: 'Knowledge Engine',
+        title: 'Voxora',
         locale: locale,
         localizationsDelegates: _localizationsDelegates,
         supportedLocales: _supportedLocales,
@@ -76,7 +76,7 @@ class KnowledgeEngineApp extends ConsumerWidget {
     }
 
     return MaterialApp.router(
-      title: 'Knowledge Engine',
+      title: 'Voxora',
       locale: locale,
       onGenerateTitle: (context) => context.l10n.appTitle,
       localizationsDelegates: _localizationsDelegates,

@@ -1,6 +1,6 @@
-# Knowledge Engine Mobile
+# Voxora Mobile
 
-Flutter client (Arabic and English) for the RAG Knowledge Engine API: upload documents,
+Flutter client (Arabic and English) for Voxora, built on the RAG Knowledge Engine API: upload documents,
 index them, and ask questions by text or voice, with streamed answers and their sources.
 
 ## Run

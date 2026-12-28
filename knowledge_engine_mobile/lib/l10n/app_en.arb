@@ -1,6 +1,6 @@
 {
   "@@locale": "en",
-  "appTitle": "Knowledge Engine",
+  "appTitle": "Voxora",
   "error": "Error",
   "goToProjects": "Go to projects",
   "routeNotFound": "Route not found: {location}",
@@ -117,7 +117,7 @@
   "forgotPasswordQuestion": "Forgot password?",
   "noAccountCreateOne": "Don't have an account? Create one",
   "registerTitle": "Create account",
-  "registerSubtitle": "Set up your Knowledge Engine account",
+  "registerSubtitle": "Set up your Voxora account",
   "username": "Username",
   "createAccount": "Create account",
   "creatingAccount": "Creating account…",
