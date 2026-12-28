@@ -22,6 +22,7 @@ import 'package:knowledge_engine_mobile/features/agent/presentation/providers/ag
 import 'package:knowledge_engine_mobile/features/auth/presentation/pages/login_page.dart';
 import 'package:knowledge_engine_mobile/features/auth/presentation/providers/auth_notifier.dart';
 import 'package:knowledge_engine_mobile/features/dashboard/presentation/pages/dashboard_page.dart';
+import 'package:knowledge_engine_mobile/features/files/presentation/pages/files_page.dart';
 import 'package:knowledge_engine_mobile/features/files/presentation/providers/files_provider.dart';
 import 'package:knowledge_engine_mobile/features/projects/presentation/pages/projects_page.dart';
 import 'package:knowledge_engine_mobile/features/projects/presentation/providers/projects_notifier.dart';
@@ -226,6 +227,38 @@ void main() {
         expect(title, isNot(contains(RegExp(r'[0-9{}]'))));
       }
     }
+  });
+
+  testWidgets('a failure further down the documents page is brought into view',
+      (tester) async {
+    await tester.pumpWidget(
+      ScreenUtilInit(
+        designSize: const Size(375, 812),
+        builder: (_, _) => const ProviderScope(
+          child: MaterialApp(
+            localizationsDelegates: AppLocalizations.localizationsDelegates,
+            supportedLocales: AppLocalizations.supportedLocales,
+            home: FilesPage(projectId: 1),
+          ),
+        ),
+      ),
+    );
+    await tester.pump(const Duration(milliseconds: 100));
+    final scroll = tester
+        .widget<CustomScrollView>(find.byType(CustomScrollView))
+        .controller!;
+    scroll.jumpTo(500);
+    await tester.pump();
+    final container =
+        ProviderScope.containerOf(tester.element(find.byType(FilesPage)));
+    await container.read(filesNotifierProvider(1).notifier).processFile();
+    await tester.pump();
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 400));
+    expect(scroll.offset, 0);
+    expect(find.textContaining('Upload a file first to get'), findsOneWidget);
+    await tester.pumpWidget(const SizedBox());
+    await tester.pump(const Duration(seconds: 1));
   });
 
   for (final (name, theme) in [

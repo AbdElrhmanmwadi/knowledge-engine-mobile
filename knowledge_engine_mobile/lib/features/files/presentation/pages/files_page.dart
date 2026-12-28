@@ -25,9 +25,36 @@ class FilesPage extends ConsumerStatefulWidget {
 }
 
 class _FilesPageState extends ConsumerState<FilesPage> {
+  final _scrollController = ScrollController();
+
+  @override
+  void dispose() {
+    _scrollController.dispose();
+    super.dispose();
+  }
+
+  /// The error banner sits above the steps, so bring it into view when an
+  /// action further down the page fails.
+  void _showErrorBanner() {
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (!mounted || !_scrollController.hasClients) return;
+      _scrollController.animateTo(
+        0,
+        duration: const Duration(milliseconds: 300),
+        curve: Curves.easeOut,
+      );
+    });
+  }
+
   @override
   Widget build(BuildContext context) {
     final state = ref.watch(filesStateProvider(widget.projectId));
+    ref.listen(
+      filesStateProvider(widget.projectId).select((s) => s.errorMessage),
+      (_, message) {
+        if (message != null) _showErrorBanner();
+      },
+    );
 
     return Scaffold(
         backgroundColor: Theme.of(context).scaffoldBackgroundColor,
@@ -35,6 +62,7 @@ class _FilesPageState extends ConsumerState<FilesPage> {
           isLoading: state.isBusy,
           message: state.activeLoadingMessage,
           child: CustomScrollView(
+            controller: _scrollController,
             slivers: [
               SliverAppBar(
                 backgroundColor: Theme.of(context).scaffoldBackgroundColor,

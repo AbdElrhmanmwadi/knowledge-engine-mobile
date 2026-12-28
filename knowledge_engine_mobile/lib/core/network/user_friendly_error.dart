@@ -32,6 +32,13 @@ class UserFriendlyError {
 
     // Status-code-ish strings sometimes become codes.
     if (code == '400') {
+      // The server often says exactly what was wrong; prefer that.
+      final reason = e.message.trim();
+      if (reason.isNotEmpty &&
+          reason.length <= 80 &&
+          !_looksTooTechnical(reason)) {
+        return reason;
+      }
       return 'That request looks invalid. Please check and try again.';
     }
     if (code == '401' || code == '403') {

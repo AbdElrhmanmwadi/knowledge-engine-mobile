@@ -1,5 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:knowledge_engine_mobile/core/network/api_exception.dart';
+import 'package:knowledge_engine_mobile/core/network/user_friendly_error.dart';
 
 void main() {
   group('ApiException.fromResponse', () {
@@ -75,6 +76,16 @@ void main() {
         parse(<String, dynamic>{'message': null, 'detail': 'why'}).message,
         'why',
       );
+    });
+
+    test('a refused request shows the reason the server gave', () {
+      String shown(dynamic data) => UserFriendlyError.message(
+            ApiException.fromResponse(statusCode: 400, responseData: data),
+          );
+      expect(shown(<String, dynamic>{'message': 'The file is empty.'}),
+          'The file is empty.');
+      expect(shown(<String, dynamic>{'signal': 'file_process_failed'}),
+          'That request looks invalid. Please check and try again.');
     });
   });
 }
