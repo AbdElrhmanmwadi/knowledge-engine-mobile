@@ -363,12 +363,17 @@ class AgentNotifier extends AsyncNotifier<AgentState> {
   void _handleStreamError(Object error, int assistantIndex) {
     final cancelled = error is ApiException && error.code == 'CANCELLED';
     final messages = <ChatMessage>[..._currentState.messages];
+    var unanswered = '';
 
     if (assistantIndex >= 0 && assistantIndex < messages.length) {
       final partial = messages[assistantIndex];
       if (partial.content.isEmpty) {
-        // Nothing streamed yet — drop the empty placeholder.
+        // Nothing streamed yet: take the question back out of the chat and
+        // return it to the input, so it can be sent again as it is.
         messages.removeAt(assistantIndex);
+        if (messages.isNotEmpty && messages.last.isUser) {
+          unanswered = messages.removeLast().content;
+        }
       } else {
         // Keep the partial answer, just stop the streaming state.
         messages[assistantIndex] = ChatMessage(
@@ -381,12 +386,13 @@ class AgentNotifier extends AsyncNotifier<AgentState> {
 
     _update(_currentState.copyWith(
       messages: messages,
+      input: unanswered,
       isSending: false,
       errorMessage: cancelled
           ? null
           : UserFriendlyError.message(
               error,
-              fallback: 'Couldn’t reach the agent. Please try again.',
+              fallback: 'The question could not be answered. Please try again.',
             ),
     ));
   }

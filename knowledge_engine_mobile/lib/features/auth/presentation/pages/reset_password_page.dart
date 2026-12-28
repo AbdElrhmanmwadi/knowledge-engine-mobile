@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../../../core/config/constants.dart';
+import '../../../../core/widgets/app_banner.dart';
 import '../../../../l10n/l10n.dart';
 import '../providers/auth_notifier.dart';
 import '../widgets/auth_widgets.dart';
@@ -102,16 +102,15 @@ class _ResetPasswordPageState extends ConsumerState<ResetPasswordPage> {
         children: [
           Icon(
             Icons.check_circle_outline_rounded,
-            size: 48.r,
-            color: Theme.of(context).colorScheme.secondary,
+            size: 48,
+            color: Theme.of(context).colorScheme.primary,
           ),
-          SizedBox(height: 20.h),
+          const SizedBox(height: 16),
           AuthSubmitButton(
             label: l10n.backToSignIn,
             loadingLabel: l10n.backToSignIn,
             isLoading: false,
             onPressed: () => context.go('/login'),
-            icon: Icons.login_rounded,
           ),
         ],
       );
@@ -124,17 +123,12 @@ class _ResetPasswordPageState extends ConsumerState<ResetPasswordPage> {
         onPressed: _isSubmitting ? null : () => context.go('/login'),
         child: Text(
           l10n.backToSignIn,
-          style: TextStyle(
-            fontSize: 13.sp,
-            color: Theme.of(context).colorScheme.primary,
-            fontWeight: FontWeight.w600,
-          ),
         ),
       ),
       children: [
         if (_errorMessage != null) ...[
-          AuthErrorBanner(message: _errorMessage!),
-          SizedBox(height: 6.h),
+          AppBanner.error(_errorMessage!),
+          const SizedBox(height: 6),
           Align(
             alignment: AlignmentDirectional.centerEnd,
             child: TextButton(
@@ -143,11 +137,10 @@ class _ResetPasswordPageState extends ConsumerState<ResetPasswordPage> {
                   : () => context.go('/auth/forgot-password'),
               child: Text(
                 l10n.requestNewLink,
-                style: TextStyle(fontSize: 12.sp),
               ),
             ),
           ),
-          SizedBox(height: 8.h),
+          const SizedBox(height: 8),
         ],
         if (!_hasLinkToken) ...[
           AuthTextField(
@@ -159,7 +152,7 @@ class _ResetPasswordPageState extends ConsumerState<ResetPasswordPage> {
             errorText: _tokenError,
             enabled: !_isSubmitting,
           ),
-          SizedBox(height: 14.h),
+          const SizedBox(height: 16),
         ],
         AuthTextField(
           controller: _passwordController,
@@ -171,7 +164,7 @@ class _ResetPasswordPageState extends ConsumerState<ResetPasswordPage> {
           errorText: _passwordError,
           enabled: !_isSubmitting,
         ),
-        SizedBox(height: 14.h),
+        const SizedBox(height: 16),
         AuthTextField(
           controller: _confirmController,
           label: l10n.confirmPassword,
@@ -182,13 +175,12 @@ class _ResetPasswordPageState extends ConsumerState<ResetPasswordPage> {
           onSubmitted: (_) => _submit(),
           enabled: !_isSubmitting,
         ),
-        SizedBox(height: 18.h),
+        const SizedBox(height: 16),
         AuthSubmitButton(
           label: l10n.resetPasswordButton,
           loadingLabel: l10n.resetting,
           isLoading: _isSubmitting,
           onPressed: _submit,
-          icon: Icons.lock_reset_rounded,
         ),
       ],
     );

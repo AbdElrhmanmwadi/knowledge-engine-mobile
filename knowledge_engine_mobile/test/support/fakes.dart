@@ -1,6 +1,7 @@
+import 'package:flutter/services.dart';
+import 'package:flutter_test/flutter_test.dart';
 import 'dart:async';
 import 'dart:convert';
-import 'dart:typed_data';
 
 import 'package:dio/dio.dart';
 import 'package:knowledge_engine_mobile/core/auth/auth_token_storage.dart';
@@ -70,3 +71,16 @@ ResponseBody jsonReply(int status, Object body) => ResponseBody.fromString(
         Headers.contentTypeHeader: ['application/json'],
       },
     );
+
+/// The recorder and the player have no implementation on the test machine.
+void ignoreAudioPlugins() {
+  final messenger =
+      TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger;
+  for (final channel in const [
+    'com.llfbandit.record/messages',
+    'xyz.luan/audioplayers',
+    'xyz.luan/audioplayers.global',
+  ]) {
+    messenger.setMockMethodCallHandler(MethodChannel(channel), (_) async => null);
+  }
+}

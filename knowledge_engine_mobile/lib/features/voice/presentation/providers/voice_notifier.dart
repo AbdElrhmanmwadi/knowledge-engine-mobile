@@ -67,22 +67,6 @@ class VoiceState {
   bool get hasAudioFile =>
       selectedAudioPath != null && selectedAudioPath!.trim().isNotEmpty;
 
-  String? get activeLoadingMessage {
-    if (isSttLoading) {
-      return 'Transcribing audio...';
-    }
-    if (isTtsLoading) {
-      return 'Generating speech...';
-    }
-    if (isVoiceChatLoading) {
-      return 'Voice chat in progress...';
-    }
-    if (isPlayingAudio) {
-      return 'Playing audio...';
-    }
-    return null;
-  }
-
   static const Object _unset = Object();
 
   VoiceState copyWith({
@@ -191,7 +175,7 @@ class VoiceNotifier extends AsyncNotifier<VoiceState> {
     if (trimmed.isEmpty) {
       _updateState(_currentState.copyWith(
         voiceChatLimitError:
-            'Limit must be between ${ValidationConstants.minVoiceChatLimit} and ${ValidationConstants.maxVoiceChatLimit}.',
+            'The number must be between ${ValidationConstants.minVoiceChatLimit} and ${ValidationConstants.maxVoiceChatLimit}.',
       ));
       return;
     }
@@ -201,7 +185,7 @@ class VoiceNotifier extends AsyncNotifier<VoiceState> {
         parsed > ValidationConstants.maxVoiceChatLimit) {
       _updateState(_currentState.copyWith(
         voiceChatLimitError:
-            'Limit must be between ${ValidationConstants.minVoiceChatLimit} and ${ValidationConstants.maxVoiceChatLimit}.',
+            'The number must be between ${ValidationConstants.minVoiceChatLimit} and ${ValidationConstants.maxVoiceChatLimit}.',
       ));
       return;
     }
@@ -219,7 +203,7 @@ class VoiceNotifier extends AsyncNotifier<VoiceState> {
     }
     _updateState(_currentState.copyWith(
       micPermissionDenied: true,
-      actionError: 'Microphone permission is required to record.',
+      actionError: null,
     ));
     return false;
   }
@@ -304,7 +288,7 @@ class VoiceNotifier extends AsyncNotifier<VoiceState> {
     final path = result.files.single.path;
     if (path == null || path.isEmpty) {
       _updateState(_currentState.copyWith(
-        actionError: 'Could not read the selected file path.',
+        actionError: 'This file cannot be read on this device. Choose another one.',
       ));
       return;
     }
@@ -462,7 +446,7 @@ class VoiceNotifier extends AsyncNotifier<VoiceState> {
     final bytes = _currentState.lastTtsWavBytes;
     if (bytes == null || bytes.isEmpty) {
       _updateState(_currentState.copyWith(
-        actionError: 'No generated audio yet. Run TTS or voice chat first.',
+        actionError: 'There is no audio to play yet.',
       ));
       return;
     }
@@ -474,7 +458,7 @@ class VoiceNotifier extends AsyncNotifier<VoiceState> {
     final decoded = _decodeOptionalBase64Wav(b64);
     if (decoded == null || decoded.isEmpty) {
       _updateState(_currentState.copyWith(
-        actionError: 'No voice reply audio in the last response.',
+        actionError: 'The last answer came without audio.',
       ));
       return;
     }

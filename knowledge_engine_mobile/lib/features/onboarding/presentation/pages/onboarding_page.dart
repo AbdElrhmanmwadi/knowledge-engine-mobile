@@ -1,10 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:go_router/go_router.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import '../../../../core/onboarding/onboarding_provider.dart';
-import '../../../../core/widgets/wave_background.dart';
+import '../../../../core/theme/app_colors.dart';
+import '../../../../core/theme/app_spacing.dart';
+import '../../../../core/widgets/app_button.dart';
+import '../../../../core/widgets/app_settings_sheet.dart';
 import '../../../../l10n/l10n.dart';
 
 class OnboardingPage extends ConsumerStatefulWidget {
@@ -54,8 +56,6 @@ class _OnboardingPageState extends ConsumerState<OnboardingPage> {
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    final colors = theme.colorScheme;
     final l10n = context.l10n;
     final slides = [
       _OnboardingSlide(
@@ -77,94 +77,65 @@ class _OnboardingPageState extends ConsumerState<OnboardingPage> {
     final isLast = _index == slides.length - 1;
 
     return Scaffold(
-      backgroundColor: theme.scaffoldBackgroundColor,
-      body: Stack(
-        fit: StackFit.expand,
-        children: [
-          // Animated wave background (same style as the Files page).
-          Container(
-            decoration: BoxDecoration(
-              gradient: LinearGradient(
-                begin: Alignment.topLeft,
-                end: Alignment.bottomRight,
-                colors: [
-                  theme.scaffoldBackgroundColor,
-                  colors.primary.withValues(alpha: 0.35),
-                  colors.secondary.withValues(alpha: 0.1),
-                ],
-              ),
-            ),
-          ),
-          Positioned(
-            left: 0,
-            right: 0,
-            bottom: 0,
-            height: 220.h,
-            child: AnimatedWaves(
-              color1: colors.primary.withValues(alpha: 0.16),
-              color2: colors.secondary.withValues(alpha: 0.1),
-            ),
-          ),
-          SafeArea(
-        child: Padding(
-          padding: EdgeInsets.fromLTRB(24.w, 20.h, 24.w, 24.h),
-          child: Column(
-            children: [
-              Align(
-                alignment: AlignmentDirectional.centerEnd,
-                child: TextButton(
-                  onPressed: _saving ? null : _finish,
-                  child: Text(l10n.skip),
-                ),
-              ),
-              Expanded(
-                child: PageView.builder(
-                  controller: _controller,
-                  itemCount: slides.length,
-                  onPageChanged: (value) => setState(() => _index = value),
-                  itemBuilder: (context, index) => _OnboardingPanel(
-                    slide: slides[index],
-                  ),
-                ),
-              ),
-              Row(
-                mainAxisAlignment: MainAxisAlignment.center,
+      body: SafeArea(
+        child: Center(
+          child: ConstrainedBox(
+            constraints: const BoxConstraints(maxWidth: 480),
+            child: Padding(
+              padding: const EdgeInsets.all(AppSpacing.xl),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
-                  for (var i = 0; i < slides.length; i++)
-                    AnimatedContainer(
-                      duration: const Duration(milliseconds: 180),
-                      width: i == _index ? 22 : 8,
-                      height: 8.h,
-                      margin: EdgeInsets.symmetric(horizontal: 4.w),
-                      decoration: BoxDecoration(
-                        color: i == _index
-                            ? colors.primary
-                            : colors.onSurface.withValues(alpha: 0.18),
-                        borderRadius: BorderRadius.circular(999.r),
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    children: [
+                      const AppSettingsButton(),
+                      TextButton(
+                        onPressed: _saving ? null : _finish,
+                        child: Text(l10n.skip),
                       ),
+                    ],
+                  ),
+                  Expanded(
+                    child: PageView.builder(
+                      controller: _controller,
+                      itemCount: slides.length,
+                      onPageChanged: (value) => setState(() => _index = value),
+                      itemBuilder: (context, index) =>
+                          _OnboardingPanel(slide: slides[index]),
                     ),
+                  ),
+                  Semantics(
+                    label: l10n.stepOf(_index + 1, slides.length),
+                    child: Row(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: [
+                        for (var i = 0; i < slides.length; i++)
+                          Container(
+                            width: i == _index ? 24 : 8,
+                            height: 8,
+                            margin: const EdgeInsets.symmetric(horizontal: 4),
+                            decoration: BoxDecoration(
+                              color: i == _index
+                                  ? context.colors.primary
+                                  : context.colors.outline,
+                              borderRadius: BorderRadius.circular(4),
+                            ),
+                          ),
+                      ],
+                    ),
+                  ),
+                  const SizedBox(height: AppSpacing.xl),
+                  AppButton(
+                    label: isLast ? l10n.getStarted : l10n.next,
+                    loading: _saving,
+                    onPressed: _next,
+                  ),
                 ],
               ),
-              SizedBox(height: 28.h),
-              SizedBox(
-                width: double.infinity,
-                height: 52.h,
-                child: FilledButton(
-                  onPressed: _saving ? null : _next,
-                  child: _saving
-                      ? SizedBox(
-                          width: 20.w,
-                          height: 20.h,
-                          child: const CircularProgressIndicator(strokeWidth: 2),
-                        )
-                      : Text(isLast ? l10n.getStarted : l10n.next),
-                ),
-              ),
-            ],
+            ),
           ),
         ),
-          ),
-        ],
       ),
     );
   }
@@ -177,43 +148,28 @@ class _OnboardingPanel extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    final colors = theme.colorScheme;
-
-    return Column(
-      mainAxisAlignment: MainAxisAlignment.center,
-      children: [
-        Container(
-          width: 112.w,
-          height: 112.h,
-          decoration: BoxDecoration(
-            color: colors.primary.withValues(alpha: 0.12),
-            borderRadius: BorderRadius.circular(28.r),
-            border: Border.all(color: colors.primary.withValues(alpha: 0.24)),
-          ),
-          child: Icon(slide.icon, size: 52.r, color: colors.primary),
-        ),
-        SizedBox(height: 36.h),
-        Text(
-          slide.title,
-          textAlign: TextAlign.center,
-          style: theme.textTheme.headlineMedium?.copyWith(
-            fontWeight: FontWeight.w700,
-          ),
-        ),
-        SizedBox(height: 14.h),
-        ConstrainedBox(
-          constraints: BoxConstraints(maxWidth: 340.w),
-          child: Text(
-            slide.body,
-            textAlign: TextAlign.center,
-            style: theme.textTheme.bodyMedium?.copyWith(
-              color: theme.textTheme.bodyMedium?.color?.withValues(alpha: 0.68),
-              height: 1.55,
+    return Center(
+      child: SingleChildScrollView(
+        child: Column(
+          children: [
+            Icon(slide.icon, size: 56, color: context.colors.primary),
+            const SizedBox(height: AppSpacing.xl),
+            Text(
+              slide.title,
+              textAlign: TextAlign.center,
+              style: context.text.headlineMedium,
             ),
-          ),
+            const SizedBox(height: AppSpacing.md),
+            Text(
+              slide.body,
+              textAlign: TextAlign.center,
+              style: context.text.bodyLarge?.copyWith(
+                color: context.colors.onSurfaceVariant,
+              ),
+            ),
+          ],
         ),
-      ],
+      ),
     );
   }
 }

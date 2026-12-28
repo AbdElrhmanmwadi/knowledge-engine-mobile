@@ -110,16 +110,10 @@ abstract class AppLocalizations {
   /// **'Error'**
   String get error;
 
-  /// No description provided for @errorWithMessage.
-  ///
-  /// In en, this message translates to:
-  /// **'Error: {message}'**
-  String errorWithMessage(Object message);
-
   /// No description provided for @goToProjects.
   ///
   /// In en, this message translates to:
-  /// **'Go to Projects'**
+  /// **'Go to projects'**
   String get goToProjects;
 
   /// No description provided for @routeNotFound.
@@ -133,24 +127,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Language'**
   String get language;
-
-  /// No description provided for @systemLanguage.
-  ///
-  /// In en, this message translates to:
-  /// **'System language'**
-  String get systemLanguage;
-
-  /// No description provided for @english.
-  ///
-  /// In en, this message translates to:
-  /// **'English'**
-  String get english;
-
-  /// No description provided for @arabic.
-  ///
-  /// In en, this message translates to:
-  /// **'Arabic'**
-  String get arabic;
 
   /// No description provided for @themeLight.
   ///
@@ -185,7 +161,7 @@ abstract class AppLocalizations {
   /// No description provided for @getStarted.
   ///
   /// In en, this message translates to:
-  /// **'Get Started'**
+  /// **'Get started'**
   String get getStarted;
 
   /// No description provided for @onboardingOrganizeTitle.
@@ -227,19 +203,13 @@ abstract class AppLocalizations {
   /// No description provided for @openProject.
   ///
   /// In en, this message translates to:
-  /// **'Open Project'**
+  /// **'Open project'**
   String get openProject;
-
-  /// No description provided for @recentProjects.
-  ///
-  /// In en, this message translates to:
-  /// **'Recent Projects'**
-  String get recentProjects;
 
   /// No description provided for @yourProjects.
   ///
   /// In en, this message translates to:
-  /// **'Your Projects'**
+  /// **'Your projects'**
   String get yourProjects;
 
   /// No description provided for @noProjectsYet.
@@ -260,16 +230,10 @@ abstract class AppLocalizations {
   /// **'Retry'**
   String get retry;
 
-  /// No description provided for @tapToOpen.
-  ///
-  /// In en, this message translates to:
-  /// **'Tap to open'**
-  String get tapToOpen;
-
   /// No description provided for @projectId.
   ///
   /// In en, this message translates to:
-  /// **'Project ID'**
+  /// **'Project number'**
   String get projectId;
 
   /// No description provided for @projectIdHint.
@@ -284,59 +248,17 @@ abstract class AppLocalizations {
   /// **'Clear'**
   String get clear;
 
-  /// No description provided for @opening.
-  ///
-  /// In en, this message translates to:
-  /// **'Opening...'**
-  String get opening;
-
-  /// No description provided for @knowledgeEngineUpper.
-  ///
-  /// In en, this message translates to:
-  /// **'KNOWLEDGE ENGINE'**
-  String get knowledgeEngineUpper;
-
-  /// No description provided for @projectsHeroTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Your projects,\nat a glance'**
-  String get projectsHeroTitle;
-
-  /// No description provided for @projectsHeroSubtitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Enter a project ID or pick a recent one'**
-  String get projectsHeroSubtitle;
-
   /// No description provided for @couldNotDeleteProject.
   ///
   /// In en, this message translates to:
   /// **'Couldn\'t delete Project {id}.'**
   String couldNotDeleteProject(int id);
 
-  /// No description provided for @errorLoadingRecentProjects.
-  ///
-  /// In en, this message translates to:
-  /// **'Error loading recent projects: {message}'**
-  String errorLoadingRecentProjects(Object message);
-
-  /// No description provided for @noRecentProjects.
-  ///
-  /// In en, this message translates to:
-  /// **'No recent projects yet'**
-  String get noRecentProjects;
-
-  /// No description provided for @openProjectAbove.
-  ///
-  /// In en, this message translates to:
-  /// **'Open a project above to see it here'**
-  String get openProjectAbove;
-
   /// No description provided for @projectNumber.
   ///
   /// In en, this message translates to:
-  /// **'Project #{id}'**
-  String projectNumber(int id);
+  /// **'Project {id}'**
+  String projectNumber(Object id);
 
   /// No description provided for @deleteProjectConfirmTitle.
   ///
@@ -350,12 +272,6 @@ abstract class AppLocalizations {
   /// **'Its files, index and answers will be permanently deleted.'**
   String get deleteProjectConfirmBody;
 
-  /// No description provided for @tapToOpenSwipeToDelete.
-  ///
-  /// In en, this message translates to:
-  /// **'Tap to open · swipe to delete'**
-  String get tapToOpenSwipeToDelete;
-
   /// No description provided for @delete.
   ///
   /// In en, this message translates to:
@@ -368,30 +284,6 @@ abstract class AppLocalizations {
   /// **'Documents'**
   String get documents;
 
-  /// No description provided for @projectBadge.
-  ///
-  /// In en, this message translates to:
-  /// **'PROJECT {id}'**
-  String projectBadge(int id);
-
-  /// No description provided for @ready.
-  ///
-  /// In en, this message translates to:
-  /// **'READY'**
-  String get ready;
-
-  /// No description provided for @addYourDocuments.
-  ///
-  /// In en, this message translates to:
-  /// **'Add your\ndocuments'**
-  String get addYourDocuments;
-
-  /// No description provided for @uploadPrepareIndexSubtitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Upload · prepare · index into knowledge base'**
-  String get uploadPrepareIndexSubtitle;
-
   /// No description provided for @stepUpload.
   ///
   /// In en, this message translates to:
@@ -401,19 +293,19 @@ abstract class AppLocalizations {
   /// No description provided for @stepPrepare.
   ///
   /// In en, this message translates to:
-  /// **'Prepare'**
+  /// **'Read and split the text'**
   String get stepPrepare;
 
   /// No description provided for @stepIndex.
   ///
   /// In en, this message translates to:
-  /// **'Index'**
+  /// **'Make it searchable'**
   String get stepIndex;
 
   /// No description provided for @chooseFile.
   ///
   /// In en, this message translates to:
-  /// **'Choose file'**
+  /// **'Choose a file'**
   String get chooseFile;
 
   /// No description provided for @selectFileToTranslate.
@@ -434,22 +326,16 @@ abstract class AppLocalizations {
   /// **'Couldn’t load this project’s files.'**
   String get couldNotLoadFiles;
 
-  /// No description provided for @statusLogCopied.
-  ///
-  /// In en, this message translates to:
-  /// **'Status log copied.'**
-  String get statusLogCopied;
-
   /// No description provided for @synthesize.
   ///
   /// In en, this message translates to:
-  /// **'Synthesize'**
+  /// **'Create audio'**
   String get synthesize;
 
   /// No description provided for @pickAudioFile.
   ///
   /// In en, this message translates to:
-  /// **'Pick audio file'**
+  /// **'Choose an audio file'**
   String get pickAudioFile;
 
   /// No description provided for @copy.
@@ -457,12 +343,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Copy'**
   String get copy;
-
-  /// No description provided for @promptCopied.
-  ///
-  /// In en, this message translates to:
-  /// **'Prompt copied to clipboard.'**
-  String get promptCopied;
 
   /// No description provided for @secondsWithCount.
   ///
@@ -476,113 +356,11 @@ abstract class AppLocalizations {
   /// **'Ask & Search'**
   String get askPageTitle;
 
-  /// No description provided for @askLeftLabel.
-  ///
-  /// In en, this message translates to:
-  /// **'Search'**
-  String get askLeftLabel;
-
-  /// No description provided for @askRightLabel.
-  ///
-  /// In en, this message translates to:
-  /// **'Ask AI'**
-  String get askRightLabel;
-
-  /// No description provided for @askHeroTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Search & ask across\nyour knowledge'**
-  String get askHeroTitle;
-
-  /// No description provided for @askHeroSubtitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Search your documents and get answers'**
-  String get askHeroSubtitle;
-
-  /// No description provided for @workspaceTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Workspace'**
-  String get workspaceTitle;
-
-  /// No description provided for @dashboardPrompt.
-  ///
-  /// In en, this message translates to:
-  /// **'What would you like to do?'**
-  String get dashboardPrompt;
-
-  /// No description provided for @featureDocumentsDesc.
-  ///
-  /// In en, this message translates to:
-  /// **'Upload & index files'**
-  String get featureDocumentsDesc;
-
-  /// No description provided for @featureAskDesc.
-  ///
-  /// In en, this message translates to:
-  /// **'Search & get answers'**
-  String get featureAskDesc;
-
-  /// No description provided for @featureVoiceTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Voice'**
-  String get featureVoiceTitle;
-
-  /// No description provided for @featureVoiceDesc.
-  ///
-  /// In en, this message translates to:
-  /// **'Speak, transcribe, listen'**
-  String get featureVoiceDesc;
-
-  /// No description provided for @featureTranslateDesc.
-  ///
-  /// In en, this message translates to:
-  /// **'Translate & download'**
-  String get featureTranslateDesc;
-
-  /// No description provided for @projectReadyTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Your project\nis ready'**
-  String get projectReadyTitle;
-
-  /// No description provided for @projectReadySubtitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Pick what you want to do next.'**
-  String get projectReadySubtitle;
-
-  /// No description provided for @voiceHeroTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Speak with your\nknowledge'**
-  String get voiceHeroTitle;
-
-  /// No description provided for @voiceHeroSubtitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Transcribe recordings · voice chat · hear answers'**
-  String get voiceHeroSubtitle;
-
-  /// No description provided for @voiceTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Voice Studio'**
-  String get voiceTitle;
-
   /// No description provided for @micAccessOff.
   ///
   /// In en, this message translates to:
   /// **'Microphone access is off. Enable it in system settings.'**
   String get micAccessOff;
-
-  /// No description provided for @audioSource.
-  ///
-  /// In en, this message translates to:
-  /// **'Audio Source'**
-  String get audioSource;
 
   /// No description provided for @settings.
   ///
@@ -590,41 +368,17 @@ abstract class AppLocalizations {
   /// **'Settings'**
   String get settings;
 
-  /// No description provided for @ragLimit.
-  ///
-  /// In en, this message translates to:
-  /// **'Sources to use'**
-  String get ragLimit;
-
-  /// No description provided for @actions.
-  ///
-  /// In en, this message translates to:
-  /// **'Actions'**
-  String get actions;
-
   /// No description provided for @speechToText.
   ///
   /// In en, this message translates to:
-  /// **'Speech to Text'**
+  /// **'Turn it into text'**
   String get speechToText;
-
-  /// No description provided for @voiceChat.
-  ///
-  /// In en, this message translates to:
-  /// **'Voice Chat'**
-  String get voiceChat;
 
   /// No description provided for @textToSpeech.
   ///
   /// In en, this message translates to:
-  /// **'Text to Speech'**
+  /// **'Read text aloud'**
   String get textToSpeech;
-
-  /// No description provided for @ttsHint.
-  ///
-  /// In en, this message translates to:
-  /// **'Enter text to synthesize…'**
-  String get ttsHint;
 
   /// No description provided for @transcript.
   ///
@@ -638,119 +392,11 @@ abstract class AppLocalizations {
   /// **'Answer'**
   String get answerLabel;
 
-  /// No description provided for @fileTranslationTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'File Translation'**
-  String get fileTranslationTitle;
-
-  /// No description provided for @translateHeroTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Translate project files'**
-  String get translateHeroTitle;
-
-  /// No description provided for @translateHeroSubtitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Create jobs · track progress · download results'**
-  String get translateHeroSubtitle;
-
-  /// No description provided for @languageExample.
-  ///
-  /// In en, this message translates to:
-  /// **'e.g. en'**
-  String get languageExample;
-
-  /// No description provided for @uploadFile.
-  ///
-  /// In en, this message translates to:
-  /// **'Upload File'**
-  String get uploadFile;
-
-  /// No description provided for @chooseSupportedFileInstruction.
-  ///
-  /// In en, this message translates to:
-  /// **'Choose a supported file and upload it to project {id}.'**
-  String chooseSupportedFileInstruction(int id);
-
-  /// No description provided for @uploading.
-  ///
-  /// In en, this message translates to:
-  /// **'Uploading…'**
-  String get uploading;
-
-  /// No description provided for @upload.
-  ///
-  /// In en, this message translates to:
-  /// **'Upload'**
-  String get upload;
-
-  /// No description provided for @noFileSelectedYet.
-  ///
-  /// In en, this message translates to:
-  /// **'No file selected yet.'**
-  String get noFileSelectedYet;
-
-  /// No description provided for @fileIdLabel.
-  ///
-  /// In en, this message translates to:
-  /// **'File ID'**
-  String get fileIdLabel;
-
   /// No description provided for @done.
   ///
   /// In en, this message translates to:
   /// **'Done'**
   String get done;
-
-  /// No description provided for @statusLog.
-  ///
-  /// In en, this message translates to:
-  /// **'STATUS LOG'**
-  String get statusLog;
-
-  /// No description provided for @noActivityYet.
-  ///
-  /// In en, this message translates to:
-  /// **'No activity yet.'**
-  String get noActivityYet;
-
-  /// No description provided for @actionsWillAppear.
-  ///
-  /// In en, this message translates to:
-  /// **'Actions will appear here with timestamps.'**
-  String get actionsWillAppear;
-
-  /// No description provided for @debugInfo.
-  ///
-  /// In en, this message translates to:
-  /// **'Debug Info'**
-  String get debugInfo;
-
-  /// No description provided for @fullPrompt.
-  ///
-  /// In en, this message translates to:
-  /// **'Full Prompt'**
-  String get fullPrompt;
-
-  /// No description provided for @chatHistory.
-  ///
-  /// In en, this message translates to:
-  /// **'Chat History'**
-  String get chatHistory;
-
-  /// No description provided for @chatHistoryCopied.
-  ///
-  /// In en, this message translates to:
-  /// **'Chat history copied to clipboard.'**
-  String get chatHistoryCopied;
-
-  /// No description provided for @dotSeparator.
-  ///
-  /// In en, this message translates to:
-  /// **'·'**
-  String get dotSeparator;
 
   /// No description provided for @recording.
   ///
@@ -770,12 +416,6 @@ abstract class AppLocalizations {
   /// **'Press stop when done'**
   String get pressStopWhenDone;
 
-  /// No description provided for @orPickAnAudioFileBelow.
-  ///
-  /// In en, this message translates to:
-  /// **'Or pick an audio file below'**
-  String get orPickAnAudioFileBelow;
-
   /// No description provided for @stop.
   ///
   /// In en, this message translates to:
@@ -794,47 +434,29 @@ abstract class AppLocalizations {
   /// **'Play'**
   String get play;
 
-  /// No description provided for @playLastVoiceReplyTooltip.
-  ///
-  /// In en, this message translates to:
-  /// **'Play last voice-chat reply only'**
-  String get playLastVoiceReplyTooltip;
-
   /// No description provided for @searchKnowledge.
   ///
   /// In en, this message translates to:
-  /// **'Search Knowledge'**
+  /// **'Search the documents'**
   String get searchKnowledge;
-
-  /// No description provided for @searchRunAgainstProject.
-  ///
-  /// In en, this message translates to:
-  /// **'Search across the documents in project {id}.'**
-  String searchRunAgainstProject(int id);
 
   /// No description provided for @searchQuery.
   ///
   /// In en, this message translates to:
-  /// **'Search query'**
+  /// **'What to look for'**
   String get searchQuery;
-
-  /// No description provided for @searchHint.
-  ///
-  /// In en, this message translates to:
-  /// **'Find a topic or keyword…'**
-  String get searchHint;
 
   /// No description provided for @resultLimit.
   ///
   /// In en, this message translates to:
-  /// **'Result limit'**
+  /// **'Number of results'**
   String get resultLimit;
 
   /// No description provided for @rangeLimit.
   ///
   /// In en, this message translates to:
-  /// **'Range: {min}–{max}'**
-  String rangeLimit(Object min, Object max);
+  /// **'From {min} to {max}'**
+  String rangeLimit(int min, int max);
 
   /// No description provided for @search.
   ///
@@ -851,32 +473,14 @@ abstract class AppLocalizations {
   /// No description provided for @askAi.
   ///
   /// In en, this message translates to:
-  /// **'Ask AI'**
+  /// **'Ask a question'**
   String get askAi;
-
-  /// No description provided for @askQuestionAboutProject.
-  ///
-  /// In en, this message translates to:
-  /// **'Ask a question about your documents in project {id}.'**
-  String askQuestionAboutProject(int id);
 
   /// No description provided for @yourQuestion.
   ///
   /// In en, this message translates to:
   /// **'Your question'**
   String get yourQuestion;
-
-  /// No description provided for @askHint.
-  ///
-  /// In en, this message translates to:
-  /// **'Ask anything about your uploaded knowledge…'**
-  String get askHint;
-
-  /// No description provided for @retrievedChunksLimit.
-  ///
-  /// In en, this message translates to:
-  /// **'Sources to use'**
-  String get retrievedChunksLimit;
 
   /// No description provided for @thinking.
   ///
@@ -893,7 +497,7 @@ abstract class AppLocalizations {
   /// No description provided for @searchResultsTitle.
   ///
   /// In en, this message translates to:
-  /// **'Search Results'**
+  /// **'Results'**
   String get searchResultsTitle;
 
   /// No description provided for @noMatchingChunks.
@@ -905,116 +509,38 @@ abstract class AppLocalizations {
   /// No description provided for @resultsForQuery.
   ///
   /// In en, this message translates to:
-  /// **'{count} result(s) for \"{query}\".'**
-  String resultsForQuery(Object count, Object query);
-
-  /// No description provided for @ms.
-  ///
-  /// In en, this message translates to:
-  /// **'{ms} ms'**
-  String ms(Object ms);
-
-  /// No description provided for @hideDetails.
-  ///
-  /// In en, this message translates to:
-  /// **'Hide details'**
-  String get hideDetails;
-
-  /// No description provided for @showDetails.
-  ///
-  /// In en, this message translates to:
-  /// **'Show details'**
-  String get showDetails;
-
-  /// No description provided for @metadata.
-  ///
-  /// In en, this message translates to:
-  /// **'Metadata'**
-  String get metadata;
-
-  /// No description provided for @createJob.
-  ///
-  /// In en, this message translates to:
-  /// **'Create Job'**
-  String get createJob;
-
-  /// No description provided for @submitTranslationRequest.
-  ///
-  /// In en, this message translates to:
-  /// **'Submit a translation request for a file in project {id}.'**
-  String submitTranslationRequest(int id);
-
-  /// No description provided for @fileId.
-  ///
-  /// In en, this message translates to:
-  /// **'File ID'**
-  String get fileId;
-
-  /// No description provided for @createdJob.
-  ///
-  /// In en, this message translates to:
-  /// **'Created job'**
-  String get createdJob;
+  /// **'{count, plural, =0{No results} one{1 result} other{{count} results}} for “{query}”'**
+  String resultsForQuery(int count, String query);
 
   /// No description provided for @translationStatus.
   ///
   /// In en, this message translates to:
-  /// **'Translation Status'**
+  /// **'Translation status'**
   String get translationStatus;
-
-  /// No description provided for @trackLatestTranslation.
-  ///
-  /// In en, this message translates to:
-  /// **'We\'ll track the latest translation request for you.'**
-  String get trackLatestTranslation;
 
   /// No description provided for @advanced.
   ///
   /// In en, this message translates to:
-  /// **'Advanced'**
+  /// **'Advanced options'**
   String get advanced;
-
-  /// No description provided for @lookUpById.
-  ///
-  /// In en, this message translates to:
-  /// **'Look up a different request by ID'**
-  String get lookUpById;
-
-  /// No description provided for @languagesLabel.
-  ///
-  /// In en, this message translates to:
-  /// **'LANGUAGES'**
-  String get languagesLabel;
 
   /// No description provided for @sourceLanguage.
   ///
   /// In en, this message translates to:
-  /// **'Source language'**
+  /// **'Translate from'**
   String get sourceLanguage;
 
   /// No description provided for @targetLanguage.
   ///
   /// In en, this message translates to:
-  /// **'Target language'**
+  /// **'Translate to'**
   String get targetLanguage;
 
   /// No description provided for @updateKnowledgeBase.
   ///
   /// In en, this message translates to:
-  /// **'Update Knowledge Base'**
+  /// **'Update the knowledge base'**
   String get updateKnowledgeBase;
-
-  /// No description provided for @finishPreparingDocument.
-  ///
-  /// In en, this message translates to:
-  /// **'Finish preparing the document first.'**
-  String get finishPreparingDocument;
-
-  /// No description provided for @makeDocumentAvailable.
-  ///
-  /// In en, this message translates to:
-  /// **'Makes your prepared document available for search and answers.'**
-  String get makeDocumentAvailable;
 
   /// No description provided for @fullRebuild.
   ///
@@ -1028,65 +554,17 @@ abstract class AppLocalizations {
   /// **'Rebuilds the knowledge base from scratch (slower).'**
   String get fullRebuildSubtitle;
 
-  /// No description provided for @indexing.
-  ///
-  /// In en, this message translates to:
-  /// **'Indexing…'**
-  String get indexing;
-
-  /// No description provided for @updateKnowledgeBaseLabel.
-  ///
-  /// In en, this message translates to:
-  /// **'Update knowledge base'**
-  String get updateKnowledgeBaseLabel;
-
   /// No description provided for @creating.
   ///
   /// In en, this message translates to:
   /// **'Creating…'**
   String get creating;
 
-  /// No description provided for @jobCreatedHeader.
-  ///
-  /// In en, this message translates to:
-  /// **'JOB CREATED'**
-  String get jobCreatedHeader;
-
-  /// No description provided for @statusLabel.
-  ///
-  /// In en, this message translates to:
-  /// **'Status'**
-  String get statusLabel;
-
-  /// No description provided for @assetLabel.
-  ///
-  /// In en, this message translates to:
-  /// **'Asset'**
-  String get assetLabel;
-
-  /// No description provided for @routeLabel.
-  ///
-  /// In en, this message translates to:
-  /// **'Route'**
-  String get routeLabel;
-
-  /// No description provided for @refreshStatus.
-  ///
-  /// In en, this message translates to:
-  /// **'Refresh status'**
-  String get refreshStatus;
-
   /// No description provided for @checking.
   ///
   /// In en, this message translates to:
   /// **'Checking…'**
   String get checking;
-
-  /// No description provided for @refreshNow.
-  ///
-  /// In en, this message translates to:
-  /// **'Refresh now'**
-  String get refreshNow;
 
   /// No description provided for @refreshIntervalLabel.
   ///
@@ -1100,29 +578,11 @@ abstract class AppLocalizations {
   /// **'Keep updating automatically'**
   String get keepUpdatingAutomatically;
 
-  /// No description provided for @refreshEverySeconds.
-  ///
-  /// In en, this message translates to:
-  /// **'Refresh every {s}s until complete'**
-  String refreshEverySeconds(Object s);
-
   /// No description provided for @prepareDocument.
   ///
   /// In en, this message translates to:
-  /// **'Prepare Document'**
+  /// **'Prepare the document'**
   String get prepareDocument;
-
-  /// No description provided for @uploadFirstToUnlock.
-  ///
-  /// In en, this message translates to:
-  /// **'Upload a file first to unlock this step.'**
-  String get uploadFirstToUnlock;
-
-  /// No description provided for @preparesYourDocument.
-  ///
-  /// In en, this message translates to:
-  /// **'Prepares your document for search and question answering.'**
-  String get preparesYourDocument;
 
   /// No description provided for @replacePreviousPreparation.
   ///
@@ -1147,42 +607,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Segment overlap'**
   String get overlapSize;
-
-  /// No description provided for @onlyChangeIfKnow.
-  ///
-  /// In en, this message translates to:
-  /// **'Only change these if you know what you\'re optimising for.'**
-  String get onlyChangeIfKnow;
-
-  /// No description provided for @preparing.
-  ///
-  /// In en, this message translates to:
-  /// **'Preparing…'**
-  String get preparing;
-
-  /// No description provided for @prepareDocumentLabel.
-  ///
-  /// In en, this message translates to:
-  /// **'Prepare document'**
-  String get prepareDocumentLabel;
-
-  /// No description provided for @processingComplete.
-  ///
-  /// In en, this message translates to:
-  /// **'PROCESSING COMPLETE'**
-  String get processingComplete;
-
-  /// No description provided for @chunksInserted.
-  ///
-  /// In en, this message translates to:
-  /// **'Sections added'**
-  String get chunksInserted;
-
-  /// No description provided for @filesProcessed.
-  ///
-  /// In en, this message translates to:
-  /// **'Files processed'**
-  String get filesProcessed;
 
   /// No description provided for @loginTitle.
   ///
@@ -1550,29 +974,11 @@ abstract class AppLocalizations {
   /// **'Something went wrong. Please try again.'**
   String get authErrorGeneric;
 
-  /// No description provided for @agentTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Agent'**
-  String get agentTitle;
-
-  /// No description provided for @agentSubtitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Conversational answers with memory'**
-  String get agentSubtitle;
-
   /// No description provided for @agentInputHint.
   ///
   /// In en, this message translates to:
-  /// **'Message the agent…'**
+  /// **'Ask a question…'**
   String get agentInputHint;
-
-  /// No description provided for @agentSend.
-  ///
-  /// In en, this message translates to:
-  /// **'Send'**
-  String get agentSend;
 
   /// No description provided for @agentNewChat.
   ///
@@ -1595,7 +1001,7 @@ abstract class AppLocalizations {
   /// No description provided for @agentEmptyTitle.
   ///
   /// In en, this message translates to:
-  /// **'Ask the agent anything'**
+  /// **'Ask about your documents'**
   String get agentEmptyTitle;
 
   /// No description provided for @agentEmptyBody.
@@ -1603,18 +1009,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'It answers from your project’s documents and remembers the conversation.'**
   String get agentEmptyBody;
-
-  /// No description provided for @agentThinking.
-  ///
-  /// In en, this message translates to:
-  /// **'Thinking…'**
-  String get agentThinking;
-
-  /// No description provided for @agentSources.
-  ///
-  /// In en, this message translates to:
-  /// **'Sources'**
-  String get agentSources;
 
   /// No description provided for @a11yYouMessage.
   ///
@@ -1651,18 +1045,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'This conversation will be permanently deleted.'**
   String get agentDeleteSessionBody;
-
-  /// No description provided for @featureAgentTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Agent chat'**
-  String get featureAgentTitle;
-
-  /// No description provided for @featureAgentDesc.
-  ///
-  /// In en, this message translates to:
-  /// **'Chat with memory across your knowledge'**
-  String get featureAgentDesc;
 
   /// No description provided for @logout.
   ///
@@ -1718,18 +1100,6 @@ abstract class AppLocalizations {
   /// **'What went wrong? (optional)'**
   String get feedbackCommentHint;
 
-  /// No description provided for @feedbackSend.
-  ///
-  /// In en, this message translates to:
-  /// **'Send'**
-  String get feedbackSend;
-
-  /// No description provided for @feedbackError.
-  ///
-  /// In en, this message translates to:
-  /// **'Couldn’t submit feedback. Please try again.'**
-  String get feedbackError;
-
   /// No description provided for @newProject.
   ///
   /// In en, this message translates to:
@@ -1747,6 +1117,1014 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Google sign-in failed. Please try again.'**
   String get googleSignInFailed;
+
+  /// No description provided for @activityLog.
+  ///
+  /// In en, this message translates to:
+  /// **'Activity on this page'**
+  String get activityLog;
+
+  /// No description provided for @addAnotherDocument.
+  ///
+  /// In en, this message translates to:
+  /// **'Add another document'**
+  String get addAnotherDocument;
+
+  /// No description provided for @addDocument.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a document'**
+  String get addDocument;
+
+  /// No description provided for @addDocumentHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a file and we’ll make it ready for questions.'**
+  String get addDocumentHint;
+
+  /// No description provided for @addToProject.
+  ///
+  /// In en, this message translates to:
+  /// **'Add to project'**
+  String get addToProject;
+
+  /// No description provided for @adding.
+  ///
+  /// In en, this message translates to:
+  /// **'Adding…'**
+  String get adding;
+
+  /// No description provided for @appearance.
+  ///
+  /// In en, this message translates to:
+  /// **'Appearance'**
+  String get appearance;
+
+  /// No description provided for @askAiHint.
+  ///
+  /// In en, this message translates to:
+  /// **'One question, one answer. Use Chat to ask follow-up questions.'**
+  String get askAiHint;
+
+  /// No description provided for @askByVoice.
+  ///
+  /// In en, this message translates to:
+  /// **'Ask by voice'**
+  String get askByVoice;
+
+  /// No description provided for @askByVoiceHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Record a question or choose an audio file, then get an answer or its text.'**
+  String get askByVoiceHint;
+
+  /// No description provided for @backToProjects.
+  ///
+  /// In en, this message translates to:
+  /// **'Back to projects'**
+  String get backToProjects;
+
+  /// No description provided for @change.
+  ///
+  /// In en, this message translates to:
+  /// **'Change'**
+  String get change;
+
+  /// No description provided for @chatNeedsDocuments.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a document first'**
+  String get chatNeedsDocuments;
+
+  /// No description provided for @chatNeedsDocumentsBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Answers come from the documents in this project, and it has none yet.'**
+  String get chatNeedsDocumentsBody;
+
+  /// No description provided for @continueAdding.
+  ///
+  /// In en, this message translates to:
+  /// **'Continue'**
+  String get continueAdding;
+
+  /// No description provided for @copied.
+  ///
+  /// In en, this message translates to:
+  /// **'Copied'**
+  String get copied;
+
+  /// No description provided for @createdOn.
+  ///
+  /// In en, this message translates to:
+  /// **'Created {date}'**
+  String createdOn(String date);
+
+  /// No description provided for @creatingAudio.
+  ///
+  /// In en, this message translates to:
+  /// **'Creating audio…'**
+  String get creatingAudio;
+
+  /// No description provided for @defaultsWork.
+  ///
+  /// In en, this message translates to:
+  /// **'The usual settings suit most documents.'**
+  String get defaultsWork;
+
+  /// No description provided for @deleting.
+  ///
+  /// In en, this message translates to:
+  /// **'Deleting…'**
+  String get deleting;
+
+  /// No description provided for @documentReady.
+  ///
+  /// In en, this message translates to:
+  /// **'Your document is ready. You can ask about it now.'**
+  String get documentReady;
+
+  /// No description provided for @download.
+  ///
+  /// In en, this message translates to:
+  /// **'Download'**
+  String get download;
+
+  /// No description provided for @downloading.
+  ///
+  /// In en, this message translates to:
+  /// **'Downloading…'**
+  String get downloading;
+
+  /// No description provided for @findTranslation.
+  ///
+  /// In en, this message translates to:
+  /// **'Find an earlier translation'**
+  String get findTranslation;
+
+  /// No description provided for @getVoiceAnswer.
+  ///
+  /// In en, this message translates to:
+  /// **'Get a voice answer'**
+  String get getVoiceAnswer;
+
+  /// No description provided for @hideTranslation.
+  ///
+  /// In en, this message translates to:
+  /// **'Hide this translation'**
+  String get hideTranslation;
+
+  /// No description provided for @languageAr.
+  ///
+  /// In en, this message translates to:
+  /// **'Arabic'**
+  String get languageAr;
+
+  /// No description provided for @languageDe.
+  ///
+  /// In en, this message translates to:
+  /// **'German'**
+  String get languageDe;
+
+  /// No description provided for @languageEn.
+  ///
+  /// In en, this message translates to:
+  /// **'English'**
+  String get languageEn;
+
+  /// No description provided for @languageEs.
+  ///
+  /// In en, this message translates to:
+  /// **'Spanish'**
+  String get languageEs;
+
+  /// No description provided for @languageFr.
+  ///
+  /// In en, this message translates to:
+  /// **'French'**
+  String get languageFr;
+
+  /// No description provided for @languageJa.
+  ///
+  /// In en, this message translates to:
+  /// **'Japanese'**
+  String get languageJa;
+
+  /// No description provided for @languageKo.
+  ///
+  /// In en, this message translates to:
+  /// **'Korean'**
+  String get languageKo;
+
+  /// No description provided for @languagePt.
+  ///
+  /// In en, this message translates to:
+  /// **'Portuguese'**
+  String get languagePt;
+
+  /// No description provided for @languageRu.
+  ///
+  /// In en, this message translates to:
+  /// **'Russian'**
+  String get languageRu;
+
+  /// No description provided for @languageZh.
+  ///
+  /// In en, this message translates to:
+  /// **'Chinese'**
+  String get languageZh;
+
+  /// No description provided for @lastUpdated.
+  ///
+  /// In en, this message translates to:
+  /// **'Last updated {time}'**
+  String lastUpdated(String time);
+
+  /// No description provided for @listenToAnswer.
+  ///
+  /// In en, this message translates to:
+  /// **'Listen to the answer'**
+  String get listenToAnswer;
+
+  /// No description provided for @modeAnswer.
+  ///
+  /// In en, this message translates to:
+  /// **'Get an answer'**
+  String get modeAnswer;
+
+  /// No description provided for @modePassages.
+  ///
+  /// In en, this message translates to:
+  /// **'Find passages'**
+  String get modePassages;
+
+  /// No description provided for @moreActionsFor.
+  ///
+  /// In en, this message translates to:
+  /// **'More actions for project {id}'**
+  String moreActionsFor(Object id);
+
+  /// No description provided for @navAsk.
+  ///
+  /// In en, this message translates to:
+  /// **'Ask'**
+  String get navAsk;
+
+  /// No description provided for @navChat.
+  ///
+  /// In en, this message translates to:
+  /// **'Chat'**
+  String get navChat;
+
+  /// No description provided for @navTranslate.
+  ///
+  /// In en, this message translates to:
+  /// **'Translate'**
+  String get navTranslate;
+
+  /// No description provided for @navVoice.
+  ///
+  /// In en, this message translates to:
+  /// **'Voice'**
+  String get navVoice;
+
+  /// No description provided for @noAnswer.
+  ///
+  /// In en, this message translates to:
+  /// **'No answer came back. Try asking in another way.'**
+  String get noAnswer;
+
+  /// No description provided for @noProjectsHint.
+  ///
+  /// In en, this message translates to:
+  /// **'A project holds your documents and the questions you ask about them.'**
+  String get noProjectsHint;
+
+  /// No description provided for @openByNumber.
+  ///
+  /// In en, this message translates to:
+  /// **'Open by number'**
+  String get openByNumber;
+
+  /// No description provided for @openSettings.
+  ///
+  /// In en, this message translates to:
+  /// **'Open settings'**
+  String get openSettings;
+
+  /// No description provided for @options.
+  ///
+  /// In en, this message translates to:
+  /// **'Options'**
+  String get options;
+
+  /// No description provided for @pageNumber.
+  ///
+  /// In en, this message translates to:
+  /// **'Page {page}'**
+  String pageNumber(String page);
+
+  /// No description provided for @percent.
+  ///
+  /// In en, this message translates to:
+  /// **'{value}%'**
+  String percent(int value);
+
+  /// No description provided for @projectDeleted.
+  ///
+  /// In en, this message translates to:
+  /// **'Project {id} deleted'**
+  String projectDeleted(Object id);
+
+  /// No description provided for @projectFiles.
+  ///
+  /// In en, this message translates to:
+  /// **'Files in this project'**
+  String get projectFiles;
+
+  /// No description provided for @recordingReady.
+  ///
+  /// In en, this message translates to:
+  /// **'Recording ready'**
+  String get recordingReady;
+
+  /// No description provided for @refresh.
+  ///
+  /// In en, this message translates to:
+  /// **'Refresh'**
+  String get refresh;
+
+  /// No description provided for @runOneStep.
+  ///
+  /// In en, this message translates to:
+  /// **'Run one step again'**
+  String get runOneStep;
+
+  /// No description provided for @searchKnowledgeHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Find the parts of your documents that match a phrase.'**
+  String get searchKnowledgeHint;
+
+  /// No description provided for @sectionCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{1 section} other{{count} sections}}'**
+  String sectionCount(int count);
+
+  /// No description provided for @sentToModel.
+  ///
+  /// In en, this message translates to:
+  /// **'What the model received'**
+  String get sentToModel;
+
+  /// No description provided for @showLess.
+  ///
+  /// In en, this message translates to:
+  /// **'Show less'**
+  String get showLess;
+
+  /// No description provided for @showMore.
+  ///
+  /// In en, this message translates to:
+  /// **'Show more'**
+  String get showMore;
+
+  /// No description provided for @showStatus.
+  ///
+  /// In en, this message translates to:
+  /// **'Show status'**
+  String get showStatus;
+
+  /// No description provided for @sizeBytes.
+  ///
+  /// In en, this message translates to:
+  /// **'{size} B'**
+  String sizeBytes(String size);
+
+  /// No description provided for @sizeKilobytes.
+  ///
+  /// In en, this message translates to:
+  /// **'{size} KB'**
+  String sizeKilobytes(String size);
+
+  /// No description provided for @sizeMegabytes.
+  ///
+  /// In en, this message translates to:
+  /// **'{size} MB'**
+  String sizeMegabytes(String size);
+
+  /// No description provided for @sourceCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{1 source} other{{count} sources}}'**
+  String sourceCount(int count);
+
+  /// No description provided for @sourcesToUse.
+  ///
+  /// In en, this message translates to:
+  /// **'Number of sources to use'**
+  String get sourcesToUse;
+
+  /// No description provided for @spokenLanguage.
+  ///
+  /// In en, this message translates to:
+  /// **'Spoken language'**
+  String get spokenLanguage;
+
+  /// No description provided for @spokenLanguageHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Two-letter code such as ar or en. Leave empty to detect it.'**
+  String get spokenLanguageHint;
+
+  /// No description provided for @startingTranslation.
+  ///
+  /// In en, this message translates to:
+  /// **'Starting…'**
+  String get startingTranslation;
+
+  /// No description provided for @statusCompleted.
+  ///
+  /// In en, this message translates to:
+  /// **'Completed'**
+  String get statusCompleted;
+
+  /// No description provided for @statusFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Failed'**
+  String get statusFailed;
+
+  /// No description provided for @statusPending.
+  ///
+  /// In en, this message translates to:
+  /// **'Waiting'**
+  String get statusPending;
+
+  /// No description provided for @statusProcessing.
+  ///
+  /// In en, this message translates to:
+  /// **'In progress'**
+  String get statusProcessing;
+
+  /// No description provided for @stepOf.
+  ///
+  /// In en, this message translates to:
+  /// **'Step {current} of {total}'**
+  String stepOf(int current, int total);
+
+  /// No description provided for @stepRunning.
+  ///
+  /// In en, this message translates to:
+  /// **'In progress'**
+  String get stepRunning;
+
+  /// No description provided for @stepWaiting.
+  ///
+  /// In en, this message translates to:
+  /// **'Not started'**
+  String get stepWaiting;
+
+  /// No description provided for @supportedFiles.
+  ///
+  /// In en, this message translates to:
+  /// **'PDF, DOCX, TXT, Markdown, CSV or HTML'**
+  String get supportedFiles;
+
+  /// No description provided for @technicalDetails.
+  ///
+  /// In en, this message translates to:
+  /// **'Technical details'**
+  String get technicalDetails;
+
+  /// No description provided for @textToRead.
+  ///
+  /// In en, this message translates to:
+  /// **'Text to read aloud'**
+  String get textToRead;
+
+  /// No description provided for @textToSpeechHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Type a text and listen to it.'**
+  String get textToSpeechHint;
+
+  /// No description provided for @transcribing.
+  ///
+  /// In en, this message translates to:
+  /// **'Transcribing…'**
+  String get transcribing;
+
+  /// No description provided for @translate.
+  ///
+  /// In en, this message translates to:
+  /// **'Translate'**
+  String get translate;
+
+  /// No description provided for @translateFile.
+  ///
+  /// In en, this message translates to:
+  /// **'Translate a file'**
+  String get translateFile;
+
+  /// No description provided for @translateFileHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose one of the project’s files and get a translated copy.'**
+  String get translateFileHint;
+
+  /// No description provided for @translationFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'The translation could not be completed. Please try again.'**
+  String get translationFailed;
+
+  /// No description provided for @translationNumber.
+  ///
+  /// In en, this message translates to:
+  /// **'Translation number: {number}'**
+  String translationNumber(Object number);
+
+  /// No description provided for @translationNumberLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Translation number'**
+  String get translationNumberLabel;
+
+  /// No description provided for @translationRunning.
+  ///
+  /// In en, this message translates to:
+  /// **'You can keep using the app meanwhile.'**
+  String get translationRunning;
+
+  /// No description provided for @translationSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Translation saved'**
+  String get translationSaved;
+
+  /// No description provided for @uploadOnly.
+  ///
+  /// In en, this message translates to:
+  /// **'Upload only (for translation)'**
+  String get uploadOnly;
+
+  /// No description provided for @msgSegmentSizeRange.
+  ///
+  /// In en, this message translates to:
+  /// **'Segment size must be between {min} and {max}.'**
+  String msgSegmentSizeRange(String min, String max);
+
+  /// No description provided for @msgSegmentOverlapRange.
+  ///
+  /// In en, this message translates to:
+  /// **'Segment overlap must be between {min} and {max}.'**
+  String msgSegmentOverlapRange(String min, String max);
+
+  /// No description provided for @msgNumberRange.
+  ///
+  /// In en, this message translates to:
+  /// **'The number must be between {min} and {max}.'**
+  String msgNumberRange(String min, String max);
+
+  /// No description provided for @msgSelected.
+  ///
+  /// In en, this message translates to:
+  /// **'Selected {name}'**
+  String msgSelected(String name);
+
+  /// No description provided for @msgUploading.
+  ///
+  /// In en, this message translates to:
+  /// **'Uploading {name}'**
+  String msgUploading(String name);
+
+  /// No description provided for @msgUploaded.
+  ///
+  /// In en, this message translates to:
+  /// **'Uploaded {name}'**
+  String msgUploaded(String name);
+
+  /// No description provided for @msgPrepared.
+  ///
+  /// In en, this message translates to:
+  /// **'Document prepared: {count} sections'**
+  String msgPrepared(String count);
+
+  /// No description provided for @msgServerReturnedEmptyAudioResponse.
+  ///
+  /// In en, this message translates to:
+  /// **'The server returned an empty audio response.'**
+  String get msgServerReturnedEmptyAudioResponse;
+
+  /// No description provided for @msgSegmentOverlapSmallerThanSegment.
+  ///
+  /// In en, this message translates to:
+  /// **'Segment overlap must be smaller than the segment size.'**
+  String get msgSegmentOverlapSmallerThanSegment;
+
+  /// No description provided for @msgFileCannotReadOnDevice.
+  ///
+  /// In en, this message translates to:
+  /// **'This file cannot be read on this device. Choose another one.'**
+  String get msgFileCannotReadOnDevice;
+
+  /// No description provided for @msgFileTypeSupported.
+  ///
+  /// In en, this message translates to:
+  /// **'This file type is not supported.'**
+  String get msgFileTypeSupported;
+
+  /// No description provided for @msgFileListCouldOpened.
+  ///
+  /// In en, this message translates to:
+  /// **'The file list could not be opened.'**
+  String get msgFileListCouldOpened;
+
+  /// No description provided for @msgChooseFileBeforeUploading.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a file before uploading.'**
+  String get msgChooseFileBeforeUploading;
+
+  /// No description provided for @msgUploadFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Upload failed. Please try again.'**
+  String get msgUploadFailed;
+
+  /// No description provided for @msgUploadFileFirst.
+  ///
+  /// In en, this message translates to:
+  /// **'Upload a file first.'**
+  String get msgUploadFileFirst;
+
+  /// No description provided for @msgPreparingDocument.
+  ///
+  /// In en, this message translates to:
+  /// **'Preparing the document'**
+  String get msgPreparingDocument;
+
+  /// No description provided for @msgDocumentCouldPrepared.
+  ///
+  /// In en, this message translates to:
+  /// **'The document could not be prepared. Please try again.'**
+  String get msgDocumentCouldPrepared;
+
+  /// No description provided for @msgPrepareDocumentFirst.
+  ///
+  /// In en, this message translates to:
+  /// **'Prepare the document first.'**
+  String get msgPrepareDocumentFirst;
+
+  /// No description provided for @msgUpdatingKnowledgeBase.
+  ///
+  /// In en, this message translates to:
+  /// **'Updating the knowledge base'**
+  String get msgUpdatingKnowledgeBase;
+
+  /// No description provided for @msgDocumentReady.
+  ///
+  /// In en, this message translates to:
+  /// **'The document is ready'**
+  String get msgDocumentReady;
+
+  /// No description provided for @msgCouldntUpdateKnowledgeBase.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn’t update the knowledge base. Please try again.'**
+  String get msgCouldntUpdateKnowledgeBase;
+
+  /// No description provided for @msgSegmentSizeNumber.
+  ///
+  /// In en, this message translates to:
+  /// **'Segment size must be a number.'**
+  String get msgSegmentSizeNumber;
+
+  /// No description provided for @msgSegmentOverlapNumber.
+  ///
+  /// In en, this message translates to:
+  /// **'Segment overlap must be a number.'**
+  String get msgSegmentOverlapNumber;
+
+  /// No description provided for @msgCorrectSegmentSettings.
+  ///
+  /// In en, this message translates to:
+  /// **'Correct the segment settings and try again.'**
+  String get msgCorrectSegmentSettings;
+
+  /// No description provided for @msgEnterProjectNumber.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a project number.'**
+  String get msgEnterProjectNumber;
+
+  /// No description provided for @msgProjectNumber1More.
+  ///
+  /// In en, this message translates to:
+  /// **'The project number must be 1 or more.'**
+  String get msgProjectNumber1More;
+
+  /// No description provided for @msgCouldntCreateProject.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn’t create the project. Please try again.'**
+  String get msgCouldntCreateProject;
+
+  /// No description provided for @msgCouldntSaveProjectRecents.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn’t save this project to Recents. Please try again.'**
+  String get msgCouldntSaveProjectRecents;
+
+  /// No description provided for @msgCouldntDeleteProject.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn’t delete this project. Please try again.'**
+  String get msgCouldntDeleteProject;
+
+  /// No description provided for @msgSomethingWentWrong.
+  ///
+  /// In en, this message translates to:
+  /// **'Something went wrong. Please try again.'**
+  String get msgSomethingWentWrong;
+
+  /// No description provided for @msgCouldntReachServerCheckYour.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn’t reach the server. Check your connection and try again.'**
+  String get msgCouldntReachServerCheckYour;
+
+  /// No description provided for @msgRequestTookTooLong.
+  ///
+  /// In en, this message translates to:
+  /// **'The request took too long. Please try again.'**
+  String get msgRequestTookTooLong;
+
+  /// No description provided for @msgReceivedUnexpectedResponse.
+  ///
+  /// In en, this message translates to:
+  /// **'We received an unexpected response. Please try again.'**
+  String get msgReceivedUnexpectedResponse;
+
+  /// No description provided for @msgRequestLooksInvalidCheck.
+  ///
+  /// In en, this message translates to:
+  /// **'That request looks invalid. Please check and try again.'**
+  String get msgRequestLooksInvalidCheck;
+
+  /// No description provided for @msgDontHavePermission.
+  ///
+  /// In en, this message translates to:
+  /// **'You don’t have permission to do that.'**
+  String get msgDontHavePermission;
+
+  /// No description provided for @msgCouldntFindWhatRequested.
+  ///
+  /// In en, this message translates to:
+  /// **'We couldn’t find what you requested.'**
+  String get msgCouldntFindWhatRequested;
+
+  /// No description provided for @msgServerErrorMoment.
+  ///
+  /// In en, this message translates to:
+  /// **'Server error. Please try again in a moment.'**
+  String get msgServerErrorMoment;
+
+  /// No description provided for @msgMicrophoneAccessOffEnableSystem.
+  ///
+  /// In en, this message translates to:
+  /// **'Microphone access is off. Enable it in system settings.'**
+  String get msgMicrophoneAccessOffEnableSystem;
+
+  /// No description provided for @msgRecordingAvailableOnDevice.
+  ///
+  /// In en, this message translates to:
+  /// **'Recording is not available on this device.'**
+  String get msgRecordingAvailableOnDevice;
+
+  /// No description provided for @msgCouldStartRecording.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not start recording.'**
+  String get msgCouldStartRecording;
+
+  /// No description provided for @msgCouldStopRecording.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not stop recording.'**
+  String get msgCouldStopRecording;
+
+  /// No description provided for @msgNoRecordingCaptured.
+  ///
+  /// In en, this message translates to:
+  /// **'No recording was captured.'**
+  String get msgNoRecordingCaptured;
+
+  /// No description provided for @msgAudioFileMissingRecord.
+  ///
+  /// In en, this message translates to:
+  /// **'Audio file is missing. Record again.'**
+  String get msgAudioFileMissingRecord;
+
+  /// No description provided for @msgNoSpeechDetected.
+  ///
+  /// In en, this message translates to:
+  /// **'No speech was detected.'**
+  String get msgNoSpeechDetected;
+
+  /// No description provided for @msgRecordAudioPickFileFirst.
+  ///
+  /// In en, this message translates to:
+  /// **'Record audio or pick a file first.'**
+  String get msgRecordAudioPickFileFirst;
+
+  /// No description provided for @msgAudioFileMissingRecordPick.
+  ///
+  /// In en, this message translates to:
+  /// **'Audio file is missing. Record or pick again.'**
+  String get msgAudioFileMissingRecordPick;
+
+  /// No description provided for @msgEnterTextSpeak.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter text to speak.'**
+  String get msgEnterTextSpeak;
+
+  /// No description provided for @msgVoiceChatFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Voice chat failed. Please try again.'**
+  String get msgVoiceChatFailed;
+
+  /// No description provided for @msgThereNoAudioPlayYet.
+  ///
+  /// In en, this message translates to:
+  /// **'There is no audio to play yet.'**
+  String get msgThereNoAudioPlayYet;
+
+  /// No description provided for @msgLastAnswerCameWithoutAudio.
+  ///
+  /// In en, this message translates to:
+  /// **'The last answer came without audio.'**
+  String get msgLastAnswerCameWithoutAudio;
+
+  /// No description provided for @msgPlaybackFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Playback failed.'**
+  String get msgPlaybackFailed;
+
+  /// No description provided for @msgCouldntSubmitFeedback.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn’t submit feedback. Please try again.'**
+  String get msgCouldntSubmitFeedback;
+
+  /// No description provided for @msgQuestionCouldAnswered.
+  ///
+  /// In en, this message translates to:
+  /// **'The question could not be answered. Please try again.'**
+  String get msgQuestionCouldAnswered;
+
+  /// No description provided for @msgCouldntLoadConversations.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn’t load conversations.'**
+  String get msgCouldntLoadConversations;
+
+  /// No description provided for @msgCouldntOpenConversation.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn’t open that conversation.'**
+  String get msgCouldntOpenConversation;
+
+  /// No description provided for @msgCouldntDeleteConversation.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn’t delete that conversation.'**
+  String get msgCouldntDeleteConversation;
+
+  /// No description provided for @msgChooseFileFirst.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a file first.'**
+  String get msgChooseFileFirst;
+
+  /// No description provided for @msgChooseTwoDifferentLanguages.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose two different languages.'**
+  String get msgChooseTwoDifferentLanguages;
+
+  /// No description provided for @msgTranslationCouldStarted.
+  ///
+  /// In en, this message translates to:
+  /// **'The translation could not be started. Please try again.'**
+  String get msgTranslationCouldStarted;
+
+  /// No description provided for @msgEnterTranslationNumber.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a translation number.'**
+  String get msgEnterTranslationNumber;
+
+  /// No description provided for @msgCouldntRefreshStatus.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn’t refresh the status. Please try again.'**
+  String get msgCouldntRefreshStatus;
+
+  /// No description provided for @msgStartTranslationFirst.
+  ///
+  /// In en, this message translates to:
+  /// **'Start a translation first.'**
+  String get msgStartTranslationFirst;
+
+  /// No description provided for @msgTranslationFinishedYet.
+  ///
+  /// In en, this message translates to:
+  /// **'The translation is not finished yet.'**
+  String get msgTranslationFinishedYet;
+
+  /// No description provided for @msgTranslationNumberValid.
+  ///
+  /// In en, this message translates to:
+  /// **'The translation number is not valid.'**
+  String get msgTranslationNumberValid;
+
+  /// No description provided for @msgCouldntDownloadFile.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn’t download the file. Please try again.'**
+  String get msgCouldntDownloadFile;
+
+  /// No description provided for @msgEnterSomethingSearch.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter something to search for.'**
+  String get msgEnterSomethingSearch;
+
+  /// No description provided for @msgCouldntSearchRightNow.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn’t search right now. Please try again.'**
+  String get msgCouldntSearchRightNow;
+
+  /// No description provided for @msgEnterQuestionFirst.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a question first.'**
+  String get msgEnterQuestionFirst;
+
+  /// No description provided for @msgCouldntGenerateAnswer.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn’t generate an answer. Please try again.'**
+  String get msgCouldntGenerateAnswer;
+
+  /// No description provided for @msgHaveAccessProject.
+  ///
+  /// In en, this message translates to:
+  /// **'You do not have access to this project'**
+  String get msgHaveAccessProject;
+
+  /// No description provided for @msgProjectFound.
+  ///
+  /// In en, this message translates to:
+  /// **'Project not found'**
+  String get msgProjectFound;
+
+  /// No description provided for @msgTooManyAttemptsLater.
+  ///
+  /// In en, this message translates to:
+  /// **'Too many attempts. Please try again later.'**
+  String get msgTooManyAttemptsLater;
+
+  /// No description provided for @msgTranslationJobFound.
+  ///
+  /// In en, this message translates to:
+  /// **'Translation job not found'**
+  String get msgTranslationJobFound;
+
+  /// No description provided for @msgAgentSessionFound.
+  ///
+  /// In en, this message translates to:
+  /// **'Agent session not found'**
+  String get msgAgentSessionFound;
+
+  /// No description provided for @msgSpeechToTextFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Speech-to-text failed. Please try again.'**
+  String get msgSpeechToTextFailed;
+
+  /// No description provided for @msgTextToSpeechFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Text-to-speech failed. Please try again.'**
+  String get msgTextToSpeechFailed;
 }
 
 class _AppLocalizationsDelegate

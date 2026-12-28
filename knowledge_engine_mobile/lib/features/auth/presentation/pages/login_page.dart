@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../../../core/config/app_config.dart';
+import '../../../../core/widgets/app_banner.dart';
 import '../../../../l10n/l10n.dart';
 import '../../data/google_id_token.dart';
 import '../../data/models/auth_failure.dart';
@@ -105,7 +105,6 @@ class _LoginPageState extends ConsumerState<LoginPage> {
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
-    final theme = Theme.of(context);
 
     return AuthScaffold(
       title: l10n.loginTitle,
@@ -114,16 +113,11 @@ class _LoginPageState extends ConsumerState<LoginPage> {
         onPressed: _isSubmitting ? null : () => context.push('/register'),
         child: Text(
           l10n.noAccountCreateOne,
-          style: TextStyle(
-            fontSize: 13.sp,
-            color: theme.colorScheme.primary,
-            fontWeight: FontWeight.w600,
-          ),
         ),
       ),
       children: [
         if (_errorMessage != null) ...[
-          AuthErrorBanner(message: _errorMessage!),
+          AppBanner.error(_errorMessage!),
           if (_showVerifyLink)
             Align(
               alignment: AlignmentDirectional.centerStart,
@@ -134,7 +128,7 @@ class _LoginPageState extends ConsumerState<LoginPage> {
                 child: Text(l10n.verifyEmailButton),
               ),
             ),
-          SizedBox(height: 14.h),
+          const SizedBox(height: 16),
         ],
         AuthTextField(
           controller: _emailController,
@@ -147,7 +141,7 @@ class _LoginPageState extends ConsumerState<LoginPage> {
           errorText: _emailError,
           enabled: !_isSubmitting,
         ),
-        SizedBox(height: 14.h),
+        const SizedBox(height: 16),
         AuthTextField(
           controller: _passwordController,
           label: l10n.password,
@@ -159,7 +153,7 @@ class _LoginPageState extends ConsumerState<LoginPage> {
           onSubmitted: (_) => _submit(),
           enabled: !_isSubmitting,
         ),
-        SizedBox(height: 8.h),
+        const SizedBox(height: 8),
         Align(
           alignment: AlignmentDirectional.centerEnd,
           child: TextButton(
@@ -168,20 +162,18 @@ class _LoginPageState extends ConsumerState<LoginPage> {
                 : () => context.push('/auth/forgot-password'),
             child: Text(
               l10n.forgotPasswordQuestion,
-              style: TextStyle(fontSize: 12.sp),
             ),
           ),
         ),
-        SizedBox(height: 8.h),
+        const SizedBox(height: 8),
         AuthSubmitButton(
           label: l10n.signIn,
           loadingLabel: l10n.signingIn,
           isLoading: _isSubmitting,
           onPressed: _submit,
-          icon: Icons.login_rounded,
         ),
         if (AppConfig.googleServerClientId.isNotEmpty) ...[
-          SizedBox(height: 12.h),
+          const SizedBox(height: 12),
           OutlinedButton(
             onPressed: _isSubmitting ? null : _submitGoogle,
             child: Text(l10n.continueWithGoogle),

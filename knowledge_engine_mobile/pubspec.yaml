@@ -51,7 +51,6 @@ dependencies:
 
   # UI Icons
   cupertino_icons: ^1.0.8
-  flutter_screenutil: ^5.9.3
   file_picker: ^11.0.2
   path_provider: ^2.1.4
   open_filex: ^4.7.0
@@ -117,20 +116,20 @@ flutter:
   # For details regarding fonts from package dependencies,
   # see https://flutter.dev/to/font-from-package
   fonts:
-    - family: Poppins
+    - family: Plex
       fonts:
-        - asset: assets/fonts/poppins/Poppins-Regular.ttf
+        - asset: assets/fonts/plex/IBMPlexSansArabic-Regular.ttf
           weight: 400
-        - asset: assets/fonts/poppins/Poppins-Medium.ttf
+        - asset: assets/fonts/plex/IBMPlexSansArabic-Medium.ttf
           weight: 500
-        - asset: assets/fonts/poppins/Poppins-SemiBold.ttf
+        - asset: assets/fonts/plex/IBMPlexSansArabic-SemiBold.ttf
           weight: 600
-        - asset: assets/fonts/poppins/Poppins-Bold.ttf
+        - asset: assets/fonts/plex/IBMPlexSansArabic-Bold.ttf
           weight: 700
 
 # Configuration for native splash screen
 flutter_native_splash:
-  color: "#6C8EFF"
+  color: "#2458D6"
   image: assets/app_icon/app_icon.png
   android: true
   ios: true

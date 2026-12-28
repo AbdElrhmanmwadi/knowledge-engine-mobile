@@ -1,8 +1,11 @@
-import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:flutter/widgets.dart';
 
-class AppRadius {
-  static double get sm => 8.r;
-  static double get md => 12.r;
-  static double get lg => 16.r;
-  static double get xl => 20.r;
+/// Corner radii, shared with the web dashboard.
+abstract final class AppRadius {
+  static const double sm = 8;
+  static const double md = 12;
+  static const double lg = 16;
+
+  static const BorderRadius control = BorderRadius.all(Radius.circular(sm));
+  static const BorderRadius card = BorderRadius.all(Radius.circular(md));
 }

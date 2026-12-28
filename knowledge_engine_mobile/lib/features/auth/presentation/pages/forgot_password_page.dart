@@ -2,9 +2,9 @@ import 'dart:async';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:go_router/go_router.dart';
 
+import '../../../../core/widgets/app_banner.dart';
 import '../../../../l10n/l10n.dart';
 import '../providers/auth_notifier.dart';
 import '../widgets/auth_widgets.dart';
@@ -101,21 +101,16 @@ class _ForgotPasswordPageState extends ConsumerState<ForgotPasswordPage> {
         onPressed: _isSubmitting ? null : () => context.go('/login'),
         child: Text(
           l10n.backToSignIn,
-          style: TextStyle(
-            fontSize: 13.sp,
-            color: Theme.of(context).colorScheme.primary,
-            fontWeight: FontWeight.w600,
-          ),
         ),
       ),
       children: [
         if (_errorMessage != null) ...[
-          AuthErrorBanner(message: _errorMessage!),
-          SizedBox(height: 14.h),
+          AppBanner.error(_errorMessage!),
+          const SizedBox(height: 16),
         ],
         if (_sent) ...[
-          AuthSuccessBanner(message: l10n.resetEmailSentGeneric),
-          SizedBox(height: 14.h),
+          AppBanner(tone: BannerTone.success, message: l10n.resetEmailSentGeneric),
+          const SizedBox(height: 16),
         ],
         AuthTextField(
           controller: _emailController,
@@ -128,7 +123,7 @@ class _ForgotPasswordPageState extends ConsumerState<ForgotPasswordPage> {
           onSubmitted: (_) => _submit(),
           enabled: !_isSubmitting && !onCooldown,
         ),
-        SizedBox(height: 18.h),
+        const SizedBox(height: 16),
         AuthSubmitButton(
           label: onCooldown
               ? l10n.resendInSeconds(_cooldownRemaining)
@@ -137,7 +132,6 @@ class _ForgotPasswordPageState extends ConsumerState<ForgotPasswordPage> {
           isLoading: _isSubmitting,
           onPressed: _submit,
           enabled: !onCooldown,
-          icon: Icons.mail_outline_rounded,
         ),
       ],
     );

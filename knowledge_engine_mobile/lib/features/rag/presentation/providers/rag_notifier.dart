@@ -21,14 +21,12 @@ class RagState {
     this.isSearching = false,
     this.searchResponse,
     this.searchErrorMessage,
-    this.expandedSearchIndex,
     this.question = '',
     this.answerLimit = AppConfig.defaultRagLimit,
     this.answerLimitError,
     this.isAnswering = false,
     this.answerResponse,
     this.answerErrorMessage,
-    this.isDebugVisible = false,
     this.answeredQuestion,
     this.feedbackRating,
     this.isSubmittingFeedback = false,
@@ -46,14 +44,12 @@ class RagState {
   final bool isSearching;
   final SearchResponse? searchResponse;
   final String? searchErrorMessage;
-  final int? expandedSearchIndex;
   final String question;
   final int answerLimit;
   final String? answerLimitError;
   final bool isAnswering;
   final RagAnswerResponse? answerResponse;
   final String? answerErrorMessage;
-  final bool isDebugVisible;
 
   /// The question that produced [answerResponse]; sent verbatim with feedback.
   final String? answeredQuestion;
@@ -74,16 +70,6 @@ class RagState {
         ((answerResponse?.chatHistory?.isNotEmpty ?? false));
   }
 
-  String? get activeLoadingMessage {
-    if (isSearching) {
-      return 'Searching indexed knowledge...';
-    }
-    if (isAnswering) {
-      return 'Generating answer...';
-    }
-    return null;
-  }
-
   static const Object _unset = Object();
 
   RagState copyWith({
@@ -93,14 +79,12 @@ class RagState {
     bool? isSearching,
     Object? searchResponse = _unset,
     Object? searchErrorMessage = _unset,
-    Object? expandedSearchIndex = _unset,
     String? question,
     int? answerLimit,
     Object? answerLimitError = _unset,
     bool? isAnswering,
     Object? answerResponse = _unset,
     Object? answerErrorMessage = _unset,
-    bool? isDebugVisible,
     Object? answeredQuestion = _unset,
     Object? feedbackRating = _unset,
     bool? isSubmittingFeedback,
@@ -120,9 +104,6 @@ class RagState {
       searchErrorMessage: identical(searchErrorMessage, _unset)
           ? this.searchErrorMessage
           : searchErrorMessage as String?,
-      expandedSearchIndex: identical(expandedSearchIndex, _unset)
-          ? this.expandedSearchIndex
-          : expandedSearchIndex as int?,
       question: question ?? this.question,
       answerLimit: answerLimit ?? this.answerLimit,
       answerLimitError: identical(answerLimitError, _unset)
@@ -135,7 +116,6 @@ class RagState {
       answerErrorMessage: identical(answerErrorMessage, _unset)
           ? this.answerErrorMessage
           : answerErrorMessage as String?,
-      isDebugVisible: isDebugVisible ?? this.isDebugVisible,
       answeredQuestion: identical(answeredQuestion, _unset)
           ? this.answeredQuestion
           : answeredQuestion as String?,
@@ -194,7 +174,7 @@ class RagNotifier extends AsyncNotifier<RagState> {
     if (trimmed.isEmpty) {
       _updateState(_currentState.copyWith(
         searchLimitError:
-            'Search limit must be between ${ValidationConstants.minSearchLimit} and ${ValidationConstants.maxSearchLimit}.',
+            'The number must be between ${ValidationConstants.minSearchLimit} and ${ValidationConstants.maxSearchLimit}.',
       ));
       return;
     }
@@ -205,7 +185,7 @@ class RagNotifier extends AsyncNotifier<RagState> {
         parsed > ValidationConstants.maxSearchLimit) {
       _updateState(_currentState.copyWith(
         searchLimitError:
-            'Search limit must be between ${ValidationConstants.minSearchLimit} and ${ValidationConstants.maxSearchLimit}.',
+            'The number must be between ${ValidationConstants.minSearchLimit} and ${ValidationConstants.maxSearchLimit}.',
       ));
       return;
     }
@@ -221,7 +201,7 @@ class RagNotifier extends AsyncNotifier<RagState> {
     if (trimmed.isEmpty) {
       _updateState(_currentState.copyWith(
         answerLimitError:
-            'Answer limit must be between ${ValidationConstants.minRagLimit} and ${ValidationConstants.maxRagLimit}.',
+            'The number must be between ${ValidationConstants.minRagLimit} and ${ValidationConstants.maxRagLimit}.',
       ));
       return;
     }
@@ -232,7 +212,7 @@ class RagNotifier extends AsyncNotifier<RagState> {
         parsed > ValidationConstants.maxRagLimit) {
       _updateState(_currentState.copyWith(
         answerLimitError:
-            'Answer limit must be between ${ValidationConstants.minRagLimit} and ${ValidationConstants.maxRagLimit}.',
+            'The number must be between ${ValidationConstants.minRagLimit} and ${ValidationConstants.maxRagLimit}.',
       ));
       return;
     }
@@ -243,27 +223,13 @@ class RagNotifier extends AsyncNotifier<RagState> {
     ));
   }
 
-  void toggleSearchResultExpansion(int index) {
-    final currentState = _currentState;
-    _updateState(currentState.copyWith(
-      expandedSearchIndex:
-          currentState.expandedSearchIndex == index ? null : index,
-    ));
-  }
-
-  void toggleDebugVisibility() {
-    _updateState(
-      _currentState.copyWith(isDebugVisible: !_currentState.isDebugVisible),
-    );
-  }
-
   Future<void> performSearch() async {
     final currentState = _currentState;
     final query = currentState.searchQuery.trim();
 
     if (query.isEmpty) {
       _updateState(currentState.copyWith(
-        searchErrorMessage: 'Enter a search query first.',
+        searchErrorMessage: 'Enter something to search for.',
       ));
       return;
     }
@@ -275,7 +241,7 @@ class RagNotifier extends AsyncNotifier<RagState> {
     if (!_isSearchLimitValid(currentState.searchLimit)) {
       _updateState(currentState.copyWith(
         searchLimitError:
-            'Search limit must be between ${ValidationConstants.minSearchLimit} and ${ValidationConstants.maxSearchLimit}.',
+            'The number must be between ${ValidationConstants.minSearchLimit} and ${ValidationConstants.maxSearchLimit}.',
       ));
       return;
     }
@@ -297,7 +263,6 @@ class RagNotifier extends AsyncNotifier<RagState> {
         isSearching: false,
         searchResponse: response,
         searchErrorMessage: null,
-        expandedSearchIndex: null,
       ));
     } catch (error) {
       _updateState(_currentState.copyWith(
@@ -328,7 +293,7 @@ class RagNotifier extends AsyncNotifier<RagState> {
     if (!_isAnswerLimitValid(currentState.answerLimit)) {
       _updateState(currentState.copyWith(
         answerLimitError:
-            'Answer limit must be between ${ValidationConstants.minRagLimit} and ${ValidationConstants.maxRagLimit}.',
+            'The number must be between ${ValidationConstants.minRagLimit} and ${ValidationConstants.maxRagLimit}.',
       ));
       return;
     }
@@ -344,7 +309,6 @@ class RagNotifier extends AsyncNotifier<RagState> {
       answerErrorMessage: null,
       answerLimitError: null,
       answerResponse: null,
-      isDebugVisible: false,
       answeredQuestion: question,
       feedbackRating: null,
       isSubmittingFeedback: false,

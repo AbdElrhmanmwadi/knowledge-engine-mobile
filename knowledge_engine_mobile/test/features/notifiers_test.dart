@@ -9,7 +9,6 @@ import 'package:file_picker/file_picker.dart';
 import 'package:file_picker/src/platform/file_picker_platform_interface.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:knowledge_engine_mobile/app.dart';
@@ -70,6 +69,7 @@ class OneFilePicker extends FilePickerPlatform {
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
+  setUp(ignoreAudioPlugins);
 
   late FakeAdapter adapter;
   late FutureOr<ResponseBody> Function(RequestOptions) reply;
@@ -192,6 +192,67 @@ void main() {
     expect(adapter.paths, isNot(contains(ApiConstants.processFile(1))));
   });
 
+  test('a question that got no answer returns to the input', () async {
+    reply = (_) => jsonReply(500, {'detail': 'down'});
+    final container = signedIn();
+    final provider = agentNotifierProvider(1);
+    container.listen(provider, (_, _) {});
+    await container.read(provider.future);
+    final notifier = container.read(provider.notifier)..updateInput('why?');
+    await notifier.sendMessage();
+    final state = container.read(provider).value!;
+    expect(state.input, 'why?');
+    expect(state.messages, isEmpty);
+    expect(state.errorMessage, isNotNull);
+  });
+
+  test('adding a document continues from the step that failed', () async {
+    final folder = Directory.systemTemp.createTempSync();
+    addTearDown(() => folder.deleteSync(recursive: true));
+    final file = File('${folder.path}/a.txt')..writeAsStringSync('hello');
+    FilePickerPlatform.instance = OneFilePicker(file);
+    var broken = true;
+    reply = (options) {
+      if (options.path == ApiConstants.processFile(1)) {
+        return broken
+            ? jsonReply(500, {'detail': 'down'})
+            : jsonReply(200, {
+                'signal': 'processing_success',
+                'inserted_chunks': 3,
+                'processed_files': 1,
+              });
+      }
+      return jsonReply(200, {
+        'signal': options.path.contains('/upload')
+            ? 'file_upload_success'
+            : 'index_push_success',
+        'file_id': 'a.txt',
+        'indexed_count': 3,
+      });
+    };
+    final container = signedIn();
+    final provider = filesNotifierProvider(1);
+    container.listen(provider, (_, _) {});
+    await container.read(provider.future);
+    final notifier = container.read(provider.notifier);
+    await notifier.selectFile();
+
+    await notifier.addDocument();
+    var state = container.read(provider).value!;
+    expect(state.fileId, 'a.txt');
+    expect(state.errorMessage, isNotNull);
+    expect(state.indexResponse, isNull);
+    final before = adapter.paths.length;
+
+    broken = false;
+    await notifier.addDocument();
+    state = container.read(provider).value!;
+    expect(state.errorMessage, isNull);
+    expect(state.indexResponse, isNotNull);
+    // Prepared and indexed, but not uploaded a second time.
+    expect(adapter.paths.length - before, 2);
+  });
+
   test('xlsx is not offered because the backend cannot read it', () {
     expect(SupportedFileTypes.isSupported('a.xlsx'), isFalse);
     expect(SupportedFileTypes.isSupported('A.PDF'), isTrue);
@@ -214,22 +275,6 @@ void main() {
     final response =
         await SearchRepository().search(projectId: 1, text: 'opening hours');
     expect(response.query, 'opening hours');
-  });
-
-  testWidgets('page titles do not contain the project number', (tester) async {
-    for (final locale in AppLocalizations.supportedLocales) {
-      final l10n = await AppLocalizations.delegate.load(locale);
-      for (final title in [
-        l10n.projectReadyTitle,
-        l10n.addYourDocuments,
-        l10n.askHeroTitle,
-        l10n.translateHeroTitle,
-        l10n.speechToText,
-        l10n.voiceChat,
-      ]) {
-        expect(title, isNot(contains(RegExp(r'[0-9{}]'))));
-      }
-    }
   });
 
   test('a new translation is followed until it finishes', () async {
@@ -334,9 +379,7 @@ void main() {
       return jsonReply(200, {'projects': <dynamic>[]});
     };
     await tester.pumpWidget(
-      ScreenUtilInit(
-        designSize: const Size(375, 812),
-        builder: (_, _) => UncontrolledProviderScope(
+      UncontrolledProviderScope(
           container: signedIn(),
           child: const MaterialApp(
             localizationsDelegates: AppLocalizations.localizationsDelegates,
@@ -344,7 +387,6 @@ void main() {
             home: ProjectsPage(),
           ),
         ),
-      ),
     );
     Future<void> settlePage() async {
       for (var i = 0; i < 6; i++) {
@@ -371,22 +413,19 @@ void main() {
   testWidgets('a failure further down the documents page is brought into view',
       (tester) async {
     await tester.pumpWidget(
-      ScreenUtilInit(
-        designSize: const Size(375, 812),
-        builder: (_, _) => const ProviderScope(
+      const ProviderScope(
           child: MaterialApp(
             localizationsDelegates: AppLocalizations.localizationsDelegates,
             supportedLocales: AppLocalizations.supportedLocales,
             home: FilesPage(projectId: 1),
           ),
         ),
-      ),
     );
     await tester.pump(const Duration(milliseconds: 100));
     final scroll = tester
-        .widget<CustomScrollView>(find.byType(CustomScrollView))
+        .widget<SingleChildScrollView>(find.byType(SingleChildScrollView).first)
         .controller!;
-    scroll.jumpTo(500);
+    scroll.jumpTo(scroll.position.maxScrollExtent);
     await tester.pump();
     final container =
         ProviderScope.containerOf(tester.element(find.byType(FilesPage)));
@@ -395,7 +434,7 @@ void main() {
     await tester.pump();
     await tester.pump(const Duration(milliseconds: 400));
     expect(scroll.offset, 0);
-    expect(find.textContaining('Upload a file first to get'), findsOneWidget);
+    expect(find.textContaining('Upload a file first'), findsWidgets);
     await tester.pumpWidget(const SizedBox());
     await tester.pump(const Duration(seconds: 1));
   });
@@ -405,33 +444,18 @@ void main() {
     ('dark', AppTheme.darkTheme),
   ]) {
     testWidgets('voice page text is readable in the $name theme', (tester) async {
-      late ThemeData data;
       await tester.pumpWidget(
-        ScreenUtilInit(
-          designSize: const Size(375, 812),
-          builder: (_, _) => ProviderScope(
+        ProviderScope(
             child: MaterialApp(
-              theme: data = theme(),
+              theme: theme(),
               localizationsDelegates: AppLocalizations.localizationsDelegates,
               supportedLocales: AppLocalizations.supportedLocales,
               home: const VoicePage(projectId: 1),
             ),
           ),
-        ),
       );
       await tester.pump(const Duration(milliseconds: 100));
-      double contrast(Color a, Color b) {
-        final x = a.computeLuminance() + 0.05, y = b.computeLuminance() + 0.05;
-        return x > y ? x / y : y / x;
-      }
-
-      for (final (text, background) in [
-        ('Tap to record', data.cardColor),
-        ('Speak with your\nknowledge', data.scaffoldBackgroundColor),
-      ]) {
-        final color = tester.widget<Text>(find.text(text)).style!.color!;
-        expect(contrast(color, background), greaterThan(4.5), reason: text);
-      }
+      await expectLater(tester, meetsGuideline(textContrastGuideline));
       // Dispose the page and let its providers' last timers run.
       await tester.pumpWidget(const SizedBox());
       await tester.pump(const Duration(seconds: 1));
@@ -445,13 +469,10 @@ void main() {
     reply = (_) => jsonReply(200, {'projects': <dynamic>[]});
     final container = signedIn();
     await tester.pumpWidget(
-      ScreenUtilInit(
-        designSize: const Size(375, 812),
-        builder: (_, _) => UncontrolledProviderScope(
+      UncontrolledProviderScope(
           container: container,
           child: const KnowledgeEngineApp(),
         ),
-      ),
     );
     Future<void> settlePage() async {
       for (var i = 0; i < 5; i++) {

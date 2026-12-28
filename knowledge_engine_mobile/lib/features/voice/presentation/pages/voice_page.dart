@@ -1,304 +1,372 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:path/path.dart' as p;
+import 'package:permission_handler/permission_handler.dart';
 
-import '../../../../core/theme/app_theme.dart';
-import '../../../../core/widgets/loading_overlay.dart';
+import '../../../../core/config/constants.dart';
+import '../../../../core/theme/app_colors.dart';
+import '../../../../core/theme/app_radius.dart';
+import '../../../../core/theme/app_spacing.dart';
+import '../../../../core/widgets/answer_text.dart';
+import '../../../../core/widgets/app_banner.dart';
+import '../../../../core/widgets/app_button.dart';
+import '../../../../core/widgets/app_dialogs.dart';
+import '../../../../core/widgets/project_page.dart';
+import '../../../../core/widgets/section_card.dart';
 import '../../../../l10n/l10n.dart';
+import '../../../../l10n/messages.dart';
+import '../../../rag/presentation/widgets/limit_field.dart';
 import '../providers/voice_provider.dart';
-import '../widgets/recording_card.dart';
-import '../widgets/hero_header.dart';
-import '../widgets/action_tile.dart';
-import '../widgets/playback_bar.dart';
-import '../widgets/output_card.dart';
-import '../widgets/alert_banner.dart';
-import '../widgets/section_label.dart';
 
-// ─────────────────────────────────────────────
-//  VoicePage
-// ─────────────────────────────────────────────
+/// Ask with a recording, turn a recording into text, or have text read aloud.
 class VoicePage extends ConsumerStatefulWidget {
-  const VoicePage({super.key, required this.projectId});
+  const VoicePage({super.key, required this.projectId, this.visible = true});
+
   final int projectId;
+
+  /// False while another section of the project is on screen.
+  final bool visible;
 
   @override
   ConsumerState<VoicePage> createState() => _VoicePageState();
 }
 
-class _VoicePageState extends ConsumerState<VoicePage>
-    with TickerProviderStateMixin {
-  late final TextEditingController _languageController;
-  late final TextEditingController _limitController;
-  late final TextEditingController _ttsController;
+class _VoicePageState extends ConsumerState<VoicePage> {
+  final _speech = TextEditingController();
 
-  // Waveform animation
-  late final AnimationController _waveController;
-  // Mic pulse animation
-  late final AnimationController _pulseController;
+  VoiceNotifier get _notifier =>
+      ref.read(voiceNotifierProvider(widget.projectId).notifier);
 
   @override
-  void initState() {
-    super.initState();
-    _languageController = TextEditingController();
-    _limitController = TextEditingController(text: '30');
-    _ttsController = TextEditingController();
-
-    _waveController = AnimationController(
-      vsync: this,
-      duration: const Duration(seconds: 2),
-    )..repeat();
-
-    _pulseController = AnimationController(
-      vsync: this,
-      duration: const Duration(milliseconds: 900),
-    )..repeat(reverse: true);
+  void didUpdateWidget(VoicePage oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    // Never keep the microphone or the speaker on behind another section.
+    if (oldWidget.visible && !widget.visible) {
+      final state = ref.read(voiceStateProvider(widget.projectId));
+      if (state.isRecording) Future.microtask(_notifier.stopRecording);
+      if (state.isPlayingAudio) Future.microtask(_notifier.stopPlayback);
+    }
   }
 
   @override
   void dispose() {
-    _languageController.dispose();
-    _limitController.dispose();
-    _ttsController.dispose();
-    _waveController.dispose();
-    _pulseController.dispose();
+    _speech.dispose();
     super.dispose();
   }
 
   @override
   Widget build(BuildContext context) {
+    final l10n = context.l10n;
     final state = ref.watch(voiceStateProvider(widget.projectId));
-    final notifier = ref.read(voiceNotifierProvider(widget.projectId).notifier);
-    final theme = Theme.of(context);
-    final bg = theme.scaffoldBackgroundColor;
-    const accent = AppTheme.accentColor;
-    const teal = AppTheme.voiceColor;
-    final accentSoft = accent.withValues(alpha: 0.08);
-    final card = theme.cardColor;
-    final textPrimary = theme.colorScheme.onSurface;
-    final textSecondary = textPrimary.withValues(alpha: 0.7);
-    const error = AppTheme.errorColor;
-    const warning = AppTheme.warningColor;
+    // The transcript or the answer becomes the text to read aloud.
+    ref.listen(
+      voiceStateProvider(widget.projectId).select((s) => s.ttsText),
+      (_, text) {
+        if (text != _speech.text) _speech.text = text;
+      },
+    );
 
-    return Scaffold(
-      backgroundColor: bg,
-      body: LoadingOverlay(
-        isLoading: state.isBusy,
-        message: state.activeLoadingMessage,
-        child: CustomScrollView(
-          slivers: [
-            // ── App bar ──────────────────────────────────────
-            SliverAppBar(
-              backgroundColor: bg,
-              expandedHeight: 220.h,
-              pinned: true,
-              elevation: 0,
-              flexibleSpace: FlexibleSpaceBar(
-                collapseMode: CollapseMode.parallax,
-                background: HeroHeader(
-                  projectId: widget.projectId,
-                  isRecording: state.isRecording,
-                  isBusy: state.isBusy,
-                  waveController: _waveController,
-                  pulseController: _pulseController,
-                  accent: accent,
-                  teal: teal,
-                  accentSoft: accentSoft,
-                ),
-              ),
-              title: Text(
-                context.l10n.voiceTitle,
-                style: TextStyle(
-                  fontFamily: 'Georgia',
-                  fontSize: 18.sp,
-                  fontWeight: FontWeight.w600,
-                  letterSpacing: 0.3,
-                  color: textPrimary,
-                ),
-              ),
-              centerTitle: false,
+    return ProjectPage(
+      projectId: widget.projectId,
+      title: l10n.navVoice,
+      body: PageContent(
+        children: [
+          if (state.micPermissionDenied)
+            AppBanner(
+              tone: BannerTone.warning,
+              message: l10n.micAccessOff,
+              actionLabel: l10n.openSettings,
+              onAction: openAppSettings,
             ),
+          if (state.actionError case final error?)
+            AppBanner.error(localizeMessage(l10n, error)),
+          _RecordingCard(state: state, notifier: _notifier),
+          if (state.transcript.isNotEmpty || state.answer.isNotEmpty)
+            _ResultCard(state: state, notifier: _notifier),
+          _ReadAloudCard(
+            state: state,
+            notifier: _notifier,
+            controller: _speech,
+          ),
+        ],
+      ),
+    );
+  }
+}
 
-            // ── Body ─────────────────────────────────────────
-            SliverPadding(
-              padding: EdgeInsets.symmetric(horizontal: 20.w, vertical: 8.h),
-              sliver: SliverList(
-                delegate: SliverChildListDelegate([
-                  // ── Alerts ───────────────────────────────
-                  if (state.micPermissionDenied) ...[
-                    AlertBanner(
-                      icon: Icons.mic_off_rounded,
-                      color: warning,
-                      message: context.l10n.micAccessOff,
-                    ),
-                    SizedBox(height: 12.h),
-                  ],
-                  if (state.actionError != null) ...[
-                    AlertBanner(
-                      icon: Icons.error_outline_rounded,
-                      color: error,
-                      message: state.actionError!,
-                    ),
-                    SizedBox(height: 12.h),
-                  ],
+class _RecordingCard extends StatelessWidget {
+  const _RecordingCard({required this.state, required this.notifier});
 
-                  // ── Recording controls ───────────────────
-                  SectionLabel(label: context.l10n.audioSource),
-                  SizedBox(height: 12.h),
-                  RecordingCard(
-                    state: state,
-                    notifier: notifier,
-                    isRecording: state.isRecording,
-                    pulseController: _pulseController,
-                    accent: accent,
-                    error: error,
-                    teal: teal,
-                    card: card,
-                    textSecondary: textSecondary,
-                  ),
+  final VoiceState state;
+  final VoiceNotifier notifier;
 
-                  SizedBox(height: 24.h),
+  @override
+  Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    final colors = context.colors;
+    final recording = state.isRecording;
+    final ready = state.hasAudioFile && !recording;
 
-                  // ── Settings ─────────────────────────────
-                  SectionLabel(label: context.l10n.settings),
-                  SizedBox(height: 12.h),
-                  Row(
-                    children: [
-                      Expanded(
-                        child: TextField(
-                          controller: _languageController,
-                          style: TextStyle(
-                            color: textPrimary,
-                            fontSize: 14.sp,
-                          ),
-                            decoration: InputDecoration(
-                            labelText: context.l10n.language,
-                            hintText: context.l10n.languageExample,
-                            prefixIcon: Icon(
-                              Icons.language_rounded,
-                              size: 18.r,
-                              color: textSecondary,
-                            ),
-                          ),
-                          onChanged: notifier.updateLanguage,
-                        ),
-                      ),
-                      SizedBox(width: 12.w),
-                      Expanded(
-                        child: TextField(
-                          controller: _limitController,
-                          style: TextStyle(
-                            color: textPrimary,
-                            fontSize: 14.sp,
-                          ),
-                            decoration: InputDecoration(
-                            labelText: context.l10n.ragLimit,
-                            prefixIcon: Icon(
-                              Icons.manage_search_rounded,
-                              size: 18.r,
-                              color: textSecondary,
-                            ),
-                            errorText: state.voiceChatLimitError,
-                          ),
-                          keyboardType: TextInputType.number,
-                          onChanged: notifier.updateVoiceChatLimit,
-                        ),
-                      ),
-                    ],
-                  ),
-
-                  SizedBox(height: 24.h),
-
-                  // ── Actions ──────────────────────────────
-                  SectionLabel(label: context.l10n.actions),
-                  SizedBox(height: 12.h),
-                  Row(
-                    children: [
-                      Expanded(
-                        child: ActionTile(
-                          icon: Icons.transcribe_rounded,
-                          label: context.l10n.speechToText,
-                          color: accent,
-                          disabled: state.isBusy || !state.hasAudioFile,
-                          onTap: () => notifier.runSpeechToText(),
-                        ),
-                      ),
-                      SizedBox(width: 12.w),
-                      Expanded(
-                        child: ActionTile(
-                          icon: Icons.forum_rounded,
-                          label: context.l10n.voiceChat,
-                          color: teal,
-                          disabled: state.isBusy || !state.hasAudioFile,
-                          onTap: () => notifier.runVoiceChat(),
-                        ),
-                      ),
-                    ],
-                  ),
-
-                  SizedBox(height: 24.h),
-
-                  // ── TTS ──────────────────────────────────
-                  SectionLabel(label: context.l10n.textToSpeech),
-                  SizedBox(height: 12.h),
-                  TextField(
-                    controller: _ttsController,
-                    minLines: 3,
-                    maxLines: 6,
-                    style: TextStyle(color: textPrimary, fontSize: 14.sp),
-                    decoration: InputDecoration(
-                      labelText: context.l10n.ttsHint,
-                      alignLabelWithHint: true,
-                      prefixIcon: Padding(
-                        padding: EdgeInsets.only(bottom: 60.h),
-                        child: Icon(
-                          Icons.text_fields_rounded,
-                          size: 18.r,
-                          color: textSecondary,
-                        ),
-                      ),
-                    ),
-                    onChanged: notifier.updateTtsText,
-                  ),
-                  SizedBox(height: 12.h),
-                  PlaybackBar(
-                    state: state,
-                    notifier: notifier,
-                    accent: accent,
-                    teal: teal,
-                    card: card,
-                    textSecondary: textSecondary,
-                  ),
-
-                  SizedBox(height: 28.h),
-
-                  // ── Transcript ───────────────────────────
-                  OutputCard(
-                    label: context.l10n.transcript,
-                    icon: Icons.article_outlined,
-                    content: state.transcript,
-                    accentColor: accent,
-                    card: card,
-                    textSecondary: textSecondary,
-                  ),
-
-                  SizedBox(height: 16.h),
-
-                  // ── Answer ───────────────────────────────
-                  OutputCard(
-                    label: context.l10n.answerLabel,
-                    icon: Icons.auto_awesome_rounded,
-                    content: state.answer,
-                    accentColor: teal,
-                    card: card,
-                    textSecondary: textSecondary,
-                  ),
-
-                  SizedBox(height: 32.h),
-                ]),
+    return SectionCard(
+      title: l10n.askByVoice,
+      subtitle: l10n.askByVoiceHint,
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Row(
+            children: [
+              IconButton.filled(
+                tooltip: recording ? l10n.stop : l10n.tapToRecord,
+                iconSize: 28,
+                style: IconButton.styleFrom(
+                  minimumSize: const Size.square(64),
+                  backgroundColor: recording ? colors.error : null,
+                  foregroundColor: recording ? colors.onError : null,
+                ),
+                icon: Icon(recording ? Icons.stop_rounded : Icons.mic_rounded),
+                onPressed: state.isBusy
+                    ? null
+                    : () {
+                        HapticFeedback.mediumImpact();
+                        if (recording) {
+                          notifier.stopRecording();
+                        } else {
+                          notifier.startRecording();
+                        }
+                      },
               ),
+              const SizedBox(width: AppSpacing.lg),
+              Expanded(
+                child: Semantics(
+                  liveRegion: true,
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        recording ? l10n.recording : l10n.tapToRecord,
+                        style: context.text.titleMedium,
+                      ),
+                      if (recording)
+                        Text(
+                          l10n.pressStopWhenDone,
+                          style: context.text.bodySmall,
+                        ),
+                    ],
+                  ),
+                ),
+              ),
+            ],
+          ),
+          const SizedBox(height: AppSpacing.md),
+          if (ready)
+            Container(
+              padding: const EdgeInsetsDirectional.only(start: AppSpacing.md),
+              decoration: BoxDecoration(
+                color: colors.surfaceContainer,
+                borderRadius: AppRadius.control,
+              ),
+              child: Row(
+                children: [
+                  Icon(
+                    Icons.check_circle_outline_rounded,
+                    size: 20,
+                    color: context.status.success,
+                  ),
+                  const SizedBox(width: AppSpacing.sm),
+                  Expanded(
+                    child: Text(
+                      p.basename(state.selectedAudioPath!).startsWith('voice_')
+                          ? l10n.recordingReady
+                          : p.basename(state.selectedAudioPath!),
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                    ),
+                  ),
+                  TextButton(
+                    onPressed: state.isBusy ? null : notifier.pickAudioFile,
+                    child: Text(l10n.pickAudioFile),
+                  ),
+                ],
+              ),
+            )
+          else
+            AppButton(
+              label: l10n.pickAudioFile,
+              icon: Icons.audio_file_outlined,
+              kind: AppButtonKind.secondary,
+              onPressed:
+                  state.isBusy || recording ? null : notifier.pickAudioFile,
+            ),
+          MoreOptions(
+            title: l10n.options,
+            children: [
+              TextFormField(
+                initialValue: state.language,
+                enabled: !state.isBusy,
+                autocorrect: false,
+                onChanged: notifier.updateLanguage,
+                decoration: InputDecoration(
+                  labelText: l10n.spokenLanguage,
+                  helperText: l10n.spokenLanguageHint,
+                ),
+              ),
+              const SizedBox(height: AppSpacing.lg),
+              LimitField(
+                label: l10n.sourcesToUse,
+                initialValue: state.voiceChatLimit,
+                min: ValidationConstants.minVoiceChatLimit,
+                max: ValidationConstants.maxVoiceChatLimit,
+                enabled: !state.isBusy,
+                error: state.voiceChatLimitError,
+                onChanged: notifier.updateVoiceChatLimit,
+              ),
+            ],
+          ),
+          const SizedBox(height: AppSpacing.sm),
+          AppButton(
+            label:
+                state.isVoiceChatLoading ? l10n.thinking : l10n.getVoiceAnswer,
+            loading: state.isVoiceChatLoading,
+            onPressed: ready && !state.isBusy ? notifier.runVoiceChat : null,
+          ),
+          const SizedBox(height: AppSpacing.sm),
+          AppButton(
+            label: state.isSttLoading ? l10n.transcribing : l10n.speechToText,
+            loading: state.isSttLoading,
+            kind: AppButtonKind.secondary,
+            onPressed: ready && !state.isBusy ? notifier.runSpeechToText : null,
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class _ResultCard extends StatelessWidget {
+  const _ResultCard({required this.state, required this.notifier});
+
+  final VoiceState state;
+  final VoiceNotifier notifier;
+
+  Widget _block(BuildContext context, String label, String text) => Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Row(
+            children: [
+              Expanded(child: Text(label, style: context.text.titleSmall)),
+              IconButton(
+                tooltip: context.l10n.copy,
+                icon: const Icon(Icons.copy_rounded, size: 20),
+                onPressed: () async {
+                  await Clipboard.setData(ClipboardData(text: text));
+                  if (context.mounted) showToast(context, context.l10n.copied);
+                },
+              ),
+            ],
+          ),
+          SelectableText.rich(
+            answerSpan(text, context.text.bodyLarge!),
+            textDirection: contentDirection(text),
+          ),
+        ],
+      );
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    final hasReply =
+        state.voiceChatResponse?.audioBase64?.trim().isNotEmpty ?? false;
+    return SectionCard(
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          if (state.transcript.isNotEmpty)
+            _block(context, l10n.transcript, state.transcript),
+          if (state.answer.isNotEmpty) ...[
+            if (state.transcript.isNotEmpty)
+              const Divider(height: AppSpacing.xl),
+            _block(context, l10n.answerLabel, state.answer),
+            if (hasReply) ...[
+              const SizedBox(height: AppSpacing.md),
+              AppButton(
+                label:
+                    state.isPlayingAudio ? l10n.stop : l10n.listenToAnswer,
+                icon: state.isPlayingAudio
+                    ? Icons.stop_rounded
+                    : Icons.volume_up_outlined,
+                kind: AppButtonKind.secondary,
+                onPressed: state.isPlayingAudio
+                    ? notifier.stopPlayback
+                    : state.isBusy
+                        ? null
+                        : notifier.playVoiceChatReplyOnly,
+              ),
+            ],
+          ],
+        ],
+      ),
+    );
+  }
+}
+
+class _ReadAloudCard extends StatelessWidget {
+  const _ReadAloudCard({
+    required this.state,
+    required this.notifier,
+    required this.controller,
+  });
+
+  final VoiceState state;
+  final VoiceNotifier notifier;
+  final TextEditingController controller;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    final hasAudio = state.lastTtsWavBytes?.isNotEmpty ?? false;
+    return SectionCard(
+      title: l10n.textToSpeech,
+      subtitle: l10n.textToSpeechHint,
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          TextField(
+            controller: controller,
+            enabled: !state.isTtsLoading,
+            minLines: 2,
+            maxLines: 6,
+            onChanged: notifier.updateTtsText,
+            decoration: InputDecoration(
+              labelText: l10n.textToRead,
+              alignLabelWithHint: true,
+            ),
+          ),
+          const SizedBox(height: AppSpacing.md),
+          AppButton(
+            label:
+                state.isTtsLoading ? l10n.creatingAudio : l10n.synthesize,
+            loading: state.isTtsLoading,
+            kind: AppButtonKind.secondary,
+            onPressed: state.isBusy || state.ttsText.trim().isEmpty
+                ? null
+                : notifier.runTextToSpeech,
+          ),
+          if (hasAudio) ...[
+            const SizedBox(height: AppSpacing.sm),
+            AppButton(
+              label: state.isPlayingAudio ? l10n.stop : l10n.play,
+              icon: state.isPlayingAudio
+                  ? Icons.stop_rounded
+                  : Icons.play_arrow_rounded,
+              onPressed: state.isPlayingAudio
+                  ? notifier.stopPlayback
+                  : state.isBusy
+                      ? null
+                      : notifier.playLastTtsOrVoiceReply,
             ),
           ],
-        ),
+        ],
       ),
     );
   }

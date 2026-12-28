@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:knowledge_engine_mobile/app.dart';
 import 'package:knowledge_engine_mobile/features/auth/presentation/pages/login_page.dart';
@@ -18,11 +17,7 @@ void main() {
     );
 
     await tester.pumpWidget(
-      ScreenUtilInit(
-        designSize: const Size(375, 812),
-        minTextAdapt: true,
-        splitScreenMode: true,
-        builder: (_, child) => MaterialApp.router(
+      MaterialApp.router(
           routerConfig: router,
           locale: const Locale('en'),
           localizationsDelegates: const [
@@ -33,7 +28,6 @@ void main() {
           ],
           supportedLocales: const [Locale('en'), Locale('ar')],
         ),
-      ),
     );
     await tester.pump();
     await tester.pump(const Duration(milliseconds: 500));

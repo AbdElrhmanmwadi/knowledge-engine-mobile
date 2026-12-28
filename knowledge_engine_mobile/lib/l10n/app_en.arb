@@ -2,13 +2,7 @@
   "@@locale": "en",
   "appTitle": "Knowledge Engine",
   "error": "Error",
-  "errorWithMessage": "Error: {message}",
-  "@errorWithMessage": {
-    "placeholders": {
-      "message": {}
-    }
-  },
-  "goToProjects": "Go to Projects",
+  "goToProjects": "Go to projects",
   "routeNotFound": "Route not found: {location}",
   "@routeNotFound": {
     "placeholders": {
@@ -16,35 +10,26 @@
     }
   },
   "language": "Language",
-  "systemLanguage": "System language",
-  "english": "English",
-  "arabic": "Arabic",
   "themeLight": "Light",
   "themeDark": "Dark",
   "themeSystem": "System",
   "skip": "Skip",
   "next": "Next",
-  "getStarted": "Get Started",
+  "getStarted": "Get started",
   "onboardingOrganizeTitle": "Organize knowledge",
   "onboardingOrganizeBody": "Create project spaces for documents, questions, translations, and voice notes.",
   "onboardingAskTitle": "Ask with context",
   "onboardingAskBody": "Upload files, index them, and get answers grounded in your own material.",
   "onboardingFormatsTitle": "Work across formats",
   "onboardingFormatsBody": "Move between search, translation, and audio workflows from one focused workspace.",
-  "openProject": "Open Project",
-  "recentProjects": "Recent Projects",
-  "yourProjects": "Your Projects",
+  "openProject": "Open project",
+  "yourProjects": "Your projects",
   "noProjectsYet": "No projects yet.",
   "couldNotLoadProjects": "Couldn’t load your projects.",
   "retry": "Retry",
-  "tapToOpen": "Tap to open",
-  "projectId": "Project ID",
+  "projectId": "Project number",
   "projectIdHint": "e.g. 42",
   "clear": "Clear",
-  "opening": "Opening...",
-  "knowledgeEngineUpper": "KNOWLEDGE ENGINE",
-  "projectsHeroTitle": "Your projects,\nat a glance",
-  "projectsHeroSubtitle": "Enter a project ID or pick a recent one",
   "couldNotDeleteProject": "Couldn't delete Project {id}.",
   "@couldNotDeleteProject": {
     "placeholders": {
@@ -53,22 +38,7 @@
       }
     }
   },
-  "errorLoadingRecentProjects": "Error loading recent projects: {message}",
-  "@errorLoadingRecentProjects": {
-    "placeholders": {
-      "message": {}
-    }
-  },
-  "noRecentProjects": "No recent projects yet",
-  "openProjectAbove": "Open a project above to see it here",
-  "projectNumber": "Project #{id}",
-  "@projectNumber": {
-    "placeholders": {
-      "id": {
-        "type": "int"
-      }
-    }
-  },
+  "projectNumber": "Project {id}",
   "deleteProjectConfirmTitle": "Delete Project {id}?",
   "@deleteProjectConfirmTitle": {
     "placeholders": {
@@ -76,185 +46,67 @@
     }
   },
   "deleteProjectConfirmBody": "Its files, index and answers will be permanently deleted.",
-  "tapToOpenSwipeToDelete": "Tap to open · swipe to delete",
   "delete": "Delete",
   "documents": "Documents",
-  "projectBadge": "PROJECT {id}",
-  "@projectBadge": {
-    "placeholders": {
-      "id": { "type": "int" }
-    }
-  },
-  "ready": "READY",
-  "addYourDocuments": "Add your\ndocuments",
-  "uploadPrepareIndexSubtitle": "Upload · prepare · index into knowledge base",
   "stepUpload": "Upload",
-  "stepPrepare": "Prepare",
-  "stepIndex": "Index"
-  ,
-  "chooseFile": "Choose file",
+  "stepPrepare": "Read and split the text",
+  "stepIndex": "Make it searchable",
+  "chooseFile": "Choose a file",
   "selectFileToTranslate": "Select a file to translate",
   "noFilesInProject": "No files in this project yet.",
   "couldNotLoadFiles": "Couldn’t load this project’s files.",
-  "statusLogCopied": "Status log copied.",
-  "synthesize": "Synthesize",
-  "pickAudioFile": "Pick audio file",
+  "synthesize": "Create audio",
+  "pickAudioFile": "Choose an audio file",
   "copy": "Copy",
-  "promptCopied": "Prompt copied to clipboard.",
   "secondsWithCount": "{s} seconds",
   "@secondsWithCount": {
-    "placeholders": { "s": {} }
-  }
-  ,
+    "placeholders": {
+      "s": {}
+    }
+  },
   "askPageTitle": "Ask & Search",
-  "askLeftLabel": "Search",
-  "askRightLabel": "Ask AI",
-  "askHeroTitle": "Search & ask across\nyour knowledge",
-  "askHeroSubtitle": "Search your documents and get answers",
-
-  "workspaceTitle": "Workspace",
-  "dashboardPrompt": "What would you like to do?",
-  "featureDocumentsDesc": "Upload & index files",
-  "featureAskDesc": "Search & get answers",
-  "featureVoiceTitle": "Voice",
-  "featureVoiceDesc": "Speak, transcribe, listen",
-  "featureTranslateDesc": "Translate & download",
-  "projectReadyTitle": "Your project\nis ready",
-  "projectReadySubtitle": "Pick what you want to do next.",
-
-  "voiceHeroTitle": "Speak with your\nknowledge",
-  "voiceHeroSubtitle": "Transcribe recordings · voice chat · hear answers",
-  "voiceTitle": "Voice Studio",
   "micAccessOff": "Microphone access is off. Enable it in system settings.",
-  "audioSource": "Audio Source",
   "settings": "Settings",
-  "ragLimit": "Sources to use",
-  "actions": "Actions",
-  "speechToText": "Speech to Text",
-  "voiceChat": "Voice Chat",
-  "textToSpeech": "Text to Speech",
-  "ttsHint": "Enter text to synthesize…",
+  "speechToText": "Turn it into text",
+  "textToSpeech": "Read text aloud",
   "transcript": "Transcript",
   "answerLabel": "Answer",
-
-  "fileTranslationTitle": "File Translation",
-  "translateHeroTitle": "Translate project files",
-  "translateHeroSubtitle": "Create jobs · track progress · download results"
-  ,
-  "languageExample": "e.g. en"
-  ,
-  "uploadFile": "Upload File",
-  "chooseSupportedFileInstruction": "Choose a supported file and upload it to project {id}.",
-  "@chooseSupportedFileInstruction": { "placeholders": { "id": { "type": "int" } } },
-  "uploading": "Uploading…",
-  "upload": "Upload",
-  "noFileSelectedYet": "No file selected yet.",
-  "fileIdLabel": "File ID",
-  "done": "Done"
-  ,
-  "statusLog": "STATUS LOG",
-  "noActivityYet": "No activity yet.",
-  "actionsWillAppear": "Actions will appear here with timestamps."
-  ,
-  "debugInfo": "Debug Info",
-  "fullPrompt": "Full Prompt",
-  "chatHistory": "Chat History",
-  "chatHistoryCopied": "Chat history copied to clipboard."
-    ,
-    "dotSeparator": "·"
-  ,
+  "done": "Done",
   "recording": "Recording…",
   "tapToRecord": "Tap to record",
   "pressStopWhenDone": "Press stop when done",
-  "orPickAnAudioFileBelow": "Or pick an audio file below"
-  ,
-  "synthesize": "Synthesize",
   "stop": "Stop",
   "send": "Send",
   "play": "Play",
-  "playLastVoiceReplyTooltip": "Play last voice-chat reply only"
-  ,
-  "searchKnowledge": "Search Knowledge",
-  "searchRunAgainstProject": "Search across the documents in project {id}.",
-  "@searchRunAgainstProject": { "placeholders": { "id": { "type": "int" } } },
-  "searchQuery": "Search query",
-  "searchHint": "Find a topic or keyword…",
-  "resultLimit": "Result limit",
-  "rangeLimit": "Range: {min}–{max}",
-  "@rangeLimit": { "placeholders": { "min": {}, "max": {} } },
+  "searchKnowledge": "Search the documents",
+  "searchQuery": "What to look for",
+  "resultLimit": "Number of results",
+  "rangeLimit": "From {min} to {max}",
   "search": "Search",
   "searching": "Searching…",
-
-  "askAi": "Ask AI",
-  "askQuestionAboutProject": "Ask a question about your documents in project {id}.",
-  "@askQuestionAboutProject": { "placeholders": { "id": { "type": "int" } } },
+  "askAi": "Ask a question",
   "yourQuestion": "Your question",
-  "askHint": "Ask anything about your uploaded knowledge…",
-  "retrievedChunksLimit": "Sources to use",
   "thinking": "Thinking…",
-  "ask": "Ask"
-  ,
-  "searchResultsTitle": "Search Results",
+  "ask": "Ask",
+  "searchResultsTitle": "Results",
   "noMatchingChunks": "No matching results found.",
-  "resultsForQuery": "{count} result(s) for \"{query}\".",
-  "@resultsForQuery": { "placeholders": { "count": {}, "query": {} } },
-  "ms": "{ms} ms",
-  "@ms": { "placeholders": { "ms": {} } },
-  "hideDetails": "Hide details",
-  "showDetails": "Show details",
-  "metadata": "Metadata",
-
-  "createJob": "Create Job",
-  "submitTranslationRequest": "Submit a translation request for a file in project {id}.",
-  "@submitTranslationRequest": { "placeholders": { "id": { "type": "int" } } },
-  "fileId": "File ID",
-  "createdJob": "Created job",
-
-  "translationStatus": "Translation Status",
-  "trackLatestTranslation": "We'll track the latest translation request for you.",
-  "advanced": "Advanced",
-  "lookUpById": "Look up a different request by ID",
-
-  "languagesLabel": "LANGUAGES",
-  "sourceLanguage": "Source language",
-  "targetLanguage": "Target language",
-
-  "updateKnowledgeBase": "Update Knowledge Base",
-  "finishPreparingDocument": "Finish preparing the document first.",
-  "makeDocumentAvailable": "Makes your prepared document available for search and answers.",
+  "resultsForQuery": "{count, plural, =0{No results} one{1 result} other{{count} results}} for “{query}”",
+  "translationStatus": "Translation status",
+  "advanced": "Advanced options",
+  "sourceLanguage": "Translate from",
+  "targetLanguage": "Translate to",
+  "updateKnowledgeBase": "Update the knowledge base",
   "fullRebuild": "Full rebuild",
   "fullRebuildSubtitle": "Rebuilds the knowledge base from scratch (slower).",
-  "indexing": "Indexing…",
-  "updateKnowledgeBaseLabel": "Update knowledge base"
-  ,
   "creating": "Creating…",
-  "jobCreatedHeader": "JOB CREATED",
-  "statusLabel": "Status",
-  "assetLabel": "Asset",
-  "routeLabel": "Route"
-  ,
-  "refreshStatus": "Refresh status",
   "checking": "Checking…",
-  "refreshNow": "Refresh now",
   "refreshIntervalLabel": "Refresh interval",
   "keepUpdatingAutomatically": "Keep updating automatically",
-  "refreshEverySeconds": "Refresh every {s}s until complete",
-  "@refreshEverySeconds": { "placeholders": { "s": {} } }
-  ,
-  "prepareDocument": "Prepare Document",
-  "uploadFirstToUnlock": "Upload a file first to unlock this step.",
-  "preparesYourDocument": "Prepares your document for search and question answering.",
+  "prepareDocument": "Prepare the document",
   "replacePreviousPreparation": "Replace previous preparation",
   "replacePreviousSubtitle": "Use this if you re-uploaded or changed the file.",
   "chunkSize": "Segment size",
   "overlapSize": "Segment overlap",
-  "onlyChangeIfKnow": "Only change these if you know what you're optimising for.",
-  "preparing": "Preparing…",
-  "prepareDocumentLabel": "Prepare document",
-  "processingComplete": "PROCESSING COMPLETE",
-  "chunksInserted": "Sections added",
-  "filesProcessed": "Files processed",
-
   "loginTitle": "Welcome back",
   "loginSubtitle": "Sign in to continue to your projects",
   "email": "Email",
@@ -264,7 +116,6 @@
   "signingIn": "Signing in…",
   "forgotPasswordQuestion": "Forgot password?",
   "noAccountCreateOne": "Don't have an account? Create one",
-
   "registerTitle": "Create account",
   "registerSubtitle": "Set up your Knowledge Engine account",
   "username": "Username",
@@ -274,17 +125,23 @@
   "checkYourEmailTitle": "Check your email",
   "checkYourEmailSubtitle": "One more step to activate your account",
   "checkYourEmailBody": "We sent a verification link to {email}. Open it to activate your account, then sign in.",
-  "@checkYourEmailBody": { "placeholders": { "email": {} } },
+  "@checkYourEmailBody": {
+    "placeholders": {
+      "email": {}
+    }
+  },
   "backToSignIn": "Back to sign in",
-
   "forgotPasswordTitle": "Forgot password",
   "forgotPasswordSubtitle": "We'll email you a link to reset it",
   "sendResetLink": "Send reset link",
   "sending": "Sending…",
   "resetEmailSentGeneric": "If an account with that email exists, a password reset link has been sent.",
   "resendInSeconds": "Resend in {s}s",
-  "@resendInSeconds": { "placeholders": { "s": {} } },
-
+  "@resendInSeconds": {
+    "placeholders": {
+      "s": {}
+    }
+  },
   "resetPasswordTitle": "Reset password",
   "resetPasswordSubtitle": "Choose a new password for your account",
   "resetTokenLabel": "Reset token",
@@ -300,7 +157,6 @@
   "passwordChangedTitle": "Password changed",
   "passwordChangedSubtitle": "Sign in with your new password",
   "requestNewLink": "Request a new link",
-
   "verifyEmailTitle": "Verify email",
   "verifyEmailSubtitle": "Confirm your email address to activate your account",
   "verificationTokenLabel": "Verification token",
@@ -310,7 +166,6 @@
   "verifying": "Verifying…",
   "emailVerifiedTitle": "Email verified",
   "emailVerifiedSubtitle": "Your account is ready — sign in to continue",
-
   "authEmailRequired": "Enter your email",
   "authEmailInvalid": "Enter a valid email address",
   "authPasswordRequired": "Enter your password",
@@ -323,18 +178,12 @@
   "authErrorResetLinkInvalid": "This link is invalid or was already used. Request a new one.",
   "authErrorNetwork": "Couldn't reach the server. Check your connection and try again.",
   "authErrorGeneric": "Something went wrong. Please try again.",
-
-  "agentTitle": "Agent",
-  "agentSubtitle": "Conversational answers with memory",
-  "agentInputHint": "Message the agent…",
-  "agentSend": "Send",
+  "agentInputHint": "Ask a question…",
   "agentNewChat": "New chat",
   "agentHistory": "Chat history",
   "agentNoSessions": "No conversations yet",
-  "agentEmptyTitle": "Ask the agent anything",
+  "agentEmptyTitle": "Ask about your documents",
   "agentEmptyBody": "It answers from your project’s documents and remembers the conversation.",
-  "agentThinking": "Thinking…",
-  "agentSources": "Sources",
   "a11yYouMessage": "You said: {message}",
   "@a11yYouMessage": {
     "placeholders": {
@@ -356,23 +205,363 @@
   "agentUntitledSession": "Untitled chat",
   "agentDeleteSession": "Delete conversation",
   "agentDeleteSessionBody": "This conversation will be permanently deleted.",
-  "featureAgentTitle": "Agent chat",
-  "featureAgentDesc": "Chat with memory across your knowledge",
-
   "logout": "Sign out",
   "logoutConfirmTitle": "Sign out?",
   "logoutConfirmBody": "You'll need to sign in again to access your projects.",
   "cancel": "Cancel",
-
   "feedbackPrompt": "Was this answer helpful?",
   "feedbackThanks": "Thanks for your feedback!",
   "feedbackHelpful": "Helpful",
   "feedbackNotHelpful": "Not helpful",
   "feedbackCommentHint": "What went wrong? (optional)",
-  "feedbackSend": "Send",
-  "feedbackError": "Couldn’t submit feedback. Please try again.",
-
   "newProject": "New project",
   "continueWithGoogle": "Continue with Google",
-  "googleSignInFailed": "Google sign-in failed. Please try again."
+  "googleSignInFailed": "Google sign-in failed. Please try again.",
+  "activityLog": "Activity on this page",
+  "addAnotherDocument": "Add another document",
+  "addDocument": "Add a document",
+  "addDocumentHint": "Choose a file and we’ll make it ready for questions.",
+  "addToProject": "Add to project",
+  "adding": "Adding…",
+  "appearance": "Appearance",
+  "askAiHint": "One question, one answer. Use Chat to ask follow-up questions.",
+  "askByVoice": "Ask by voice",
+  "askByVoiceHint": "Record a question or choose an audio file, then get an answer or its text.",
+  "backToProjects": "Back to projects",
+  "change": "Change",
+  "chatNeedsDocuments": "Add a document first",
+  "chatNeedsDocumentsBody": "Answers come from the documents in this project, and it has none yet.",
+  "continueAdding": "Continue",
+  "copied": "Copied",
+  "createdOn": "Created {date}",
+  "@createdOn": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "creatingAudio": "Creating audio…",
+  "defaultsWork": "The usual settings suit most documents.",
+  "deleting": "Deleting…",
+  "documentReady": "Your document is ready. You can ask about it now.",
+  "download": "Download",
+  "downloading": "Downloading…",
+  "findTranslation": "Find an earlier translation",
+  "getVoiceAnswer": "Get a voice answer",
+  "hideTranslation": "Hide this translation",
+  "languageAr": "Arabic",
+  "languageDe": "German",
+  "languageEn": "English",
+  "languageEs": "Spanish",
+  "languageFr": "French",
+  "languageJa": "Japanese",
+  "languageKo": "Korean",
+  "languagePt": "Portuguese",
+  "languageRu": "Russian",
+  "languageZh": "Chinese",
+  "lastUpdated": "Last updated {time}",
+  "@lastUpdated": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "listenToAnswer": "Listen to the answer",
+  "modeAnswer": "Get an answer",
+  "modePassages": "Find passages",
+  "moreActionsFor": "More actions for project {id}",
+  "@moreActionsFor": {
+    "placeholders": {
+      "id": {
+        "type": "Object"
+      }
+    }
+  },
+  "navAsk": "Ask",
+  "navChat": "Chat",
+  "navTranslate": "Translate",
+  "navVoice": "Voice",
+  "noAnswer": "No answer came back. Try asking in another way.",
+  "noProjectsHint": "A project holds your documents and the questions you ask about them.",
+  "openByNumber": "Open by number",
+  "openSettings": "Open settings",
+  "options": "Options",
+  "pageNumber": "Page {page}",
+  "@pageNumber": {
+    "placeholders": {
+      "page": {
+        "type": "String"
+      }
+    }
+  },
+  "percent": "{value}%",
+  "@percent": {
+    "placeholders": {
+      "value": {
+        "type": "int"
+      }
+    }
+  },
+  "projectDeleted": "Project {id} deleted",
+  "@projectDeleted": {
+    "placeholders": {
+      "id": {
+        "type": "Object"
+      }
+    }
+  },
+  "projectFiles": "Files in this project",
+  "recordingReady": "Recording ready",
+  "refresh": "Refresh",
+  "runOneStep": "Run one step again",
+  "searchKnowledgeHint": "Find the parts of your documents that match a phrase.",
+  "sectionCount": "{count, plural, one{1 section} other{{count} sections}}",
+  "@sectionCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "sentToModel": "What the model received",
+  "showLess": "Show less",
+  "showMore": "Show more",
+  "showStatus": "Show status",
+  "sizeBytes": "{size} B",
+  "@sizeBytes": {
+    "placeholders": {
+      "size": {
+        "type": "String"
+      }
+    }
+  },
+  "sizeKilobytes": "{size} KB",
+  "@sizeKilobytes": {
+    "placeholders": {
+      "size": {
+        "type": "String"
+      }
+    }
+  },
+  "sizeMegabytes": "{size} MB",
+  "@sizeMegabytes": {
+    "placeholders": {
+      "size": {
+        "type": "String"
+      }
+    }
+  },
+  "sourceCount": "{count, plural, one{1 source} other{{count} sources}}",
+  "@sourceCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "sourcesToUse": "Number of sources to use",
+  "spokenLanguage": "Spoken language",
+  "spokenLanguageHint": "Two-letter code such as ar or en. Leave empty to detect it.",
+  "startingTranslation": "Starting…",
+  "statusCompleted": "Completed",
+  "statusFailed": "Failed",
+  "statusPending": "Waiting",
+  "statusProcessing": "In progress",
+  "stepOf": "Step {current} of {total}",
+  "@stepOf": {
+    "placeholders": {
+      "current": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "stepRunning": "In progress",
+  "stepWaiting": "Not started",
+  "supportedFiles": "PDF, DOCX, TXT, Markdown, CSV or HTML",
+  "technicalDetails": "Technical details",
+  "textToRead": "Text to read aloud",
+  "textToSpeechHint": "Type a text and listen to it.",
+  "transcribing": "Transcribing…",
+  "translate": "Translate",
+  "translateFile": "Translate a file",
+  "translateFileHint": "Choose one of the project’s files and get a translated copy.",
+  "translationFailed": "The translation could not be completed. Please try again.",
+  "translationNumber": "Translation number: {number}",
+  "@translationNumber": {
+    "placeholders": {
+      "number": {
+        "type": "Object"
+      }
+    }
+  },
+  "translationNumberLabel": "Translation number",
+  "translationRunning": "You can keep using the app meanwhile.",
+  "translationSaved": "Translation saved",
+  "uploadOnly": "Upload only (for translation)",
+  "@projectNumber": {
+    "placeholders": {
+      "id": {
+        "type": "Object"
+      }
+    }
+  },
+  "@resultsForQuery": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "query": {
+        "type": "String"
+      }
+    }
+  },
+  "@rangeLimit": {
+    "placeholders": {
+      "min": {
+        "type": "int"
+      },
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "msgSegmentSizeRange": "Segment size must be between {min} and {max}.",
+  "@msgSegmentSizeRange": {
+    "placeholders": {
+      "min": {
+        "type": "String"
+      },
+      "max": {
+        "type": "String"
+      }
+    }
+  },
+  "msgSegmentOverlapRange": "Segment overlap must be between {min} and {max}.",
+  "@msgSegmentOverlapRange": {
+    "placeholders": {
+      "min": {
+        "type": "String"
+      },
+      "max": {
+        "type": "String"
+      }
+    }
+  },
+  "msgNumberRange": "The number must be between {min} and {max}.",
+  "@msgNumberRange": {
+    "placeholders": {
+      "min": {
+        "type": "String"
+      },
+      "max": {
+        "type": "String"
+      }
+    }
+  },
+  "msgSelected": "Selected {name}",
+  "@msgSelected": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "msgUploading": "Uploading {name}",
+  "@msgUploading": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "msgUploaded": "Uploaded {name}",
+  "@msgUploaded": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "msgPrepared": "Document prepared: {count} sections",
+  "@msgPrepared": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "msgServerReturnedEmptyAudioResponse": "The server returned an empty audio response.",
+  "msgSegmentOverlapSmallerThanSegment": "Segment overlap must be smaller than the segment size.",
+  "msgFileCannotReadOnDevice": "This file cannot be read on this device. Choose another one.",
+  "msgFileTypeSupported": "This file type is not supported.",
+  "msgFileListCouldOpened": "The file list could not be opened.",
+  "msgChooseFileBeforeUploading": "Choose a file before uploading.",
+  "msgUploadFailed": "Upload failed. Please try again.",
+  "msgUploadFileFirst": "Upload a file first.",
+  "msgPreparingDocument": "Preparing the document",
+  "msgDocumentCouldPrepared": "The document could not be prepared. Please try again.",
+  "msgPrepareDocumentFirst": "Prepare the document first.",
+  "msgUpdatingKnowledgeBase": "Updating the knowledge base",
+  "msgDocumentReady": "The document is ready",
+  "msgCouldntUpdateKnowledgeBase": "Couldn’t update the knowledge base. Please try again.",
+  "msgSegmentSizeNumber": "Segment size must be a number.",
+  "msgSegmentOverlapNumber": "Segment overlap must be a number.",
+  "msgCorrectSegmentSettings": "Correct the segment settings and try again.",
+  "msgEnterProjectNumber": "Enter a project number.",
+  "msgProjectNumber1More": "The project number must be 1 or more.",
+  "msgCouldntCreateProject": "Couldn’t create the project. Please try again.",
+  "msgCouldntSaveProjectRecents": "Couldn’t save this project to Recents. Please try again.",
+  "msgCouldntDeleteProject": "Couldn’t delete this project. Please try again.",
+  "msgSomethingWentWrong": "Something went wrong. Please try again.",
+  "msgCouldntReachServerCheckYour": "Couldn’t reach the server. Check your connection and try again.",
+  "msgRequestTookTooLong": "The request took too long. Please try again.",
+  "msgReceivedUnexpectedResponse": "We received an unexpected response. Please try again.",
+  "msgRequestLooksInvalidCheck": "That request looks invalid. Please check and try again.",
+  "msgDontHavePermission": "You don’t have permission to do that.",
+  "msgCouldntFindWhatRequested": "We couldn’t find what you requested.",
+  "msgServerErrorMoment": "Server error. Please try again in a moment.",
+  "msgMicrophoneAccessOffEnableSystem": "Microphone access is off. Enable it in system settings.",
+  "msgRecordingAvailableOnDevice": "Recording is not available on this device.",
+  "msgCouldStartRecording": "Could not start recording.",
+  "msgCouldStopRecording": "Could not stop recording.",
+  "msgNoRecordingCaptured": "No recording was captured.",
+  "msgAudioFileMissingRecord": "Audio file is missing. Record again.",
+  "msgNoSpeechDetected": "No speech was detected.",
+  "msgRecordAudioPickFileFirst": "Record audio or pick a file first.",
+  "msgAudioFileMissingRecordPick": "Audio file is missing. Record or pick again.",
+  "msgEnterTextSpeak": "Enter text to speak.",
+  "msgVoiceChatFailed": "Voice chat failed. Please try again.",
+  "msgThereNoAudioPlayYet": "There is no audio to play yet.",
+  "msgLastAnswerCameWithoutAudio": "The last answer came without audio.",
+  "msgPlaybackFailed": "Playback failed.",
+  "msgCouldntSubmitFeedback": "Couldn’t submit feedback. Please try again.",
+  "msgQuestionCouldAnswered": "The question could not be answered. Please try again.",
+  "msgCouldntLoadConversations": "Couldn’t load conversations.",
+  "msgCouldntOpenConversation": "Couldn’t open that conversation.",
+  "msgCouldntDeleteConversation": "Couldn’t delete that conversation.",
+  "msgChooseFileFirst": "Choose a file first.",
+  "msgChooseTwoDifferentLanguages": "Choose two different languages.",
+  "msgTranslationCouldStarted": "The translation could not be started. Please try again.",
+  "msgEnterTranslationNumber": "Enter a translation number.",
+  "msgCouldntRefreshStatus": "Couldn’t refresh the status. Please try again.",
+  "msgStartTranslationFirst": "Start a translation first.",
+  "msgTranslationFinishedYet": "The translation is not finished yet.",
+  "msgTranslationNumberValid": "The translation number is not valid.",
+  "msgCouldntDownloadFile": "Couldn’t download the file. Please try again.",
+  "msgEnterSomethingSearch": "Enter something to search for.",
+  "msgCouldntSearchRightNow": "Couldn’t search right now. Please try again.",
+  "msgEnterQuestionFirst": "Enter a question first.",
+  "msgCouldntGenerateAnswer": "Couldn’t generate an answer. Please try again.",
+  "msgHaveAccessProject": "You do not have access to this project",
+  "msgProjectFound": "Project not found",
+  "msgTooManyAttemptsLater": "Too many attempts. Please try again later.",
+  "msgTranslationJobFound": "Translation job not found",
+  "msgAgentSessionFound": "Agent session not found",
+  "msgSpeechToTextFailed": "Speech-to-text failed. Please try again.",
+  "msgTextToSpeechFailed": "Text-to-speech failed. Please try again."
 }

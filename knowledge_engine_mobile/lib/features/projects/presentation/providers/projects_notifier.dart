@@ -72,7 +72,7 @@ class ProjectsNotifier extends AsyncNotifier<ProjectsState> {
     // Check if empty
     if (input.isEmpty) {
       state = AsyncValue.data(
-        currentState.copyWith(validationError: 'Enter your Project ID to continue.'),
+        currentState.copyWith(validationError: 'Enter a project number.'),
       );
       return false;
     }
@@ -82,7 +82,7 @@ class ProjectsNotifier extends AsyncNotifier<ProjectsState> {
     if (projectId == null || projectId <= 0) {
       state = AsyncValue.data(
         currentState.copyWith(
-          validationError: 'Project ID must be a positive number (e.g. 123).',
+          validationError: 'The project number must be 1 or more.',
         ),
       );
       return false;
@@ -141,6 +141,7 @@ class ProjectsNotifier extends AsyncNotifier<ProjectsState> {
     );
     try {
       await repository.addRecentProject(projectId);
+      ref.invalidate(recentProjectsProvider);
       state = AsyncValue.data(
         currentState.copyWith(isLoading: false),
       );
@@ -163,6 +164,7 @@ class ProjectsNotifier extends AsyncNotifier<ProjectsState> {
       await apiRepository.deleteAllProjectFiles(projectId: projectId);
       await repository.removeRecentProject(projectId);
       ref.invalidate(recentProjectsProvider);
+      ref.invalidate(projectsListProvider);
       return true;
     } catch (e) {
       final currentState = state.maybeWhen(
