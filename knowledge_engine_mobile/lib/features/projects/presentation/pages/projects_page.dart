@@ -10,6 +10,7 @@ import '../../../../core/theme/app_colors.dart';
 import '../../../../core/theme/app_radius.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/theme/brand_colors.dart';
+import '../../../../core/widgets/brand_title.dart';
 import '../../../../core/widgets/app_banner.dart';
 import '../../../../core/widgets/app_button.dart';
 import '../../../../core/widgets/app_dialogs.dart';
@@ -124,10 +125,7 @@ class _ProjectsPageState extends ConsumerState<ProjectsPage> {
     return HeroPage(
       onRefresh: _refresh,
       appBar: AppBar(
-        title: Text(
-          l10n.appTitle,
-          style: context.text.titleMedium?.copyWith(color: BrandColors.accent),
-        ),
+        title: const BrandTitle(),
         actions: [
           IconButton(
             tooltip: l10n.openByNumber,

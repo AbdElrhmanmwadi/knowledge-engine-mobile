@@ -131,6 +131,7 @@ class _AgentChatPageState extends ConsumerState<AgentChatPage> {
         IconButton(
           tooltip: l10n.agentNewChat,
           icon: const Icon(Icons.add_comment_outlined),
+          disabledColor: BrandColors.onFieldMuted.withValues(alpha: 0.5),
           onPressed: state.hasMessages ? _startNewChat : null,
         ),
         const SizedBox(width: AppSpacing.xs),

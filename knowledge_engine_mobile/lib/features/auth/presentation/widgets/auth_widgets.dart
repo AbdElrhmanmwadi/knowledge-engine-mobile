@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import '../../../../core/theme/app_colors.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/theme/brand_colors.dart';
+import '../../../../core/widgets/brand_title.dart';
 import '../../../../core/widgets/app_button.dart';
 import '../../../../core/widgets/app_settings_sheet.dart';
 import '../../../../core/widgets/hero_page.dart';
@@ -32,10 +33,7 @@ class AuthScaffold extends StatelessWidget {
       maxWidth: 440 + 2 * AppSpacing.xl,
       appBar: AppBar(
         automaticallyImplyLeading: navigator.canPop(),
-        title: Text(
-          context.l10n.appTitle,
-          style: context.text.titleMedium?.copyWith(color: BrandColors.accent),
-        ),
+        title: const BrandTitle(),
         actions: const [
           AppSettingsButton(),
           SizedBox(width: AppSpacing.xs),
