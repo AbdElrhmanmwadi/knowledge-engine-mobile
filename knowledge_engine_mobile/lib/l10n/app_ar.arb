@@ -69,6 +69,13 @@
       }
     }
   },
+  "deleteProjectConfirmTitle": "حذف المشروع {id}؟",
+  "@deleteProjectConfirmTitle": {
+    "placeholders": {
+      "id": {}
+    }
+  },
+  "deleteProjectConfirmBody": "ستُحذف ملفاته وفهرسه وإجاباته نهائيًا.",
   "tapToOpenSwipeToDelete": "اضغط للفتح · اسحب للحذف",
   "delete": "حذف",
   "documents": "المستندات",

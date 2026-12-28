@@ -338,6 +338,18 @@ abstract class AppLocalizations {
   /// **'Project #{id}'**
   String projectNumber(int id);
 
+  /// No description provided for @deleteProjectConfirmTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete Project {id}?'**
+  String deleteProjectConfirmTitle(Object id);
+
+  /// No description provided for @deleteProjectConfirmBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Its files, index and answers will be permanently deleted.'**
+  String get deleteProjectConfirmBody;
+
   /// No description provided for @tapToOpenSwipeToDelete.
   ///
   /// In en, this message translates to:

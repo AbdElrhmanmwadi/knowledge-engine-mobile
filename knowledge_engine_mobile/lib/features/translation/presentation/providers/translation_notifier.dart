@@ -316,11 +316,10 @@ class TranslationNotifier extends AsyncNotifier<TranslationState> {
         jobStatusResponse: bootstrapStatus,
         statusError: null,
         lastRefreshTime: null,
+        // Follow a new job until it finishes; the user can switch this off.
+        autoRefreshEnabled: true,
       ));
-
-      if (_currentState.autoRefreshEnabled) {
-        _startAutoRefresh(response.jobId);
-      }
+      _startAutoRefresh(response.jobId);
     } catch (error) {
       _updateState(_currentState.copyWith(
         isCreatingJob: false,

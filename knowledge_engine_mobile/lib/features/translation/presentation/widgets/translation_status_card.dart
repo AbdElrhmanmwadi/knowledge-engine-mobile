@@ -108,9 +108,6 @@ class TranslationStatusCard extends ConsumerWidget {
                   spacing: 8.w,
                   runSpacing: 8.h,
                   children: [
-                    if (created != null)
-                      _InfoPill(
-                          label: 'Signal', value: created.signal),
                     if (sourceLang != null && targetLang != null)
                       _InfoPill(
                         label: 'Route',

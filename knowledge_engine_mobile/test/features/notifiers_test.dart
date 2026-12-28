@@ -18,6 +18,7 @@ import 'package:knowledge_engine_mobile/core/network/dio_client.dart';
 import 'package:knowledge_engine_mobile/core/onboarding/onboarding_provider.dart';
 import 'package:knowledge_engine_mobile/core/theme/app_theme.dart';
 import 'package:knowledge_engine_mobile/core/theme/theme_controller.dart';
+import 'package:knowledge_engine_mobile/core/widgets/directional_icon.dart';
 import 'package:knowledge_engine_mobile/features/agent/presentation/providers/agent_provider.dart';
 import 'package:knowledge_engine_mobile/features/auth/presentation/pages/login_page.dart';
 import 'package:knowledge_engine_mobile/features/auth/presentation/providers/auth_notifier.dart';
@@ -28,6 +29,7 @@ import 'package:knowledge_engine_mobile/features/projects/presentation/pages/pro
 import 'package:knowledge_engine_mobile/features/projects/presentation/providers/projects_notifier.dart';
 import 'package:knowledge_engine_mobile/features/projects/presentation/providers/recent_projects_provider.dart';
 import 'package:knowledge_engine_mobile/features/rag/data/repositories/search_repository.dart';
+import 'package:knowledge_engine_mobile/features/translation/presentation/providers/translation_provider.dart';
 import 'package:knowledge_engine_mobile/features/voice/presentation/pages/voice_page.dart';
 import 'package:knowledge_engine_mobile/l10n/generated/app_localizations.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -226,6 +228,101 @@ void main() {
       ]) {
         expect(title, isNot(contains(RegExp(r'[0-9{}]'))));
       }
+    }
+  });
+
+  test('a new translation is followed until it finishes', () async {
+    var checks = 0;
+    reply = (options) {
+      if (options.path.contains('/status/')) {
+        checks++;
+        return jsonReply(200, {
+          'signal': 'translation_status_success',
+          'job': {'job_id': '3', 'status': 'completed'},
+        });
+      }
+      return jsonReply(202, {
+        'signal': 'translation_job_created_success',
+        'job_id': '3',
+        'status': 'pending',
+        'asset_id': '1',
+        'source_lang': 'en',
+        'target_lang': 'ar',
+      });
+    };
+    final container = signedIn();
+    final provider = translationNotifierProvider(1);
+    container.listen(provider, (_, _) {});
+    await container.read(provider.future);
+    final notifier = container.read(provider.notifier)..updateFileId('a.txt');
+    await notifier.createTranslationJob();
+    await settle();
+    final state = container.read(translationStateProvider(1));
+    expect(state.creationError, isNull);
+    expect(checks, 1);
+    expect(state.jobStatusResponse?.job.status, 'completed');
+    expect(state.autoRefreshEnabled, isFalse);
+  });
+
+  testWidgets('arrows are mirrored exactly once in Arabic', (tester) async {
+    for (final (icon, flips) in [
+      (Icons.arrow_back_rounded, 0), // Icon mirrors this one itself.
+      (Icons.star_rounded, 1),
+    ]) {
+      await tester.pumpWidget(Directionality(
+        textDirection: TextDirection.rtl,
+        child: DirectionalIcon(icon),
+      ));
+      final own = find.descendant(
+        of: find.byType(DirectionalIcon),
+        matching: find.byWidgetPredicate(
+          (w) => w is Transform && w.child is Icon,
+        ),
+      );
+      expect(own, findsNWidgets(flips));
+    }
+  });
+
+  testWidgets('swiping a project away asks before erasing it', (tester) async {
+    tester.view.physicalSize = const Size(1080, 4000);
+    addTearDown(tester.view.reset);
+    final deletes = <String>[];
+    reply = (options) {
+      if (options.method == 'DELETE') deletes.add(options.path);
+      return jsonReply(200, {'projects': <dynamic>[]});
+    };
+    await tester.pumpWidget(
+      ScreenUtilInit(
+        designSize: const Size(375, 812),
+        builder: (_, _) => UncontrolledProviderScope(
+          container: signedIn(),
+          child: const MaterialApp(
+            localizationsDelegates: AppLocalizations.localizationsDelegates,
+            supportedLocales: AppLocalizations.supportedLocales,
+            home: ProjectsPage(),
+          ),
+        ),
+      ),
+    );
+    Future<void> settlePage() async {
+      for (var i = 0; i < 6; i++) {
+        await tester.pump(const Duration(milliseconds: 300));
+      }
+    }
+
+    await settlePage();
+    final tile = find.byKey(const ValueKey('project_7'));
+    for (final (button, expected) in [('Cancel', 0), ('Delete', 1)]) {
+      await tester.drag(tile, const Offset(-900, 0));
+      await settlePage();
+      expect(find.text('Delete Project 7?'), findsOneWidget);
+      expect(deletes.length, 0);
+      await tester.tap(find.descendant(
+        of: find.byType(AlertDialog),
+        matching: find.text(button),
+      ));
+      await settlePage();
+      expect(deletes.length, expected);
     }
   });
 

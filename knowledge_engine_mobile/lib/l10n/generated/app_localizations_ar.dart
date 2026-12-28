@@ -142,6 +142,15 @@ class AppLocalizationsAr extends AppLocalizations {
   }
 
   @override
+  String deleteProjectConfirmTitle(Object id) {
+    return 'حذف المشروع $id؟';
+  }
+
+  @override
+  String get deleteProjectConfirmBody =>
+      'ستُحذف ملفاته وفهرسه وإجاباته نهائيًا.';
+
+  @override
   String get tapToOpenSwipeToDelete => 'اضغط للفتح · اسحب للحذف';
 
   @override

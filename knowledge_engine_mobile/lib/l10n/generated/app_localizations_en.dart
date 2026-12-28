@@ -142,6 +142,15 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String deleteProjectConfirmTitle(Object id) {
+    return 'Delete Project $id?';
+  }
+
+  @override
+  String get deleteProjectConfirmBody =>
+      'Its files, index and answers will be permanently deleted.';
+
+  @override
   String get tapToOpenSwipeToDelete => 'Tap to open · swipe to delete';
 
   @override

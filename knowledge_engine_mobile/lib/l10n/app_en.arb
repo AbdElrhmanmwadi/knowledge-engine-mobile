@@ -69,6 +69,13 @@
       }
     }
   },
+  "deleteProjectConfirmTitle": "Delete Project {id}?",
+  "@deleteProjectConfirmTitle": {
+    "placeholders": {
+      "id": {}
+    }
+  },
+  "deleteProjectConfirmBody": "Its files, index and answers will be permanently deleted.",
   "tapToOpenSwipeToDelete": "Tap to open · swipe to delete",
   "delete": "Delete",
   "documents": "Documents",

@@ -186,6 +186,9 @@ class _ProjectsPageState extends ConsumerState<ProjectsPage> {
                         notifier: notifier,
                         onTap: (id) => context.push('/dashboard', extra: id),
                         onDelete: (id) async {
+                          // This erases the project on the server too.
+                          final confirmed = await _confirmDelete(context, id);
+                          if (!confirmed) return false;
                           final ok = await notifier.deleteProject(id);
                           if (!ok && context.mounted) {
                             ScaffoldMessenger.of(context).showSnackBar(
@@ -240,6 +243,31 @@ class _ProjectsPageState extends ConsumerState<ProjectsPage> {
       // Routing back to /login is handled by the router's auth redirect.
       await ref.read(authNotifierProvider.notifier).logout();
     }
+  }
+
+  Future<bool> _confirmDelete(BuildContext context, int projectId) async {
+    final l10n = context.l10n;
+    final confirmed = await showDialog<bool>(
+      context: context,
+      builder: (dialogContext) => AlertDialog(
+        title: Text(l10n.deleteProjectConfirmTitle(projectId)),
+        content: Text(l10n.deleteProjectConfirmBody),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.of(dialogContext).pop(false),
+            child: Text(l10n.cancel),
+          ),
+          FilledButton(
+            style: FilledButton.styleFrom(
+              backgroundColor: Theme.of(dialogContext).colorScheme.error,
+            ),
+            onPressed: () => Navigator.of(dialogContext).pop(true),
+            child: Text(l10n.delete),
+          ),
+        ],
+      ),
+    );
+    return confirmed ?? false;
   }
 
   Widget _shell(BuildContext context, {required Widget child}) => Scaffold(
