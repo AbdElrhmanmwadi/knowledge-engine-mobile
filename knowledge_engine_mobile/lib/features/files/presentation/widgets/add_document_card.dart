@@ -4,7 +4,9 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../../core/config/constants.dart';
 import '../../../../core/theme/app_colors.dart';
+import '../../../../core/theme/app_radius.dart';
 import '../../../../core/theme/app_spacing.dart';
+import '../../../../core/theme/brand_colors.dart';
 import '../../../../core/widgets/app_banner.dart';
 import '../../../../core/widgets/app_button.dart';
 import '../../../../core/widgets/section_card.dart';
@@ -43,36 +45,13 @@ class AddDocumentCard extends ConsumerWidget {
             const SizedBox(height: AppSpacing.sm),
             Text(l10n.supportedFiles, style: context.text.bodySmall),
           ] else ...[
-            Row(
-              children: [
-                Icon(
-                  Icons.description_outlined,
-                  color: context.colors.onSurfaceVariant,
-                ),
-                const SizedBox(width: AppSpacing.md),
-                Expanded(
-                  child: Text(
-                    fileName,
-                    maxLines: 2,
-                    overflow: TextOverflow.ellipsis,
-                    style: context.text.titleSmall,
-                  ),
-                ),
-                if (!done)
-                  TextButton(
-                    onPressed: state.isBusy ? null : notifier.selectFile,
-                    child: Text(l10n.change),
-                  ),
-              ],
+            _CurrentFile(
+              state: state,
+              onChange: done || state.isBusy ? null : notifier.selectFile,
             ),
-            const SizedBox(height: AppSpacing.md),
-            _Steps(state: state),
             const SizedBox(height: AppSpacing.lg),
             if (done) ...[
-              AppBanner(
-                tone: BannerTone.success,
-                message: l10n.documentReady,
-              ),
+              AppBanner(tone: BannerTone.success, message: l10n.documentReady),
               const SizedBox(height: AppSpacing.md),
               AppButton(
                 label: l10n.addAnotherDocument,
@@ -84,11 +63,10 @@ class AddDocumentCard extends ConsumerWidget {
                 label: state.isBusy
                     ? l10n.adding
                     : state.fileId == null
-                        ? l10n.addToProject
-                        : l10n.continueAdding,
+                    ? l10n.addToProject
+                    : l10n.continueAdding,
                 loading: state.isBusy,
-                onPressed:
-                    state.hasSettingsError ? null : notifier.addDocument,
+                onPressed: state.hasSettingsError ? null : notifier.addDocument,
               ),
               if (state.fileId == null)
                 AppButton(
@@ -105,117 +83,110 @@ class AddDocumentCard extends ConsumerWidget {
   }
 }
 
-enum _StepStatus { waiting, running, done }
-
-class _Steps extends StatelessWidget {
-  const _Steps({required this.state});
+/// The chosen file and how far it has come, one bar for each step.
+class _CurrentFile extends StatelessWidget {
+  const _CurrentFile({required this.state, required this.onChange});
 
   final FilesState state;
+  final VoidCallback? onChange;
 
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
-    _StepStatus status({required bool running, required bool done}) => running
-        ? _StepStatus.running
-        : done
-            ? _StepStatus.done
-            : _StepStatus.waiting;
     final sections = state.processResponse?.insertedChunks;
+    final done = [
+      state.fileId != null && !state.isUploading,
+      state.processResponse != null && !state.isProcessing,
+      state.indexResponse != null && !state.isIndexing,
+    ];
+    final labels = [l10n.stepUpload, l10n.stepPrepare, l10n.stepIndex];
+    final finished = done.where((step) => step).length;
+    final current = done.indexOf(false);
 
-    return Column(
-      children: [
-        _Step(
-          label: l10n.stepUpload,
-          status: status(running: state.isUploading, done: state.fileId != null),
-          progress: state.uploadProgress,
-          note: state.isUploading
-              ? l10n.percent((state.uploadProgress * 100).round())
-              : null,
-        ),
-        _Step(
-          label: l10n.stepPrepare,
-          status: status(
-            running: state.isProcessing,
-            done: state.processResponse != null,
-          ),
-          note: sections == null || state.isProcessing
-              ? null
-              : l10n.sectionCount(sections),
-        ),
-        _Step(
-          label: l10n.stepIndex,
-          status: status(
-            running: state.isIndexing,
-            done: state.indexResponse != null,
-          ),
-        ),
-      ],
-    );
-  }
-}
+    final status = current < 0
+        ? l10n.done
+        : !state.isBusy && finished == 0
+        ? l10n.notAddedYet
+        : [
+            l10n.stepOf(current + 1, labels.length),
+            labels[current],
+            if (state.isUploading)
+              l10n.percent((state.uploadProgress * 100).round()),
+          ].join(' · ');
 
-class _Step extends StatelessWidget {
-  const _Step({
-    required this.label,
-    required this.status,
-    this.note,
-    this.progress,
-  });
-
-  final String label;
-  final _StepStatus status;
-  final String? note;
-  final double? progress;
-
-  @override
-  Widget build(BuildContext context) {
-    final l10n = context.l10n;
-    final waiting = status == _StepStatus.waiting;
-    final statusText = note ??
-        switch (status) {
-          _StepStatus.waiting => l10n.stepWaiting,
-          _StepStatus.running => l10n.stepRunning,
-          _StepStatus.done => l10n.done,
-        };
-    return MergeSemantics(
-      child: Padding(
-        padding: const EdgeInsets.symmetric(vertical: 6),
-        child: Row(
-          children: [
-            SizedBox.square(
-              dimension: 24,
-              child: switch (status) {
-                _StepStatus.waiting => Icon(
-                    Icons.radio_button_unchecked_rounded,
-                    size: 20,
-                    color: context.colors.outline,
+    return Container(
+      padding: const EdgeInsets.all(20),
+      decoration: BoxDecoration(
+        color: context.brand.bubble,
+        borderRadius: AppRadius.card,
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Row(
+            children: [
+              Expanded(
+                child: Text(
+                  state.selectedFileName ?? '',
+                  maxLines: 2,
+                  overflow: TextOverflow.ellipsis,
+                  style: context.text.titleLarge?.copyWith(
+                    color: BrandColors.onField,
                   ),
-                _StepStatus.running => Padding(
-                    padding: const EdgeInsets.all(3),
-                    child: CircularProgressIndicator(
-                      strokeWidth: 2,
-                      value: progress == 0 ? null : progress,
-                    ),
-                  ),
-                _StepStatus.done => Icon(
-                    Icons.check_circle_rounded,
-                    size: 20,
-                    color: context.status.success,
-                  ),
-              },
-            ),
-            const SizedBox(width: AppSpacing.md),
-            Expanded(
-              child: Text(
-                label,
-                style: context.text.bodyMedium?.copyWith(
-                  color: waiting ? context.colors.onSurfaceVariant : null,
                 ),
               ),
+              if (onChange != null)
+                TextButton(
+                  onPressed: onChange,
+                  style: TextButton.styleFrom(
+                    foregroundColor: BrandColors.accent,
+                  ),
+                  child: Text(l10n.change),
+                ),
+            ],
+          ),
+          const SizedBox(height: AppSpacing.md),
+          Row(
+            children: [
+              for (final (index, step) in done.indexed) ...[
+                if (index > 0) const SizedBox(width: 6),
+                Expanded(
+                  child: ExcludeSemantics(
+                    child: LinearProgressIndicator(
+                      minHeight: 8,
+                      borderRadius: BorderRadius.circular(4),
+                      color: BrandColors.accent,
+                      backgroundColor: BrandColors.onField.withValues(
+                        alpha: 0.25,
+                      ),
+                      value: step
+                          ? 1
+                          : !state.isBusy || index != current
+                          ? 0
+                          : state.isUploading && state.uploadProgress > 0
+                          ? state.uploadProgress
+                          : null,
+                    ),
+                  ),
+                ),
+              ],
+            ],
+          ),
+          const SizedBox(height: AppSpacing.md),
+          Semantics(
+            liveRegion: state.isBusy,
+            child: Text(
+              [
+                status,
+                if (sections != null && !state.isProcessing)
+                  l10n.sectionCount(sections),
+              ].join(' · '),
+              style: context.text.bodyMedium?.copyWith(
+                color: BrandColors.onFieldMuted,
+              ),
             ),
-            Text(statusText, style: context.text.bodySmall),
-          ],
-        ),
+          ),
+        ],
       ),
     );
   }
@@ -316,15 +287,15 @@ class _NumberField extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => TextFormField(
-        initialValue: '$initialValue',
-        enabled: enabled,
-        keyboardType: TextInputType.number,
-        inputFormatters: [FilteringTextInputFormatter.digitsOnly],
-        onChanged: onChanged,
-        decoration: InputDecoration(
-          labelText: label,
-          helperText: helper,
-          errorText: error,
-        ),
-      );
+    initialValue: '$initialValue',
+    enabled: enabled,
+    keyboardType: TextInputType.number,
+    inputFormatters: [FilteringTextInputFormatter.digitsOnly],
+    onChanged: onChanged,
+    decoration: InputDecoration(
+      labelText: label,
+      helperText: helper,
+      errorText: error,
+    ),
+  );
 }

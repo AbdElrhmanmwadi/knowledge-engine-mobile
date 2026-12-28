@@ -2,7 +2,9 @@ import 'package:flutter/material.dart';
 
 import '../../l10n/l10n.dart';
 import '../theme/app_colors.dart';
+import '../theme/app_radius.dart';
 import '../theme/app_spacing.dart';
+import '../theme/brand_colors.dart';
 
 /// Frame of every page inside a project: what the page is, which project it
 /// belongs to, and the way back to the project list.
@@ -21,13 +23,14 @@ class ProjectPage extends StatelessWidget {
   final Widget body;
   final List<Widget>? actions;
 
-  /// Stays under [body] and fills the screen edges with its own color.
+  /// Stays under [body] while it scrolls.
   final Widget? bottomBar;
 
   @override
   Widget build(BuildContext context) {
     final navigator = Navigator.maybeOf(context);
     return Scaffold(
+      backgroundColor: context.brand.field,
       appBar: AppBar(
         automaticallyImplyLeading: false,
         leading: navigator != null && navigator.canPop()
@@ -45,33 +48,31 @@ class ProjectPage extends StatelessWidget {
               context.l10n.projectNumber(projectId),
               maxLines: 1,
               overflow: TextOverflow.ellipsis,
-              style: context.text.labelSmall?.copyWith(
-                color: context.colors.onSurfaceVariant,
+              style: context.text.labelMedium?.copyWith(
+                color: BrandColors.onFieldMuted,
               ),
             ),
           ],
         ),
-        toolbarHeight: 64,
+        toolbarHeight: 80,
         actions: actions,
       ),
-      body: Column(
-        children: [
-          Expanded(
-            child: SafeArea(
-              top: false,
-              bottom: bottomBar == null,
-              child: body,
-            ),
-          ),
-          if (bottomBar != null)
-            Material(
-              color: context.colors.surface,
-              shape: Border(
-                top: BorderSide(color: context.colors.outlineVariant),
+      body: Material(
+        color: context.colors.surface,
+        borderRadius: AppRadius.sheet,
+        clipBehavior: Clip.antiAlias,
+        child: Column(
+          children: [
+            Expanded(
+              child: SafeArea(
+                top: false,
+                bottom: bottomBar == null,
+                child: body,
               ),
-              child: SafeArea(top: false, child: bottomBar!),
             ),
-        ],
+            if (bottomBar != null) SafeArea(top: false, child: bottomBar!),
+          ],
+        ),
       ),
     );
   }
@@ -89,7 +90,10 @@ class PageContent extends StatelessWidget {
     return SingleChildScrollView(
       controller: controller,
       keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
-      padding: const EdgeInsets.all(AppSpacing.lg),
+      padding: const EdgeInsets.symmetric(
+        horizontal: AppSpacing.lg,
+        vertical: AppSpacing.xl,
+      ),
       child: Center(
         child: ConstrainedBox(
           constraints: const BoxConstraints(maxWidth: AppSpacing.pageWidth),

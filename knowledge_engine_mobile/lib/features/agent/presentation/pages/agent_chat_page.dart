@@ -6,6 +6,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../../core/theme/app_colors.dart';
 import '../../../../core/theme/app_radius.dart';
 import '../../../../core/theme/app_spacing.dart';
+import '../../../../core/theme/brand_colors.dart';
 import '../../../../core/widgets/answer_text.dart';
 import '../../../../core/widgets/app_banner.dart';
 import '../../../../core/widgets/app_button.dart';
@@ -186,8 +187,10 @@ class _MessageList extends StatelessWidget {
   Widget build(BuildContext context) {
     return LayoutBuilder(
       builder: (context, constraints) {
-        final side = ((constraints.maxWidth - AppSpacing.pageWidth) / 2)
-            .clamp(AppSpacing.lg, double.infinity);
+        final side = ((constraints.maxWidth - AppSpacing.pageWidth) / 2).clamp(
+          AppSpacing.lg,
+          double.infinity,
+        );
         return ListView.builder(
           controller: controller,
           keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
@@ -224,6 +227,8 @@ class _Message extends ConsumerWidget {
   final int projectId;
   final double maxWidth;
 
+  static const _corner = Radius.circular(AppRadius.lg);
+
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = context.l10n;
@@ -239,18 +244,23 @@ class _Message extends ConsumerWidget {
           child: Container(
             constraints: BoxConstraints(maxWidth: maxWidth),
             padding: const EdgeInsets.symmetric(
-              horizontal: AppSpacing.lg,
-              vertical: 10,
+              horizontal: 20,
+              vertical: AppSpacing.md,
             ),
             decoration: BoxDecoration(
-              color: colors.primaryContainer,
-              borderRadius: AppRadius.card,
+              color: context.brand.bubble,
+              borderRadius: const BorderRadiusDirectional.only(
+                topStart: _corner,
+                topEnd: _corner,
+                bottomStart: _corner,
+                bottomEnd: Radius.circular(6),
+              ),
             ),
             child: Text(
               content,
               textDirection: contentDirection(content),
               style: context.text.bodyLarge?.copyWith(
-                color: colors.onPrimaryContainer,
+                color: BrandColors.onField,
               ),
             ),
           ),
@@ -280,39 +290,57 @@ class _Message extends ConsumerWidget {
       );
     }
 
-    final finished = !message.isError &&
-        !message.isStreaming &&
-        content.trim().isNotEmpty;
+    final finished =
+        !message.isError && !message.isStreaming && content.trim().isNotEmpty;
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        Semantics(
-          // One unit for screen readers, updated while the answer arrives.
-          label: l10n.a11yAssistantMessage(content),
-          liveRegion: message.isStreaming,
-          child: ExcludeSemantics(
-            child: SelectableText.rich(
-              answerSpan(
-                content,
-                context.text.bodyLarge!.copyWith(
-                  color: message.isError ? colors.error : colors.onSurface,
-                ),
-              ),
-              textDirection: contentDirection(content),
+        Container(
+          padding: const EdgeInsets.fromLTRB(20, 16, 20, 12),
+          decoration: BoxDecoration(
+            color: colors.surfaceContainer,
+            borderRadius: const BorderRadiusDirectional.only(
+              topStart: _corner,
+              topEnd: _corner,
+              bottomStart: Radius.circular(6),
+              bottomEnd: _corner,
             ),
           ),
-        ),
-        if (message.sources.isNotEmpty)
-          SourceList(
-            passages: [
-              for (final source in message.sources)
-                (
-                  text: source.text,
-                  origin: passageOrigin(l10n, source.metadata),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              Semantics(
+                // One unit for screen readers, updated while the answer arrives.
+                label: l10n.a11yAssistantMessage(content),
+                liveRegion: message.isStreaming,
+                child: ExcludeSemantics(
+                  child: SelectableText.rich(
+                    answerSpan(
+                      content,
+                      context.text.bodyLarge!.copyWith(
+                        color: message.isError
+                            ? colors.error
+                            : colors.onSurface,
+                      ),
+                    ),
+                    textDirection: contentDirection(content),
+                  ),
+                ),
+              ),
+              if (message.sources.isNotEmpty)
+                SourceList(
+                  passages: [
+                    for (final source in message.sources)
+                      (
+                        text: source.text,
+                        origin: passageOrigin(l10n, source.metadata),
+                      ),
+                  ],
                 ),
             ],
           ),
+        ),
         if (finished)
           FeedbackBar(
             rating: message.rating,
@@ -376,6 +404,11 @@ class _InputBar extends StatelessWidget {
   final VoidCallback onStop;
   final ValueChanged<String> onVoiceText;
 
+  static OutlineInputBorder _pill(Color color) => OutlineInputBorder(
+    borderRadius: const BorderRadius.all(Radius.circular(28)),
+    borderSide: BorderSide(color: color, width: 2),
+  );
+
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
@@ -401,6 +434,13 @@ class _InputBar extends StatelessWidget {
                   textInputAction: TextInputAction.send,
                   onSubmitted: isSending ? null : (_) => onSend(),
                   decoration: InputDecoration(
+                    fillColor: context.colors.surfaceContainer,
+                    enabledBorder: _pill(Colors.transparent),
+                    focusedBorder: _pill(context.colors.primary),
+                    contentPadding: const EdgeInsets.symmetric(
+                      horizontal: 20,
+                      vertical: 14,
+                    ),
                     hintText: l10n.agentInputHint,
                     suffixIcon: VoiceInputButton(
                       enabled: !isSending,
@@ -415,15 +455,16 @@ class _InputBar extends StatelessWidget {
                 valueListenable: controller,
                 builder: (context, value, _) => IconButton.filled(
                   tooltip: isSending ? l10n.stop : l10n.send,
+                  style: IconButton.styleFrom(
+                    minimumSize: const Size.square(56),
+                  ),
                   onPressed: isSending
                       ? onStop
                       : value.text.trim().isEmpty
-                          ? null
-                          : onSend,
+                      ? null
+                      : onSend,
                   icon: Icon(
-                    isSending
-                        ? Icons.stop_rounded
-                        : Icons.arrow_upward_rounded,
+                    isSending ? Icons.stop_rounded : Icons.arrow_upward_rounded,
                   ),
                 ),
               ),

@@ -9,13 +9,16 @@ import 'package:intl/intl.dart';
 import '../../../../core/theme/app_colors.dart';
 import '../../../../core/theme/app_radius.dart';
 import '../../../../core/theme/app_spacing.dart';
+import '../../../../core/theme/brand_colors.dart';
 import '../../../../core/widgets/app_banner.dart';
 import '../../../../core/widgets/app_button.dart';
 import '../../../../core/widgets/app_dialogs.dart';
 import '../../../../core/widgets/app_settings_sheet.dart';
 import '../../../../core/widgets/directional_icon.dart';
 import '../../../../core/widgets/empty_state.dart';
+import '../../../../core/widgets/hero_page.dart';
 import '../../../../core/widgets/skeleton.dart';
+import '../../../../core/widgets/tone_avatar.dart';
 import '../../../../l10n/l10n.dart';
 import '../../../../l10n/messages.dart';
 import '../../../auth/presentation/providers/auth_notifier.dart';
@@ -43,7 +46,9 @@ class _ProjectsPageState extends ConsumerState<ProjectsPage> {
   }
 
   Future<void> _create() async {
-    final id = await ref.read(projectsNotifierProvider.notifier).createProject();
+    final id = await ref
+        .read(projectsNotifierProvider.notifier)
+        .createProject();
     if (id != null && mounted) unawaited(context.push('/dashboard', extra: id));
   }
 
@@ -66,8 +71,9 @@ class _ProjectsPageState extends ConsumerState<ProjectsPage> {
     );
     if (!confirmed || !mounted) return;
     setState(() => _deleting = id);
-    final deleted =
-        await ref.read(projectsNotifierProvider.notifier).deleteProject(id);
+    final deleted = await ref
+        .read(projectsNotifierProvider.notifier)
+        .deleteProject(id);
     if (!mounted) return;
     setState(() => _deleting = null);
     showToast(
@@ -115,10 +121,13 @@ class _ProjectsPageState extends ConsumerState<ProjectsPage> {
     final loading = server.isLoading && !server.hasValue;
     final creating = form?.isLoading ?? false;
 
-    return Scaffold(
+    return HeroPage(
+      onRefresh: _refresh,
       appBar: AppBar(
-        toolbarHeight: 64,
-        title: Text(l10n.yourProjects),
+        title: Text(
+          l10n.appTitle,
+          style: context.text.titleMedium?.copyWith(color: BrandColors.accent),
+        ),
         actions: [
           IconButton(
             tooltip: l10n.openByNumber,
@@ -129,76 +138,66 @@ class _ProjectsPageState extends ConsumerState<ProjectsPage> {
           const SizedBox(width: AppSpacing.xs),
         ],
       ),
-      floatingActionButton: entries.isEmpty
-          ? null
-          : FloatingActionButton.extended(
-              onPressed: creating ? null : _create,
-              icon: creating
-                  ? const SizedBox.square(
-                      dimension: 20,
-                      child: CircularProgressIndicator(
-                        strokeWidth: 2,
-                        color: Colors.white,
-                      ),
-                    )
-                  : const Icon(Icons.add_rounded),
-              label: Text(creating ? l10n.creating : l10n.newProject),
+      hero: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          const SizedBox(height: AppSpacing.sm),
+          Text(
+            l10n.homeHeadline,
+            style: context.text.displayMedium?.copyWith(
+              color: BrandColors.onField,
             ),
-      body: RefreshIndicator(
-        onRefresh: _refresh,
-        child: LayoutBuilder(
-          builder: (context, constraints) {
-            final side = ((constraints.maxWidth - AppSpacing.pageWidth) / 2)
-                .clamp(AppSpacing.lg, double.infinity);
-            return ListView(
-              physics: const AlwaysScrollableScrollPhysics(),
-              // Leaves room so the button never covers the last project.
-              padding: EdgeInsets.fromLTRB(side, AppSpacing.lg, side, 96),
-              children: [
-                if (form?.errorMessage case final message?) ...[
-                  AppBanner.error(localizeMessage(l10n, message)),
-                  const SizedBox(height: AppSpacing.lg),
-                ],
-                if (server.hasError && !server.isLoading) ...[
-                  AppBanner.error(
-                    l10n.couldNotLoadProjects,
-                    actionLabel: l10n.retry,
-                    onAction: _refresh,
-                  ),
-                  const SizedBox(height: AppSpacing.lg),
-                ],
-                for (final entry in entries) ...[
-                  _ProjectTile(
-                    entry: entry,
-                    deleting: _deleting == entry.id,
-                    onOpen: () => _open(entry.id),
-                    onDelete: () => _delete(entry.id),
-                  ),
-                  const SizedBox(height: AppSpacing.sm),
-                ],
-                if (loading)
-                  for (var i = 0; i < 3; i++) ...[
-                    const _ProjectTileSkeleton(),
-                    const SizedBox(height: AppSpacing.sm),
-                  ]
-                else if (entries.isEmpty && !server.hasError)
-                  Center(
-                    child: EmptyState(
-                      icon: Icons.create_new_folder_outlined,
-                      title: l10n.noProjectsYet,
-                      message: l10n.noProjectsHint,
-                      action: AppButton(
-                        label: creating ? l10n.creating : l10n.newProject,
-                        icon: Icons.add_rounded,
-                        loading: creating,
-                        onPressed: _create,
-                      ),
-                    ),
-                  ),
-              ],
-            );
-          },
-        ),
+          ),
+          const SizedBox(height: 20),
+          AppButton(
+            label: creating ? l10n.creating : l10n.newProject,
+            icon: Icons.add_rounded,
+            kind: AppButtonKind.accent,
+            loading: creating,
+            onPressed: _create,
+          ),
+        ],
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Semantics(
+            header: true,
+            child: Text(l10n.yourProjects, style: context.text.headlineSmall),
+          ),
+          const SizedBox(height: AppSpacing.sm),
+          if (form?.errorMessage case final message?) ...[
+            AppBanner.error(localizeMessage(l10n, message)),
+            const SizedBox(height: AppSpacing.md),
+          ],
+          if (server.hasError && !server.isLoading) ...[
+            AppBanner.error(
+              l10n.couldNotLoadProjects,
+              actionLabel: l10n.retry,
+              onAction: _refresh,
+            ),
+            const SizedBox(height: AppSpacing.md),
+          ],
+          for (final (index, entry) in entries.indexed) ...[
+            if (index > 0) const Divider(),
+            _ProjectTile(
+              entry: entry,
+              deleting: _deleting == entry.id,
+              onOpen: () => _open(entry.id),
+              onDelete: () => _delete(entry.id),
+            ),
+          ],
+          if (loading)
+            for (var i = 0; i < 3; i++) const _ProjectTileSkeleton()
+          else if (entries.isEmpty && !server.hasError)
+            Center(
+              child: EmptyState(
+                icon: Icons.create_new_folder_outlined,
+                title: l10n.noProjectsYet,
+                message: l10n.noProjectsHint,
+              ),
+            ),
+        ],
       ),
     );
   }
@@ -225,8 +224,7 @@ class _ProjectTile extends StatelessWidget {
 
     return Dismissible(
       key: ValueKey('project_${entry.id}'),
-      direction:
-          deleting ? DismissDirection.none : DismissDirection.endToStart,
+      direction: deleting ? DismissDirection.none : DismissDirection.endToStart,
       // The tile leaves with the refreshed list, never by the swipe alone.
       confirmDismiss: (_) async {
         unawaited(HapticFeedback.mediumImpact());
@@ -245,26 +243,24 @@ class _ProjectTile extends StatelessWidget {
           color: context.colors.onErrorContainer,
         ),
       ),
-      child: Card(
+      child: Material(
+        type: MaterialType.transparency,
         child: ListTile(
           enabled: !deleting,
           onTap: onOpen,
-          minTileHeight: 72,
-          contentPadding: const EdgeInsetsDirectional.only(
-            start: AppSpacing.lg,
-            end: AppSpacing.xs,
-          ),
-          leading: const Icon(Icons.folder_outlined),
+          minTileHeight: 80,
+          contentPadding: EdgeInsets.zero,
+          leading: ToneAvatar(icon: Icons.folder_outlined, seed: entry.id),
           title: Text(l10n.projectNumber(entry.id)),
           subtitle: deleting
               ? Text(l10n.deleting)
               : created == null
-                  ? null
-                  : Text(
-                      l10n.createdOn(
-                        DateFormat.yMMMd(locale).format(created.toLocal()),
-                      ),
-                    ),
+              ? null
+              : Text(
+                  l10n.createdOn(
+                    DateFormat.yMMMd(locale).format(created.toLocal()),
+                  ),
+                ),
           trailing: deleting
               ? const Padding(
                   padding: EdgeInsets.all(AppSpacing.md),
@@ -299,7 +295,6 @@ class _ProjectTile extends StatelessWidget {
                       ],
                     ),
                     const DirectionalIcon(Icons.chevron_right_rounded),
-                    const SizedBox(width: AppSpacing.sm),
                   ],
                 ),
         ),
@@ -312,27 +307,25 @@ class _ProjectTileSkeleton extends StatelessWidget {
   const _ProjectTileSkeleton();
 
   @override
-  Widget build(BuildContext context) => const Card(
-        child: Padding(
-          padding: EdgeInsets.all(AppSpacing.lg),
-          child: Row(
+  Widget build(BuildContext context) => const Padding(
+    padding: EdgeInsets.symmetric(vertical: AppSpacing.lg),
+    child: Row(
+      children: [
+        SkeletonBox(width: 48, height: 48, borderRadius: 24),
+        SizedBox(width: AppSpacing.lg),
+        Expanded(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              SkeletonBox(width: 24, height: 24),
-              SizedBox(width: AppSpacing.lg),
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    SkeletonBox(width: 140),
-                    SizedBox(height: AppSpacing.sm),
-                    SkeletonBox(width: 90, height: 12),
-                  ],
-                ),
-              ),
+              SkeletonBox(width: 140),
+              SizedBox(height: AppSpacing.sm),
+              SkeletonBox(width: 90, height: 12),
             ],
           ),
         ),
-      );
+      ],
+    ),
+  );
 }
 
 /// Opens a project that is not in the list, by its number.
@@ -373,8 +366,11 @@ class _OpenByNumberDialogState extends ConsumerState<_OpenByNumberDialog> {
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
-    final error =
-        ref.watch(projectsNotifierProvider).asData?.value.validationError;
+    final error = ref
+        .watch(projectsNotifierProvider)
+        .asData
+        ?.value
+        .validationError;
     return AlertDialog(
       title: Text(l10n.openByNumber),
       content: TextField(

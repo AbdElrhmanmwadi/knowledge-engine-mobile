@@ -2,8 +2,10 @@ import 'package:flutter/material.dart';
 
 import '../../../../core/theme/app_colors.dart';
 import '../../../../core/theme/app_spacing.dart';
+import '../../../../core/theme/brand_colors.dart';
 import '../../../../core/widgets/app_button.dart';
 import '../../../../core/widgets/app_settings_sheet.dart';
+import '../../../../core/widgets/hero_page.dart';
 import '../../../../l10n/l10n.dart';
 import '../../../../l10n/messages.dart';
 import '../../data/models/auth_failure.dart';
@@ -26,65 +28,55 @@ class AuthScaffold extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final navigator = Navigator.of(context);
-    return Scaffold(
+    return HeroPage(
+      maxWidth: 440 + 2 * AppSpacing.xl,
       appBar: AppBar(
-        backgroundColor: Theme.of(context).scaffoldBackgroundColor,
-        shape: const Border(),
         automaticallyImplyLeading: navigator.canPop(),
+        title: Text(
+          context.l10n.appTitle,
+          style: context.text.titleMedium?.copyWith(color: BrandColors.accent),
+        ),
         actions: const [
           AppSettingsButton(),
           SizedBox(width: AppSpacing.xs),
         ],
       ),
-      body: SafeArea(
-        top: false,
-        child: Center(
-          child: SingleChildScrollView(
-            padding: const EdgeInsets.fromLTRB(
-              AppSpacing.xl,
-              0,
-              AppSpacing.xl,
-              AppSpacing.xl,
-            ),
-            child: ConstrainedBox(
-              constraints: const BoxConstraints(maxWidth: 440),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.stretch,
-                children: [
-                  Text(
-                    context.l10n.appTitle,
-                    style: context.text.titleSmall?.copyWith(
-                      color: context.colors.primary,
-                    ),
-                  ),
-                  const SizedBox(height: AppSpacing.xs),
-                  Semantics(
-                    header: true,
-                    child: Text(title, style: context.text.headlineMedium),
-                  ),
-                  const SizedBox(height: AppSpacing.xs),
-                  Text(
-                    subtitle,
-                    style: context.text.bodyMedium?.copyWith(
-                      color: context.colors.onSurfaceVariant,
-                    ),
-                  ),
-                  const SizedBox(height: AppSpacing.xl),
-                  AutofillGroup(
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.stretch,
-                      children: children,
-                    ),
-                  ),
-                  if (footer != null) ...[
-                    const SizedBox(height: AppSpacing.lg),
-                    Center(child: footer),
-                  ],
-                ],
+      hero: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          const SizedBox(height: AppSpacing.lg),
+          Semantics(
+            header: true,
+            child: Text(
+              title,
+              style: context.text.displayMedium?.copyWith(
+                color: BrandColors.onField,
               ),
             ),
           ),
-        ),
+          const SizedBox(height: AppSpacing.xs),
+          Text(
+            subtitle,
+            style: context.text.bodyLarge?.copyWith(
+              color: BrandColors.onFieldMuted,
+            ),
+          ),
+        ],
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          AutofillGroup(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: children,
+            ),
+          ),
+          if (footer != null) ...[
+            const SizedBox(height: AppSpacing.lg),
+            Center(child: footer),
+          ],
+        ],
       ),
     );
   }
@@ -147,9 +139,7 @@ class _AuthTextFieldState extends State<AuthTextField> {
         hintText: widget.hint,
         errorText: widget.errorText,
         errorMaxLines: 3,
-        prefixIcon: widget.icon != null
-            ? Icon(widget.icon, size: 20)
-            : null,
+        prefixIcon: widget.icon != null ? Icon(widget.icon, size: 20) : null,
         suffixIcon: widget.obscureText
             ? IconButton(
                 tooltip: _obscured
@@ -189,11 +179,11 @@ class AuthSubmitButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => AppButton(
-        label: isLoading ? loadingLabel : label,
-        loading: isLoading,
-        expand: true,
-        onPressed: enabled ? onPressed : null,
-      );
+    label: isLoading ? loadingLabel : label,
+    loading: isLoading,
+    expand: true,
+    onPressed: enabled ? onPressed : null,
+  );
 }
 
 /// Maps an [AuthFailure] (or any error) to a localized, user-friendly

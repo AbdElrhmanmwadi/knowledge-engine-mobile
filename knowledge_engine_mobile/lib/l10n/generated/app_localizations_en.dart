@@ -841,12 +841,6 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get stepRunning => 'In progress';
-
-  @override
-  String get stepWaiting => 'Not started';
-
-  @override
   String get supportedFiles => 'PDF, DOCX, TXT, Markdown, CSV or HTML';
 
   @override
@@ -1168,4 +1162,10 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get msgTextToSpeechFailed =>
       'Text-to-speech failed. Please try again.';
+
+  @override
+  String get notAddedYet => 'Ready to add';
+
+  @override
+  String get homeHeadline => 'Your documents answer your questions';
 }

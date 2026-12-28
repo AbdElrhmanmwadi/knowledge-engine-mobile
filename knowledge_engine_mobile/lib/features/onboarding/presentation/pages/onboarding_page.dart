@@ -5,6 +5,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import '../../../../core/onboarding/onboarding_provider.dart';
 import '../../../../core/theme/app_colors.dart';
 import '../../../../core/theme/app_spacing.dart';
+import '../../../../core/theme/brand_colors.dart';
 import '../../../../core/widgets/app_button.dart';
 import '../../../../core/widgets/app_settings_sheet.dart';
 import '../../../../l10n/l10n.dart';
@@ -77,6 +78,7 @@ class _OnboardingPageState extends ConsumerState<OnboardingPage> {
     final isLast = _index == slides.length - 1;
 
     return Scaffold(
+      backgroundColor: context.brand.field,
       body: SafeArea(
         child: Center(
           child: ConstrainedBox(
@@ -89,9 +91,15 @@ class _OnboardingPageState extends ConsumerState<OnboardingPage> {
                   Row(
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
-                      const AppSettingsButton(),
+                      const IconTheme(
+                        data: IconThemeData(color: BrandColors.onField),
+                        child: AppSettingsButton(),
+                      ),
                       TextButton(
                         onPressed: _saving ? null : _finish,
+                        style: TextButton.styleFrom(
+                          foregroundColor: BrandColors.onField,
+                        ),
                         child: Text(l10n.skip),
                       ),
                     ],
@@ -117,8 +125,8 @@ class _OnboardingPageState extends ConsumerState<OnboardingPage> {
                             margin: const EdgeInsets.symmetric(horizontal: 4),
                             decoration: BoxDecoration(
                               color: i == _index
-                                  ? context.colors.primary
-                                  : context.colors.outline,
+                                  ? BrandColors.accent
+                                  : BrandColors.onFieldMuted,
                               borderRadius: BorderRadius.circular(4),
                             ),
                           ),
@@ -129,6 +137,7 @@ class _OnboardingPageState extends ConsumerState<OnboardingPage> {
                   AppButton(
                     label: isLast ? l10n.getStarted : l10n.next,
                     loading: _saving,
+                    kind: AppButtonKind.accent,
                     onPressed: _next,
                   ),
                 ],
@@ -152,19 +161,25 @@ class _OnboardingPanel extends StatelessWidget {
       child: SingleChildScrollView(
         child: Column(
           children: [
-            Icon(slide.icon, size: 56, color: context.colors.primary),
-            const SizedBox(height: AppSpacing.xl),
+            CircleAvatar(
+              radius: 72,
+              backgroundColor: BrandColors.accent,
+              child: Icon(slide.icon, size: 64, color: BrandColors.onAccent),
+            ),
+            const SizedBox(height: AppSpacing.xxl),
             Text(
               slide.title,
               textAlign: TextAlign.center,
-              style: context.text.headlineMedium,
+              style: context.text.displayMedium?.copyWith(
+                color: BrandColors.onField,
+              ),
             ),
             const SizedBox(height: AppSpacing.md),
             Text(
               slide.body,
               textAlign: TextAlign.center,
               style: context.text.bodyLarge?.copyWith(
-                color: context.colors.onSurfaceVariant,
+                color: BrandColors.onFieldMuted,
               ),
             ),
           ],

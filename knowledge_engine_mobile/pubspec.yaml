@@ -129,7 +129,7 @@ flutter:
 
 # Configuration for native splash screen
 flutter_native_splash:
-  color: "#2458D6"
+  color: "#063F3A"
   image: assets/app_icon/app_icon.png
   android: true
   ios: true

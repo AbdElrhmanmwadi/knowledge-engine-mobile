@@ -2,12 +2,14 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:intl/intl.dart';
 
+import '../../../../core/config/constants.dart';
 import '../../../../core/models/project_file.dart';
 import '../../../../core/theme/app_colors.dart';
 import '../../../../core/theme/app_spacing.dart';
 import '../../../../core/widgets/app_banner.dart';
 import '../../../../core/widgets/section_card.dart';
 import '../../../../core/widgets/skeleton.dart';
+import '../../../../core/widgets/tone_avatar.dart';
 import '../../../../l10n/l10n.dart';
 import '../../../projects/presentation/providers/recent_projects_provider.dart';
 
@@ -23,6 +25,7 @@ class ProjectFilesCard extends ConsumerWidget {
     final files = ref.watch(projectFilesProvider(projectId));
 
     return SectionCard(
+      plain: true,
       title: l10n.projectFiles,
       trailing: IconButton(
         tooltip: l10n.refresh,
@@ -88,7 +91,14 @@ class ProjectFileTile extends StatelessWidget {
     ].join(' · ');
     return ListTile(
       contentPadding: EdgeInsets.zero,
-      leading: const Icon(Icons.description_outlined),
+      minTileHeight: 76,
+      leading: ToneAvatar(
+        icon: Icons.description_outlined,
+        // One colour per file type.
+        seed: SupportedFileTypes.extensions.indexOf(
+          '.${file.fileName.split('.').last.toLowerCase()}',
+        ),
+      ),
       title: Text(
         file.displayName,
         maxLines: 2,

@@ -246,8 +246,6 @@
   "statusPending": "بالانتظار",
   "statusProcessing": "قيد التنفيذ",
   "stepOf": "الخطوة {current} من {total}",
-  "stepRunning": "قيد التنفيذ",
-  "stepWaiting": "لم تبدأ",
   "supportedFiles": "PDF أو DOCX أو TXT أو Markdown أو CSV أو HTML",
   "technicalDetails": "تفاصيل تقنية",
   "textToRead": "النص المراد قراءته",
@@ -337,5 +335,7 @@
   "msgTranslationJobFound": "الترجمة غير موجودة",
   "msgAgentSessionFound": "المحادثة غير موجودة",
   "msgSpeechToTextFailed": "تعذّر تحويل الكلام إلى نص. حاول مرة أخرى.",
-  "msgTextToSpeechFailed": "تعذّر إنشاء الصوت. حاول مرة أخرى."
+  "msgTextToSpeechFailed": "تعذّر إنشاء الصوت. حاول مرة أخرى.",
+  "notAddedYet": "جاهز للإضافة",
+  "homeHeadline": "مستنداتك تجيب عن أسئلتك"
 }

@@ -8,6 +8,7 @@ import '../../../../core/config/constants.dart';
 import '../../../../core/theme/app_colors.dart';
 import '../../../../core/theme/app_radius.dart';
 import '../../../../core/theme/app_spacing.dart';
+import '../../../../core/theme/brand_colors.dart';
 import '../../../../core/widgets/answer_text.dart';
 import '../../../../core/widgets/app_banner.dart';
 import '../../../../core/widgets/app_button.dart';
@@ -60,12 +61,12 @@ class _VoicePageState extends ConsumerState<VoicePage> {
     final l10n = context.l10n;
     final state = ref.watch(voiceStateProvider(widget.projectId));
     // The transcript or the answer becomes the text to read aloud.
-    ref.listen(
-      voiceStateProvider(widget.projectId).select((s) => s.ttsText),
-      (_, text) {
-        if (text != _speech.text) _speech.text = text;
-      },
-    );
+    ref.listen(voiceStateProvider(widget.projectId).select((s) => s.ttsText), (
+      _,
+      text,
+    ) {
+      if (text != _speech.text) _speech.text = text;
+    });
 
     return ProjectPage(
       projectId: widget.projectId,
@@ -118,11 +119,15 @@ class _RecordingCard extends StatelessWidget {
             children: [
               IconButton.filled(
                 tooltip: recording ? l10n.stop : l10n.tapToRecord,
-                iconSize: 28,
+                iconSize: 34,
                 style: IconButton.styleFrom(
-                  minimumSize: const Size.square(64),
-                  backgroundColor: recording ? colors.error : null,
-                  foregroundColor: recording ? colors.onError : null,
+                  minimumSize: const Size.square(80),
+                  backgroundColor: recording
+                      ? colors.error
+                      : BrandColors.accent,
+                  foregroundColor: recording
+                      ? colors.onError
+                      : BrandColors.onAccent,
                 ),
                 icon: Icon(recording ? Icons.stop_rounded : Icons.mic_rounded),
                 onPressed: state.isBusy
@@ -163,7 +168,7 @@ class _RecordingCard extends StatelessWidget {
             Container(
               padding: const EdgeInsetsDirectional.only(start: AppSpacing.md),
               decoration: BoxDecoration(
-                color: colors.surfaceContainer,
+                color: colors.surface,
                 borderRadius: AppRadius.control,
               ),
               child: Row(
@@ -195,8 +200,9 @@ class _RecordingCard extends StatelessWidget {
               label: l10n.pickAudioFile,
               icon: Icons.audio_file_outlined,
               kind: AppButtonKind.secondary,
-              onPressed:
-                  state.isBusy || recording ? null : notifier.pickAudioFile,
+              onPressed: state.isBusy || recording
+                  ? null
+                  : notifier.pickAudioFile,
             ),
           MoreOptions(
             title: l10n.options,
@@ -225,8 +231,9 @@ class _RecordingCard extends StatelessWidget {
           ),
           const SizedBox(height: AppSpacing.sm),
           AppButton(
-            label:
-                state.isVoiceChatLoading ? l10n.thinking : l10n.getVoiceAnswer,
+            label: state.isVoiceChatLoading
+                ? l10n.thinking
+                : l10n.getVoiceAnswer,
             loading: state.isVoiceChatLoading,
             onPressed: ready && !state.isBusy ? notifier.runVoiceChat : null,
           ),
@@ -250,27 +257,27 @@ class _ResultCard extends StatelessWidget {
   final VoiceNotifier notifier;
 
   Widget _block(BuildContext context, String label, String text) => Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
+    crossAxisAlignment: CrossAxisAlignment.stretch,
+    children: [
+      Row(
         children: [
-          Row(
-            children: [
-              Expanded(child: Text(label, style: context.text.titleSmall)),
-              IconButton(
-                tooltip: context.l10n.copy,
-                icon: const Icon(Icons.copy_rounded, size: 20),
-                onPressed: () async {
-                  await Clipboard.setData(ClipboardData(text: text));
-                  if (context.mounted) showToast(context, context.l10n.copied);
-                },
-              ),
-            ],
-          ),
-          SelectableText.rich(
-            answerSpan(text, context.text.bodyLarge!),
-            textDirection: contentDirection(text),
+          Expanded(child: Text(label, style: context.text.titleSmall)),
+          IconButton(
+            tooltip: context.l10n.copy,
+            icon: const Icon(Icons.copy_rounded, size: 20),
+            onPressed: () async {
+              await Clipboard.setData(ClipboardData(text: text));
+              if (context.mounted) showToast(context, context.l10n.copied);
+            },
           ),
         ],
-      );
+      ),
+      SelectableText.rich(
+        answerSpan(text, context.text.bodyLarge!),
+        textDirection: contentDirection(text),
+      ),
+    ],
+  );
 
   @override
   Widget build(BuildContext context) {
@@ -290,8 +297,7 @@ class _ResultCard extends StatelessWidget {
             if (hasReply) ...[
               const SizedBox(height: AppSpacing.md),
               AppButton(
-                label:
-                    state.isPlayingAudio ? l10n.stop : l10n.listenToAnswer,
+                label: state.isPlayingAudio ? l10n.stop : l10n.listenToAnswer,
                 icon: state.isPlayingAudio
                     ? Icons.stop_rounded
                     : Icons.volume_up_outlined,
@@ -299,8 +305,8 @@ class _ResultCard extends StatelessWidget {
                 onPressed: state.isPlayingAudio
                     ? notifier.stopPlayback
                     : state.isBusy
-                        ? null
-                        : notifier.playVoiceChatReplyOnly,
+                    ? null
+                    : notifier.playVoiceChatReplyOnly,
               ),
             ],
           ],
@@ -344,8 +350,7 @@ class _ReadAloudCard extends StatelessWidget {
           ),
           const SizedBox(height: AppSpacing.md),
           AppButton(
-            label:
-                state.isTtsLoading ? l10n.creatingAudio : l10n.synthesize,
+            label: state.isTtsLoading ? l10n.creatingAudio : l10n.synthesize,
             loading: state.isTtsLoading,
             kind: AppButtonKind.secondary,
             onPressed: state.isBusy || state.ttsText.trim().isEmpty
@@ -362,8 +367,8 @@ class _ReadAloudCard extends StatelessWidget {
               onPressed: state.isPlayingAudio
                   ? notifier.stopPlayback
                   : state.isBusy
-                      ? null
-                      : notifier.playLastTtsOrVoiceReply,
+                  ? null
+                  : notifier.playLastTtsOrVoiceReply,
             ),
           ],
         ],

@@ -380,8 +380,6 @@
       }
     }
   },
-  "stepRunning": "In progress",
-  "stepWaiting": "Not started",
   "supportedFiles": "PDF, DOCX, TXT, Markdown, CSV or HTML",
   "technicalDetails": "Technical details",
   "textToRead": "Text to read aloud",
@@ -563,5 +561,7 @@
   "msgTranslationJobFound": "Translation job not found",
   "msgAgentSessionFound": "Agent session not found",
   "msgSpeechToTextFailed": "Speech-to-text failed. Please try again.",
-  "msgTextToSpeechFailed": "Text-to-speech failed. Please try again."
+  "msgTextToSpeechFailed": "Text-to-speech failed. Please try again.",
+  "notAddedYet": "Ready to add",
+  "homeHeadline": "Your documents answer your questions"
 }

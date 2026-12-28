@@ -10,49 +10,57 @@ class SectionCard extends StatelessWidget {
     this.title,
     this.subtitle,
     this.trailing,
+    this.plain = false,
     required this.child,
   });
 
   final String? title;
   final String? subtitle;
   final Widget? trailing;
+
+  /// Sits directly on the page, for lists that need no box around them.
+  final bool plain;
   final Widget child;
 
   @override
   Widget build(BuildContext context) {
-    return Card(
-      child: Padding(
-        padding: const EdgeInsets.all(AppSpacing.lg),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            if (title != null) ...[
-              Row(
-                children: [
-                  Expanded(
-                    child: Semantics(
-                      header: true,
-                      child: Text(title!, style: context.text.titleMedium),
-                    ),
-                  ),
-                  ?trailing,
-                ],
+    final content = Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        if (title != null) ...[
+          Row(
+            children: [
+              Expanded(
+                child: Semantics(
+                  header: true,
+                  child: Text(title!, style: context.text.titleLarge),
+                ),
               ),
-              if (subtitle != null) ...[
-                const SizedBox(height: AppSpacing.xs),
-                Text(subtitle!, style: context.text.bodySmall),
-              ],
-              // A button beside the title already brings its own space.
-              SizedBox(
-                height: trailing == null || subtitle != null
-                    ? AppSpacing.lg
-                    : AppSpacing.xs,
-              ),
+              ?trailing,
             ],
-            child,
+          ),
+          if (subtitle != null) ...[
+            const SizedBox(height: AppSpacing.xs),
+            Text(subtitle!, style: context.text.bodySmall),
           ],
-        ),
-      ),
+          // A button beside the title already brings its own space.
+          SizedBox(
+            height: trailing == null || subtitle != null
+                ? AppSpacing.lg
+                : AppSpacing.xs,
+          ),
+        ],
+        child,
+      ],
+    );
+    if (plain) {
+      return Padding(
+        padding: const EdgeInsets.symmetric(horizontal: AppSpacing.xs),
+        child: content,
+      );
+    }
+    return Card(
+      child: Padding(padding: const EdgeInsets.all(20), child: content),
     );
   }
 }

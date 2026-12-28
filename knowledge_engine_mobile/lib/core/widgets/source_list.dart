@@ -65,7 +65,7 @@ class _PassageBoxState extends State<PassageBox> {
     return Container(
       padding: const EdgeInsets.all(AppSpacing.md),
       decoration: BoxDecoration(
-        color: context.colors.surfaceContainer,
+        color: context.colors.surface,
         borderRadius: AppRadius.control,
       ),
       child: Column(

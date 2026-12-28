@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../theme/app_colors.dart';
 import '../theme/app_spacing.dart';
+import '../theme/brand_colors.dart';
 
 /// What a page shows when there is nothing yet, and what to do about it.
 class EmptyState extends StatelessWidget {
@@ -27,12 +28,16 @@ class EmptyState extends StatelessWidget {
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            Icon(icon, size: 40, color: context.colors.onSurfaceVariant),
+            CircleAvatar(
+              radius: 44,
+              backgroundColor: BrandColors.accent,
+              child: Icon(icon, size: 40, color: BrandColors.onAccent),
+            ),
             const SizedBox(height: AppSpacing.lg),
             Text(
               title,
               textAlign: TextAlign.center,
-              style: context.text.titleMedium,
+              style: context.text.headlineSmall,
             ),
             if (message != null) ...[
               const SizedBox(height: AppSpacing.sm),

@@ -1574,18 +1574,6 @@ abstract class AppLocalizations {
   /// **'Step {current} of {total}'**
   String stepOf(int current, int total);
 
-  /// No description provided for @stepRunning.
-  ///
-  /// In en, this message translates to:
-  /// **'In progress'**
-  String get stepRunning;
-
-  /// No description provided for @stepWaiting.
-  ///
-  /// In en, this message translates to:
-  /// **'Not started'**
-  String get stepWaiting;
-
   /// No description provided for @supportedFiles.
   ///
   /// In en, this message translates to:
@@ -2125,6 +2113,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Text-to-speech failed. Please try again.'**
   String get msgTextToSpeechFailed;
+
+  /// No description provided for @notAddedYet.
+  ///
+  /// In en, this message translates to:
+  /// **'Ready to add'**
+  String get notAddedYet;
+
+  /// No description provided for @homeHeadline.
+  ///
+  /// In en, this message translates to:
+  /// **'Your documents answer your questions'**
+  String get homeHeadline;
 }
 
 class _AppLocalizationsDelegate

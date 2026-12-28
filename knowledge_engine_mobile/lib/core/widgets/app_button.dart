@@ -1,6 +1,9 @@
 import 'package:flutter/material.dart';
 
-enum AppButtonKind { primary, secondary, text, danger }
+import '../theme/brand_colors.dart';
+
+/// [accent] is the lime button for the green field.
+enum AppButtonKind { primary, accent, secondary, text, danger }
 
 /// The app's button. While [loading] it is disabled and shows progress next to
 /// its label, so the label should say what is happening ("Uploading…").
@@ -34,12 +37,14 @@ class AppButton extends StatelessWidget {
             dimension: 18,
             child: CircularProgressIndicator(
               strokeWidth: 2,
-              color: colors.onSurfaceVariant,
+              color: kind == AppButtonKind.accent
+                  ? BrandColors.onAccent
+                  : colors.onSurfaceVariant,
             ),
           )
         : icon == null
-            ? null
-            : Icon(icon, size: 20);
+        ? null
+        : Icon(icon, size: 20);
     final child = Row(
       mainAxisSize: MainAxisSize.min,
       mainAxisAlignment: MainAxisAlignment.center,
@@ -51,17 +56,29 @@ class AppButton extends StatelessWidget {
     final action = loading ? null : onPressed;
     final button = switch (kind) {
       AppButtonKind.primary => FilledButton(onPressed: action, child: child),
-      AppButtonKind.secondary =>
-        OutlinedButton(onPressed: action, child: child),
+      AppButtonKind.accent => FilledButton(
+        onPressed: action,
+        style: FilledButton.styleFrom(
+          backgroundColor: BrandColors.accent,
+          foregroundColor: BrandColors.onAccent,
+          disabledBackgroundColor: const Color(0xFFB4CB5F),
+          disabledForegroundColor: BrandColors.onAccent,
+        ),
+        child: child,
+      ),
+      AppButtonKind.secondary => OutlinedButton(
+        onPressed: action,
+        child: child,
+      ),
       AppButtonKind.text => TextButton(onPressed: action, child: child),
       AppButtonKind.danger => FilledButton(
-          onPressed: action,
-          style: FilledButton.styleFrom(
-            backgroundColor: colors.error,
-            foregroundColor: colors.onError,
-          ),
-          child: child,
+        onPressed: action,
+        style: FilledButton.styleFrom(
+          backgroundColor: colors.error,
+          foregroundColor: colors.onError,
         ),
+        child: child,
+      ),
     };
     return expand ? SizedBox(width: double.infinity, child: button) : button;
   }

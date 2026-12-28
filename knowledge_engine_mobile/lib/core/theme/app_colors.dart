@@ -1,67 +1,70 @@
 import 'package:flutter/material.dart';
 
-/// Colour tokens. The light values are the same ones the web dashboard uses.
+import 'brand_colors.dart';
+
+/// Colour tokens for text, surfaces and controls. See [BrandColors] for the
+/// green field and its lime accent.
 ///
 /// Widgets should read colours from the theme (`context.colors`,
 /// `context.status`) so that both themes stay correct.
 abstract final class AppColors {
   static const light = ColorScheme(
     brightness: Brightness.light,
-    primary: Color(0xFF2458D6),
+    primary: Color(0xFF063F3A),
     onPrimary: Color(0xFFFFFFFF),
-    primaryContainer: Color(0xFFE9EFFC),
-    onPrimaryContainer: Color(0xFF1C47B0),
-    secondary: Color(0xFF2458D6),
-    onSecondary: Color(0xFFFFFFFF),
-    secondaryContainer: Color(0xFFE9EFFC),
-    onSecondaryContainer: Color(0xFF1C47B0),
+    primaryContainer: Color(0xFFE1EFEB),
+    onPrimaryContainer: Color(0xFF063F3A),
+    secondary: Color(0xFFD8F36A),
+    onSecondary: Color(0xFF12302C),
+    secondaryContainer: Color(0xFFD8F36A),
+    onSecondaryContainer: Color(0xFF12302C),
     error: Color(0xFFB42318),
     onError: Color(0xFFFFFFFF),
     errorContainer: Color(0xFFFDECEA),
     onErrorContainer: Color(0xFF8F1B12),
     surface: Color(0xFFFFFFFF),
-    onSurface: Color(0xFF16202E),
-    onSurfaceVariant: Color(0xFF526072),
+    onSurface: Color(0xFF10201E),
+    onSurfaceVariant: Color(0xFF4E625F),
     surfaceContainerLowest: Color(0xFFFFFFFF),
-    surfaceContainerLow: Color(0xFFF6F7F9),
-    surfaceContainer: Color(0xFFF1F3F6),
+    surfaceContainerLow: Color(0xFFFFFFFF),
+    surfaceContainer: Color(0xFFF0F5F3),
     surfaceContainerHigh: Color(0xFFFFFFFF),
-    surfaceContainerHighest: Color(0xFFE7EAEF),
-    outline: Color(0xFF828D9C),
-    outlineVariant: Color(0xFFDFE3E9),
-    inverseSurface: Color(0xFF16202E),
+    surfaceContainerHighest: Color(0xFFE2EAE7),
+    outline: Color(0xFF7A8F8B),
+    outlineVariant: Color(0xFFDEE7E4),
+    inverseSurface: Color(0xFF10201E),
     onInverseSurface: Color(0xFFFFFFFF),
-    inversePrimary: Color(0xFF9DB9FF),
+    inversePrimary: Color(0xFFD8F36A),
     surfaceTint: Colors.transparent,
   );
 
   static const dark = ColorScheme(
     brightness: Brightness.dark,
-    primary: Color(0xFF8FB0FF),
-    onPrimary: Color(0xFF0B1A3A),
-    primaryContainer: Color(0xFF1D2C4D),
-    onPrimaryContainer: Color(0xFFC2D4FF),
-    secondary: Color(0xFF8FB0FF),
-    onSecondary: Color(0xFF0B1A3A),
-    secondaryContainer: Color(0xFF1D2C4D),
-    onSecondaryContainer: Color(0xFFC2D4FF),
+    primary: Color(0xFFD8F36A),
+    onPrimary: Color(0xFF12302C),
+    primaryContainer: Color(0xFF1C3B37),
+    onPrimaryContainer: Color(0xFFD5EDE8),
+    secondary: Color(0xFFD8F36A),
+    onSecondary: Color(0xFF12302C),
+    secondaryContainer: Color(0xFFD8F36A),
+    onSecondaryContainer: Color(0xFF12302C),
     error: Color(0xFFFF9A90),
     onError: Color(0xFF3B0A06),
     errorContainer: Color(0xFF451B18),
     onErrorContainer: Color(0xFFFFC9C3),
-    surface: Color(0xFF171E28),
-    onSurface: Color(0xFFE8EDF4),
-    onSurfaceVariant: Color(0xFFA3B1C2),
-    surfaceContainerLowest: Color(0xFF0B1016),
-    surfaceContainerLow: Color(0xFF0F141B),
-    surfaceContainer: Color(0xFF1F2834),
-    surfaceContainerHigh: Color(0xFF1C2430),
-    surfaceContainerHighest: Color(0xFF2A3542),
-    outline: Color(0xFF728297),
-    outlineVariant: Color(0xFF2A3542),
-    inverseSurface: Color(0xFFE8EDF4),
-    onInverseSurface: Color(0xFF16202E),
-    inversePrimary: Color(0xFF2458D6),
+    surface: Color(0xFF0E1716),
+    onSurface: Color(0xFFE8F1EF),
+    onSurfaceVariant: Color(0xFFA4B8B4),
+    surfaceContainerLowest: Color(0xFF090F0E),
+    surfaceContainerLow: Color(0xFF0E1716),
+    surfaceContainer: Color(0xFF182523),
+    surfaceContainerHigh: Color(0xFF182523),
+    surfaceContainerHighest: Color(0xFF263633),
+    outline: Color(0xFF728985),
+    outlineVariant: Color(0xFF263633),
+    inverseSurface: Color(0xFFE8F1EF),
+    onInverseSurface: Color(0xFF10201E),
+    inversePrimary: Color(0xFF063F3A),
     surfaceTint: Colors.transparent,
   );
 }
@@ -101,24 +104,29 @@ class StatusColors extends ThemeExtension<StatusColors> {
     Color? successContainer,
     Color? warning,
     Color? warningContainer,
-  }) =>
-      StatusColors(
-        success: success ?? this.success,
-        successContainer: successContainer ?? this.successContainer,
-        warning: warning ?? this.warning,
-        warningContainer: warningContainer ?? this.warningContainer,
-      );
+  }) => StatusColors(
+    success: success ?? this.success,
+    successContainer: successContainer ?? this.successContainer,
+    warning: warning ?? this.warning,
+    warningContainer: warningContainer ?? this.warningContainer,
+  );
 
   @override
   StatusColors lerp(StatusColors? other, double t) => other == null
       ? this
       : StatusColors(
           success: Color.lerp(success, other.success, t)!,
-          successContainer:
-              Color.lerp(successContainer, other.successContainer, t)!,
+          successContainer: Color.lerp(
+            successContainer,
+            other.successContainer,
+            t,
+          )!,
           warning: Color.lerp(warning, other.warning, t)!,
-          warningContainer:
-              Color.lerp(warningContainer, other.warningContainer, t)!,
+          warningContainer: Color.lerp(
+            warningContainer,
+            other.warningContainer,
+            t,
+          )!,
         );
 }
 

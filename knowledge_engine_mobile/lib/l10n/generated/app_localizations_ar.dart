@@ -848,12 +848,6 @@ class AppLocalizationsAr extends AppLocalizations {
   }
 
   @override
-  String get stepRunning => 'قيد التنفيذ';
-
-  @override
-  String get stepWaiting => 'لم تبدأ';
-
-  @override
   String get supportedFiles => 'PDF أو DOCX أو TXT أو Markdown أو CSV أو HTML';
 
   @override
@@ -1157,4 +1151,10 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get msgTextToSpeechFailed => 'تعذّر إنشاء الصوت. حاول مرة أخرى.';
+
+  @override
+  String get notAddedYet => 'جاهز للإضافة';
+
+  @override
+  String get homeHeadline => 'مستنداتك تجيب عن أسئلتك';
 }

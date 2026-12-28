@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../../../../core/theme/brand_colors.dart';
 import '../../../../l10n/l10n.dart';
 import '../../../agent/presentation/pages/agent_chat_page.dart';
 import '../../../files/presentation/pages/files_page.dart';
@@ -41,50 +42,50 @@ class _DashboardPageState extends State<DashboardPage> {
   }
 
   Widget _page(ProjectSection section) => switch (section) {
-        ProjectSection.chat => AgentChatPage(
-            projectId: widget.projectId,
-            onAddDocuments: () => _show(ProjectSection.documents),
-          ),
-        ProjectSection.documents => FilesPage(projectId: widget.projectId),
-        ProjectSection.ask => AskPage(projectId: widget.projectId),
-        ProjectSection.voice => VoicePage(
-            projectId: widget.projectId,
-            visible: _section == ProjectSection.voice,
-          ),
-        ProjectSection.translate => TranslatePage(
-            projectId: widget.projectId,
-            onAddDocuments: () => _show(ProjectSection.documents),
-          ),
-      };
+    ProjectSection.chat => AgentChatPage(
+      projectId: widget.projectId,
+      onAddDocuments: () => _show(ProjectSection.documents),
+    ),
+    ProjectSection.documents => FilesPage(projectId: widget.projectId),
+    ProjectSection.ask => AskPage(projectId: widget.projectId),
+    ProjectSection.voice => VoicePage(
+      projectId: widget.projectId,
+      visible: _section == ProjectSection.voice,
+    ),
+    ProjectSection.translate => TranslatePage(
+      projectId: widget.projectId,
+      onAddDocuments: () => _show(ProjectSection.documents),
+    ),
+  };
 
   (IconData, IconData, String) _destination(ProjectSection section) {
     final l10n = context.l10n;
     return switch (section) {
       ProjectSection.chat => (
-          Icons.chat_bubble_outline_rounded,
-          Icons.chat_bubble_rounded,
-          l10n.navChat,
-        ),
+        Icons.chat_bubble_outline_rounded,
+        Icons.chat_bubble_rounded,
+        l10n.navChat,
+      ),
       ProjectSection.documents => (
-          Icons.folder_outlined,
-          Icons.folder_rounded,
-          l10n.documents,
-        ),
+        Icons.folder_outlined,
+        Icons.folder_rounded,
+        l10n.documents,
+      ),
       ProjectSection.ask => (
-          Icons.manage_search_rounded,
-          Icons.manage_search_rounded,
-          l10n.navAsk,
-        ),
+        Icons.manage_search_rounded,
+        Icons.manage_search_rounded,
+        l10n.navAsk,
+      ),
       ProjectSection.voice => (
-          Icons.mic_none_rounded,
-          Icons.mic_rounded,
-          l10n.navVoice,
-        ),
+        Icons.mic_none_rounded,
+        Icons.mic_rounded,
+        l10n.navVoice,
+      ),
       ProjectSection.translate => (
-          Icons.translate_rounded,
-          Icons.translate_rounded,
-          l10n.navTranslate,
-        ),
+        Icons.translate_rounded,
+        Icons.translate_rounded,
+        l10n.navTranslate,
+      ),
     };
   }
 
@@ -118,7 +119,7 @@ class _DashboardPageState extends State<DashboardPage> {
             ? Row(
                 children: [
                   ColoredBox(
-                    color: Theme.of(context).colorScheme.surface,
+                    color: context.brand.field,
                     child: SafeArea(
                       left: !isRtl,
                       right: isRtl,
@@ -130,8 +131,11 @@ class _DashboardPageState extends State<DashboardPage> {
                             _show(ProjectSection.values[index]),
                         destinations: [
                           for (final section in ProjectSection.values)
-                            if (_destination(section)
-                                case (final icon, final selected, final label))
+                            if (_destination(section) case (
+                              final icon,
+                              final selected,
+                              final label,
+                            ))
                               NavigationRailDestination(
                                 icon: Icon(icon),
                                 selectedIcon: Icon(selected),
@@ -141,7 +145,6 @@ class _DashboardPageState extends State<DashboardPage> {
                       ),
                     ),
                   ),
-                  const VerticalDivider(width: 1),
                   Expanded(
                     // The rail already keeps clear of the notch on its side.
                     child: MediaQuery.removePadding(
@@ -168,8 +171,11 @@ class _DashboardPageState extends State<DashboardPage> {
                       _show(ProjectSection.values[index]),
                   destinations: [
                     for (final section in ProjectSection.values)
-                      if (_destination(section)
-                          case (final icon, final selected, final label))
+                      if (_destination(section) case (
+                        final icon,
+                        final selected,
+                        final label,
+                      ))
                         NavigationDestination(
                           icon: Icon(icon),
                           selectedIcon: Icon(selected),
