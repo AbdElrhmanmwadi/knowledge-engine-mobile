@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
+import '../../../../core/widgets/answer_text.dart';
 import '../../../../core/models/agent_chat_response.dart';
 import '../../../../core/widgets/skeleton.dart';
 import '../../../../core/widgets/wave_background.dart';
@@ -283,10 +284,27 @@ class _MessageBubble extends ConsumerWidget {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   ExcludeSemantics(
-                    child: Text(
-                      message.content,
-                      style: TextStyle(color: fg, fontSize: 14.sp, height: 1.4),
-                    ),
+                    child: isUser
+                        ? Text(
+                            message.content,
+                            textDirection: contentDirection(message.content),
+                            style: TextStyle(
+                              color: fg,
+                              fontSize: 14.sp,
+                              height: 1.4,
+                            ),
+                          )
+                        : Text.rich(
+                            answerSpan(
+                              message.content,
+                              TextStyle(
+                                color: fg,
+                                fontSize: 14.sp,
+                                height: 1.4,
+                              ),
+                            ),
+                            textDirection: contentDirection(message.content),
+                          ),
                   ),
                   if (message.sources.isNotEmpty)
                     _SourcesBlock(sources: message.sources),
@@ -703,6 +721,17 @@ class _SessionHistorySheet extends ConsumerWidget {
                 ],
               ),
             ),
+            if (state.sessionsError != null && state.sessions.isNotEmpty)
+              Padding(
+                padding: EdgeInsets.fromLTRB(20.w, 0, 20.w, 8.h),
+                child: Text(
+                  state.sessionsError!,
+                  style: TextStyle(
+                    fontSize: 12.sp,
+                    color: Theme.of(context).colorScheme.error,
+                  ),
+                ),
+              ),
             Expanded(
               child: _SessionList(
                 state: state,

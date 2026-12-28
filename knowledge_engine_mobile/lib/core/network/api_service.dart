@@ -495,8 +495,9 @@ class DioApiService implements ApiService {
       path: ApiConstants.agentSession(projectId, sessionId),
       parser: (JsonMap json) => json,
       operation: 'delete agent session',
+      // The server answers `agent_session_deleted`; its 200 status is the proof.
       requireSuccessSignal: false,
-      validateSignalIfPresent: true,
+      validateSignalIfPresent: false,
     );
   }
 

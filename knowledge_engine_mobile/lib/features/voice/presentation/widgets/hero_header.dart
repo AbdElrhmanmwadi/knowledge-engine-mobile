@@ -79,7 +79,7 @@ class HeroHeader extends StatelessWidget {
                       ),
                     ),
                     child: Text(
-                      'PROJECT $projectId',
+                      context.l10n.projectBadge(projectId),
                       style: TextStyle(
                         color: accent,
                         fontSize: 11.sp,

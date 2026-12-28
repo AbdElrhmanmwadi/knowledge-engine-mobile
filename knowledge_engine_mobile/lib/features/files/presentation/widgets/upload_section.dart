@@ -144,6 +144,7 @@ class UploadSection extends ConsumerWidget {
                 ),
                 child: Text(
                   ext,
+                  textDirection: TextDirection.ltr,
                   style: TextStyle(
                     color: Theme.of(context).colorScheme.primary,
                     fontSize: 11.sp,

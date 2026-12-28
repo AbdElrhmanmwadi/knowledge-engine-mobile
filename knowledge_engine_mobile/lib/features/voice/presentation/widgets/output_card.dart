@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import '../../../../core/widgets/answer_text.dart';
 
 class OutputCard extends StatelessWidget {
   const OutputCard({
@@ -64,16 +65,19 @@ class OutputCard extends StatelessWidget {
           Divider(color: Colors.white.withValues(alpha: 0.06), height: 20.h),
           Padding(
             padding: EdgeInsets.fromLTRB(16.w, 0.h, 16.w, 16.h),
-            child: SelectableText(
-              isEmpty ? 'No output yet…' : content,
-              style: TextStyle(
-                color: isEmpty
-                    ? textSecondary.withValues(alpha: 0.5)
-                    : Theme.of(context).colorScheme.onSurface,
-                fontSize: 14.sp,
-                height: 1.6,
-                fontStyle: isEmpty ? FontStyle.italic : FontStyle.normal,
+            child: SelectableText.rich(
+              answerSpan(
+                isEmpty ? 'No output yet…' : content,
+                TextStyle(
+                  color: isEmpty
+                      ? textSecondary.withValues(alpha: 0.5)
+                      : Theme.of(context).colorScheme.onSurface,
+                  fontSize: 14.sp,
+                  height: 1.6,
+                  fontStyle: isEmpty ? FontStyle.italic : FontStyle.normal,
+                ),
               ),
+              textDirection: isEmpty ? null : contentDirection(content),
             ),
           ),
         ],

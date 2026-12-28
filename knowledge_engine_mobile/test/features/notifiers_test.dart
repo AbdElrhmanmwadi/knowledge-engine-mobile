@@ -18,6 +18,7 @@ import 'package:knowledge_engine_mobile/core/network/dio_client.dart';
 import 'package:knowledge_engine_mobile/core/onboarding/onboarding_provider.dart';
 import 'package:knowledge_engine_mobile/core/theme/app_theme.dart';
 import 'package:knowledge_engine_mobile/core/theme/theme_controller.dart';
+import 'package:knowledge_engine_mobile/core/widgets/answer_text.dart';
 import 'package:knowledge_engine_mobile/core/widgets/directional_icon.dart';
 import 'package:knowledge_engine_mobile/features/agent/presentation/providers/agent_provider.dart';
 import 'package:knowledge_engine_mobile/features/auth/presentation/pages/login_page.dart';
@@ -281,6 +282,47 @@ void main() {
       );
       expect(own, findsNWidgets(flips));
     }
+  });
+
+  test('a deleted conversation leaves the list', () async {
+    reply = (options) => options.method == 'DELETE'
+        ? jsonReply(200, {'signal': 'agent_session_deleted', 'session_id': 5})
+        : jsonReply(200, {
+            'signal': 'agent_sessions_success',
+            'sessions': [
+              {'session_id': 5, 'project_id': 1, 'title': 'five'},
+              {'session_id': 4, 'project_id': 1, 'title': 'four'},
+            ],
+          });
+    final container = signedIn();
+    final provider = agentNotifierProvider(1);
+    container.listen(provider, (_, _) {});
+    await container.read(provider.future);
+    final notifier = container.read(provider.notifier);
+    await notifier.loadSessions();
+    expect(container.read(agentStateProvider(1)).sessions, hasLength(2));
+    await notifier.deleteSession(5);
+    final state = container.read(agentStateProvider(1));
+    expect(state.sessions.map((s) => s.sessionId), [4]);
+    expect(state.sessionsError, isNull);
+  });
+
+  test('answers show styled text, not Markdown marks', () {
+    final span = answerSpan(
+      '## Hours\n* **Friday:** Closed\n- 2 * 3 stays\nplain',
+      const TextStyle(),
+    );
+    expect(span.toPlainText(), 'Hours\n• Friday: Closed\n• 2 * 3 stays\nplain');
+    final bold = <String>[];
+    span.visitChildren((s) {
+      if (s is TextSpan && s.style?.fontWeight == FontWeight.w700) {
+        bold.add(s.text!.trim());
+      }
+      return true;
+    });
+    expect(bold.where((t) => t.isNotEmpty), ['Hours', 'Friday:']);
+    expect(contentDirection('The clinic opens at 9'), TextDirection.ltr);
+    expect(contentDirection('تفتح العيادة الساعة 9'), TextDirection.rtl);
   });
 
   testWidgets('swiping a project away asks before erasing it', (tester) async {

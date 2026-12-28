@@ -3,6 +3,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../../core/widgets/answer_text.dart';
 import '../../../../l10n/l10n.dart';
 import '../../../feedback/presentation/widgets/feedback_bar.dart';
 import '../providers/rag_provider.dart';
@@ -66,13 +67,16 @@ class AnswerDisplayWidget extends ConsumerWidget {
               label: context.l10n.a11yAnswer(response.answer),
               liveRegion: state.isAnswering,
               child: ExcludeSemantics(
-                child: SelectableText(
-                  response.answer,
-                  style: TextStyle(
-                    color: Theme.of(context).textTheme.bodyLarge?.color,
-                    fontSize: 14.sp,
-                    height: 1.7,
+                child: SelectableText.rich(
+                  answerSpan(
+                    response.answer,
+                    TextStyle(
+                      color: Theme.of(context).textTheme.bodyLarge?.color,
+                      fontSize: 14.sp,
+                      height: 1.7,
+                    ),
                   ),
+                  textDirection: contentDirection(response.answer),
                 ),
               ),
             ),
