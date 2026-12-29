@@ -36,6 +36,7 @@ final List<String Function(AppLocalizations)> translatableMessages = [
   (l) => l.msgDontHavePermission,
   (l) => l.msgCouldntFindWhatRequested,
   (l) => l.msgServerErrorMoment,
+  (l) => l.msgAnswerCutOff,
   (l) => l.msgMicrophoneAccessOffEnableSystem,
   (l) => l.msgRecordingAvailableOnDevice,
   (l) => l.msgCouldStartRecording,

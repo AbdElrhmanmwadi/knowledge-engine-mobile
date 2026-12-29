@@ -1027,6 +1027,9 @@ class AppLocalizationsEn extends AppLocalizations {
       'Server error. Please try again in a moment.';
 
   @override
+  String get msgAnswerCutOff => 'The answer was cut off. Please try again.';
+
+  @override
   String get msgMicrophoneAccessOffEnableSystem =>
       'Microphone access is off. Enable it in system settings.';
 

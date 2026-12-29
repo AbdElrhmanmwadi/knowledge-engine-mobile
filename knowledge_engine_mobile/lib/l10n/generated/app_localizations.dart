@@ -1880,6 +1880,12 @@ abstract class AppLocalizations {
   /// **'Server error. Please try again in a moment.'**
   String get msgServerErrorMoment;
 
+  /// No description provided for @msgAnswerCutOff.
+  ///
+  /// In en, this message translates to:
+  /// **'The answer was cut off. Please try again.'**
+  String get msgAnswerCutOff;
+
   /// No description provided for @msgMicrophoneAccessOffEnableSystem.
   ///
   /// In en, this message translates to:

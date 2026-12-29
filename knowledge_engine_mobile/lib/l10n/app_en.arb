@@ -523,6 +523,7 @@
   "msgDontHavePermission": "You don’t have permission to do that.",
   "msgCouldntFindWhatRequested": "We couldn’t find what you requested.",
   "msgServerErrorMoment": "Server error. Please try again in a moment.",
+  "msgAnswerCutOff": "The answer was cut off. Please try again.",
   "msgMicrophoneAccessOffEnableSystem": "Microphone access is off. Enable it in system settings.",
   "msgRecordingAvailableOnDevice": "Recording is not available on this device.",
   "msgCouldStartRecording": "Could not start recording.",

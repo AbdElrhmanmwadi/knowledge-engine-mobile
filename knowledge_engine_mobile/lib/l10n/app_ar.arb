@@ -297,6 +297,7 @@
   "msgDontHavePermission": "ليست لديك صلاحية لهذا الإجراء.",
   "msgCouldntFindWhatRequested": "لم نعثر على ما طلبته.",
   "msgServerErrorMoment": "خطأ في الخادم. حاول مرة أخرى بعد قليل.",
+  "msgAnswerCutOff": "انقطعت الإجابة قبل أن تكتمل. حاول مرة أخرى.",
   "msgMicrophoneAccessOffEnableSystem": "إمكانية استخدام الميكروفون متوقفة. فعّلها في إعدادات النظام.",
   "msgRecordingAvailableOnDevice": "التسجيل غير متاح على هذا الجهاز.",
   "msgCouldStartRecording": "تعذّر بدء التسجيل.",

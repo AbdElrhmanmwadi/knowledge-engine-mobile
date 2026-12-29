@@ -142,6 +142,26 @@ void main() {
     ]);
   });
 
+  test('an answer that stops early is reported, not shown as finished', () async {
+    reply = (_) => ResponseBody.fromString(
+      'event: meta\ndata: {"session_id":1,"sources":[]}\n\n'
+      'event: delta\ndata: {"text":"about 144"}\n\n',
+      200,
+      headers: {
+        Headers.contentTypeHeader: ['text/event-stream'],
+      },
+    );
+    final container = signedIn();
+    final provider = agentNotifierProvider(1);
+    container.listen(provider, (_, _) {});
+    final notifier = container.read(provider.notifier)..updateInput('How big?');
+    await notifier.sendMessage();
+    final state = container.read(provider).value!;
+    expect(state.messages.last.content, 'about 144');
+    expect(state.isSending, isFalse);
+    expect(state.errorMessage, 'The answer was cut off. Please try again.');
+  });
+
   test('a session rejected at start forgets recent projects', () async {
     FlutterSecureStorage.setMockInitialValues({
       for (final key in ['auth_access_token', 'auth_refresh_token']) key: 'old',

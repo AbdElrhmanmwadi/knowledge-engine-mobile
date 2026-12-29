@@ -9,6 +9,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 import '../../../../core/config/app_config.dart';
 import '../../../../core/config/constants.dart';
+import '../../../../core/models/project_file.dart';
 import '../../../../core/models/translation_job_create_response.dart';
 import '../../../../core/models/translation_job_status_response.dart';
 import '../../../../core/network/user_friendly_error.dart';
@@ -449,7 +450,9 @@ class TranslationNotifier extends AsyncNotifier<TranslationState> {
           (download.filename?.trim().isNotEmpty ?? false)
               ? download.filename!.trim()
               : 'translated_$jobId.bin';
-      final safeName = _sanitizeFileName(rawName);
+      final safeName = _sanitizeFileName(
+        ProjectFile.displayNameOf(ProjectFile.displayNameOf(rawName)),
+      );
       final outPath = p.join(dir.path, safeName);
 
       final outFile = File(outPath);

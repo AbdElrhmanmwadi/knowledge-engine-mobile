@@ -1029,6 +1029,9 @@ class AppLocalizationsAr extends AppLocalizations {
   String get msgServerErrorMoment => 'خطأ في الخادم. حاول مرة أخرى بعد قليل.';
 
   @override
+  String get msgAnswerCutOff => 'انقطعت الإجابة قبل أن تكتمل. حاول مرة أخرى.';
+
+  @override
   String get msgMicrophoneAccessOffEnableSystem =>
       'إمكانية استخدام الميكروفون متوقفة. فعّلها في إعدادات النظام.';
 

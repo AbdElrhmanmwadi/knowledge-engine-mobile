@@ -261,12 +261,8 @@ class AgentNotifier extends AsyncNotifier<AgentState> {
 
       if (epoch != _epoch) return;
 
-      // Finalize only if the stream ended without an explicit `done` event,
-      // so we don't clobber the authoritative answer.
-      if (!finalized) {
-        _writeAssistant(assistantIndex,
-            content: answer.toString(), sources: sources, streaming: false);
-      }
+      // Every finished answer ends with `done`; without it the answer was cut.
+      if (!finalized) throw const _AgentStreamException('stream ended early');
       _update(_currentState.copyWith(sessionId: sessionId, isSending: false));
     } catch (error) {
       if (epoch != _epoch) return;
@@ -364,6 +360,7 @@ class AgentNotifier extends AsyncNotifier<AgentState> {
     final cancelled = error is ApiException && error.code == 'CANCELLED';
     final messages = <ChatMessage>[..._currentState.messages];
     var unanswered = '';
+    var fallback = 'The question could not be answered. Please try again.';
 
     if (assistantIndex >= 0 && assistantIndex < messages.length) {
       final partial = messages[assistantIndex];
@@ -376,6 +373,7 @@ class AgentNotifier extends AsyncNotifier<AgentState> {
         }
       } else {
         // Keep the partial answer, just stop the streaming state.
+        fallback = 'The answer was cut off. Please try again.';
         messages[assistantIndex] = ChatMessage(
           role: 'assistant',
           content: partial.content,
@@ -392,7 +390,7 @@ class AgentNotifier extends AsyncNotifier<AgentState> {
           ? null
           : UserFriendlyError.message(
               error,
-              fallback: 'The question could not be answered. Please try again.',
+              fallback: fallback,
             ),
     ));
   }
