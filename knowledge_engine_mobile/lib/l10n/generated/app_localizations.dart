@@ -1880,6 +1880,24 @@ abstract class AppLocalizations {
   /// **'Server error. Please try again in a moment.'**
   String get msgServerErrorMoment;
 
+  /// No description provided for @msgAiLimit.
+  ///
+  /// In en, this message translates to:
+  /// **'The AI service has reached its usage limit. Please try again later.'**
+  String get msgAiLimit;
+
+  /// No description provided for @msgAiDown.
+  ///
+  /// In en, this message translates to:
+  /// **'The AI service is not available right now. Please try again later.'**
+  String get msgAiDown;
+
+  /// No description provided for @msgNoTextInFile.
+  ///
+  /// In en, this message translates to:
+  /// **'No text could be read from this file.'**
+  String get msgNoTextInFile;
+
   /// No description provided for @msgAnswerCutOff.
   ///
   /// In en, this message translates to:

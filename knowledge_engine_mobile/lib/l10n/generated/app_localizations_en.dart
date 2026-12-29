@@ -1027,6 +1027,17 @@ class AppLocalizationsEn extends AppLocalizations {
       'Server error. Please try again in a moment.';
 
   @override
+  String get msgAiLimit =>
+      'The AI service has reached its usage limit. Please try again later.';
+
+  @override
+  String get msgAiDown =>
+      'The AI service is not available right now. Please try again later.';
+
+  @override
+  String get msgNoTextInFile => 'No text could be read from this file.';
+
+  @override
   String get msgAnswerCutOff => 'The answer was cut off. Please try again.';
 
   @override

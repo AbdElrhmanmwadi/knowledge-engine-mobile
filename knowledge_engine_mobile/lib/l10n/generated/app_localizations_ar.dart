@@ -1029,6 +1029,16 @@ class AppLocalizationsAr extends AppLocalizations {
   String get msgServerErrorMoment => 'خطأ في الخادم. حاول مرة أخرى بعد قليل.';
 
   @override
+  String get msgAiLimit =>
+      'وصلت خدمة الذكاء الاصطناعي إلى حد الاستخدام. حاول لاحقًا.';
+
+  @override
+  String get msgAiDown => 'خدمة الذكاء الاصطناعي غير متاحة الآن. حاول لاحقًا.';
+
+  @override
+  String get msgNoTextInFile => 'لم نتمكن من قراءة أي نص في هذا الملف.';
+
+  @override
   String get msgAnswerCutOff => 'انقطعت الإجابة قبل أن تكتمل. حاول مرة أخرى.';
 
   @override

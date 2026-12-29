@@ -90,7 +90,7 @@ class TranslationStatusCard extends ConsumerWidget {
           if (result.isNotEmpty)
             Text(
               // Named after the stored original, so it carries two prefixes.
-              ProjectFile.displayNameOf(ProjectFile.displayNameOf(result)),
+              ProjectFile.displayNameOf(result),
               style: context.text.bodyMedium,
             ),
           if (!completed && !failed) ...[

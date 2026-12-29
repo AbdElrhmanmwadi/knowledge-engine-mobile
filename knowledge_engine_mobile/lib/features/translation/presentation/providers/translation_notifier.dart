@@ -1,6 +1,8 @@
 import 'dart:async';
 import 'dart:io';
+import 'dart:typed_data';
 
+import 'package:file_picker/file_picker.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:open_filex/open_filex.dart';
 import 'package:path/path.dart' as p;
@@ -9,7 +11,6 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 import '../../../../core/config/app_config.dart';
 import '../../../../core/config/constants.dart';
-import '../../../../core/models/project_file.dart';
 import '../../../../core/models/translation_job_create_response.dart';
 import '../../../../core/models/translation_job_status_response.dart';
 import '../../../../core/network/user_friendly_error.dart';
@@ -450,9 +451,7 @@ class TranslationNotifier extends AsyncNotifier<TranslationState> {
           (download.filename?.trim().isNotEmpty ?? false)
               ? download.filename!.trim()
               : 'translated_$jobId.bin';
-      final safeName = _sanitizeFileName(
-        ProjectFile.displayNameOf(ProjectFile.displayNameOf(rawName)),
-      );
+      final safeName = _sanitizeFileName(rawName);
       final outPath = p.join(dir.path, safeName);
 
       final outFile = File(outPath);
@@ -464,8 +463,16 @@ class TranslationNotifier extends AsyncNotifier<TranslationState> {
         lastDownloadedPath: outPath,
       ));
 
-      await OpenFilex.open(outPath);
-      return outPath;
+      final opened = await OpenFilex.open(outPath);
+      if (opened.type == ResultType.done) {
+        return outPath;
+      }
+      // Without an app for this file type the copy would stay in the app's own
+      // folder, where nobody can reach it: let the reader choose a place.
+      return await FilePicker.saveFile(
+        fileName: safeName,
+        bytes: Uint8List.fromList(download.bytes),
+      );
     } catch (e) {
       _updateState(_currentState.copyWith(
         isDownloading: false,
