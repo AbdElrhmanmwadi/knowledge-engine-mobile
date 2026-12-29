@@ -6,6 +6,11 @@ import 'api_response_base.dart';
 /// [fileName] is the stored unique identifier the backend uses for every
 /// other per-file operation (process, delete, translate), NOT a display name.
 class ProjectFile {
+  /// The name without the 12 random characters the backend puts in front of it
+  /// to keep stored files apart.
+  static String displayNameOf(String storedName) =>
+      storedName.replaceFirst(RegExp(r'^[a-z0-9]{12}_(?=.)'), '');
+
   const ProjectFile({
     required this.fileId,
     required this.fileName,
@@ -14,6 +19,8 @@ class ProjectFile {
     this.createdAt,
     this.updatedAt,
   });
+
+  String get displayName => displayNameOf(fileName);
 
   final int fileId;
   final String fileName;

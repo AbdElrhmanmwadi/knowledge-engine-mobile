@@ -1,11 +1,11 @@
 {
-    "name": "knowledge_engine_mobile",
-    "short_name": "knowledge_engine_mobile",
+    "name": "Voxora",
+    "short_name": "Voxora",
     "start_url": ".",
     "display": "standalone",
-    "background_color": "#0175C2",
-    "theme_color": "#0175C2",
-    "description": "A new Flutter project.",
+    "background_color": "#063F3A",
+    "theme_color": "#063F3A",
+    "description": "Chat with your documents.",
     "orientation": "portrait-primary",
     "prefer_related_applications": false,
     "icons": [

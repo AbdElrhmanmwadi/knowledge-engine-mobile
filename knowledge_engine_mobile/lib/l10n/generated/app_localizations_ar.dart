@@ -9,15 +9,10 @@ class AppLocalizationsAr extends AppLocalizations {
   AppLocalizationsAr([String locale = 'ar']) : super(locale);
 
   @override
-  String get appTitle => 'محرك المعرفة';
+  String get appTitle => 'Voxora';
 
   @override
   String get error => 'خطأ';
-
-  @override
-  String errorWithMessage(Object message) {
-    return 'خطأ: $message';
-  }
 
   @override
   String get goToProjects => 'الانتقال إلى المشاريع';
@@ -29,15 +24,6 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get language => 'اللغة';
-
-  @override
-  String get systemLanguage => 'لغة النظام';
-
-  @override
-  String get english => 'الإنجليزية';
-
-  @override
-  String get arabic => 'العربية';
 
   @override
   String get themeLight => 'فاتح';
@@ -79,10 +65,7 @@ class AppLocalizationsAr extends AppLocalizations {
       'تنقل بين البحث والترجمة والصوت من مساحة عمل واحدة مركزة.';
 
   @override
-  String get openProject => 'فتح مشروع';
-
-  @override
-  String get recentProjects => 'المشاريع الأخيرة';
+  String get openProject => 'فتح المشروع';
 
   @override
   String get yourProjects => 'مشاريعك';
@@ -97,10 +80,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get retry => 'إعادة المحاولة';
 
   @override
-  String get tapToOpen => 'اضغط للفتح';
-
-  @override
-  String get projectId => 'معرّف المشروع';
+  String get projectId => 'رقم المشروع';
 
   @override
   String get projectIdHint => 'مثال: 42';
@@ -109,40 +89,23 @@ class AppLocalizationsAr extends AppLocalizations {
   String get clear => 'مسح';
 
   @override
-  String get opening => 'جارٍ الفتح...';
-
-  @override
-  String get knowledgeEngineUpper => 'محرك المعرفة';
-
-  @override
-  String get projectsHeroTitle => 'مشاريعك\nفي لمحة';
-
-  @override
-  String get projectsHeroSubtitle => 'أدخل معرّف مشروع أو اختر مشروعًا حديثًا';
-
-  @override
   String couldNotDeleteProject(int id) {
     return 'تعذر حذف المشروع $id.';
   }
 
   @override
-  String errorLoadingRecentProjects(Object message) {
-    return 'حدث خطأ أثناء تحميل المشاريع الأخيرة: $message';
+  String projectNumber(Object id) {
+    return 'المشروع $id';
   }
 
   @override
-  String get noRecentProjects => 'لا توجد مشاريع حديثة بعد';
-
-  @override
-  String get openProjectAbove => 'افتح مشروعًا أعلاه ليظهر هنا';
-
-  @override
-  String projectNumber(int id) {
-    return 'المشروع رقم $id';
+  String deleteProjectConfirmTitle(Object id) {
+    return 'حذف المشروع $id؟';
   }
 
   @override
-  String get tapToOpenSwipeToDelete => 'اضغط للفتح · اسحب للحذف';
+  String get deleteProjectConfirmBody =>
+      'ستُحذف ملفاته وفهرسه وإجاباته نهائيًا.';
 
   @override
   String get delete => 'حذف';
@@ -151,33 +114,16 @@ class AppLocalizationsAr extends AppLocalizations {
   String get documents => 'المستندات';
 
   @override
-  String projectBadge(int id) {
-    return 'المشروع $id';
-  }
+  String get stepUpload => 'الرفع';
 
   @override
-  String get ready => 'جاهز';
+  String get stepPrepare => 'قراءة النص وتقسيمه';
 
   @override
-  String addYourDocuments(Object projectId) {
-    return 'أضف$projectIdمستنداتك';
-  }
+  String get stepIndex => 'جعله قابلًا للبحث';
 
   @override
-  String get uploadPrepareIndexSubtitle =>
-      'رفع · تجهيز · فهرسة إلى قاعدة المعرفة';
-
-  @override
-  String get stepUpload => 'رفع';
-
-  @override
-  String get stepPrepare => 'تحضير';
-
-  @override
-  String get stepIndex => 'فهرسة';
-
-  @override
-  String get chooseFile => 'اختر ملف';
+  String get chooseFile => 'اختر ملفًا';
 
   @override
   String get selectFileToTranslate => 'اختر ملفًا للترجمة';
@@ -189,19 +135,13 @@ class AppLocalizationsAr extends AppLocalizations {
   String get couldNotLoadFiles => 'تعذّر تحميل ملفات هذا المشروع.';
 
   @override
-  String get statusLogCopied => 'تم نسخ سجل الحالة.';
+  String get synthesize => 'إنشاء الصوت';
 
   @override
-  String get synthesize => 'تحويل إلى كلام';
-
-  @override
-  String get pickAudioFile => 'اختر ملف صوتي';
+  String get pickAudioFile => 'اختر ملفًا صوتيًا';
 
   @override
   String get copy => 'نسخ';
-
-  @override
-  String get promptCopied => 'تم نسخ الموجه إلى الحافظة.';
 
   @override
   String secondsWithCount(Object s) {
@@ -212,82 +152,17 @@ class AppLocalizationsAr extends AppLocalizations {
   String get askPageTitle => 'اسأل وابحث';
 
   @override
-  String get askLeftLabel => 'بحث';
-
-  @override
-  String get askRightLabel => 'اسأل الذكاء الاصطناعي';
-
-  @override
-  String askHeroTitle(Object projectId) {
-    return 'ابحث واسأل عبر$projectIdمعرفتك';
-  }
-
-  @override
-  String get askHeroSubtitle => 'ابحث في مستنداتك واحصل على إجابات';
-
-  @override
-  String get workspaceTitle => 'مساحة العمل';
-
-  @override
-  String get dashboardPrompt => 'ماذا تريد أن تفعل؟';
-
-  @override
-  String get featureDocumentsDesc => 'رفع وفهرسة الملفات';
-
-  @override
-  String get featureAskDesc => 'ابحث واحصل على إجابات';
-
-  @override
-  String get featureVoiceTitle => 'الصوت';
-
-  @override
-  String get featureVoiceDesc => 'تحدث، نسخ، استمع';
-
-  @override
-  String get featureTranslateDesc => 'ترجم وحمل';
-
-  @override
-  String projectReadyTitle(Object projectId) {
-    return 'مشروعك$projectIdجاهز';
-  }
-
-  @override
-  String get projectReadySubtitle => 'اختر ما تريد فعله بعد.';
-
-  @override
-  String get voiceTitle => 'استوديو الصوت';
-
-  @override
   String get micAccessOff =>
       'إمكانية استخدام الميكروفون متوقفة. فعّلها في إعدادات النظام.';
-
-  @override
-  String get audioSource => 'مصدر الصوت';
 
   @override
   String get settings => 'الإعدادات';
 
   @override
-  String get ragLimit => 'عدد المصادر المستخدمة';
+  String get speechToText => 'تحويله إلى نص';
 
   @override
-  String get actions => 'الإجراءات';
-
-  @override
-  String speechToText(Object projectId) {
-    return 'النص$projectIdمن الكلام';
-  }
-
-  @override
-  String voiceChat(Object projectId) {
-    return 'دردشة$projectIdصوتية';
-  }
-
-  @override
-  String get textToSpeech => 'نص إلى كلام';
-
-  @override
-  String get ttsHint => 'أدخل نصًا للتوليد…';
+  String get textToSpeech => 'قراءة نص بصوت';
 
   @override
   String get transcript => 'النص';
@@ -296,108 +171,38 @@ class AppLocalizationsAr extends AppLocalizations {
   String get answerLabel => 'الإجابة';
 
   @override
-  String get fileTranslationTitle => 'ترجمة الملفات';
-
-  @override
-  String translateHeroTitle(Object projectId) {
-    return 'ترجم$projectIdملفات المشروع';
-  }
-
-  @override
-  String get translateHeroSubtitle =>
-      'إنشاء مهام · تتبع التقدّم · تنزيل النتائج';
-
-  @override
-  String get languageExample => 'مثال: en';
-
-  @override
-  String get uploadFile => 'رفع الملف';
-
-  @override
-  String chooseSupportedFileInstruction(int id) {
-    return 'اختر ملفًا مدعومًا وارفعه إلى المشروع $id.';
-  }
-
-  @override
-  String get uploading => 'جارٍ الرفع…';
-
-  @override
-  String get upload => 'رفع';
-
-  @override
-  String get noFileSelectedYet => 'لم يتم اختيار ملف بعد.';
-
-  @override
-  String get fileIdLabel => 'معرّف الملف';
-
-  @override
   String get done => 'تم';
-
-  @override
-  String get statusLog => 'سجل الحالة';
-
-  @override
-  String get noActivityYet => 'لا توجد نشاطات بعد.';
-
-  @override
-  String get actionsWillAppear => 'ستظهر الإجراءات هنا مع الطوابع الزمنية.';
-
-  @override
-  String get debugInfo => 'معلومات التصحيح';
-
-  @override
-  String get fullPrompt => 'النص الكامل';
-
-  @override
-  String get chatHistory => 'سجل الدردشة';
-
-  @override
-  String get chatHistoryCopied => 'تم نسخ سجل الدردشة إلى الحافظة.';
-
-  @override
-  String get dotSeparator => '·';
 
   @override
   String get recording => 'جارٍ التسجيل…';
 
   @override
-  String get tapToRecord => 'انقر للتسجيل';
+  String get tapToRecord => 'اضغط للتسجيل';
 
   @override
   String get pressStopWhenDone => 'اضغط إيقاف عند الانتهاء';
 
   @override
-  String get orPickAnAudioFileBelow => 'أو اختر ملف صوتي أدناه';
+  String get stop => 'إيقاف';
 
   @override
-  String get stop => 'إيقاف';
+  String get send => 'إرسال';
 
   @override
   String get play => 'تشغيل';
 
   @override
-  String get playLastVoiceReplyTooltip => 'تشغيل آخر رد صوتي فقط';
+  String get searchKnowledge => 'البحث في المستندات';
 
   @override
-  String get searchKnowledge => 'بحث المعرفة';
+  String get searchQuery => 'عمّ تبحث؟';
 
   @override
-  String searchRunAgainstProject(int id) {
-    return 'ابحث في مستندات المشروع $id.';
-  }
+  String get resultLimit => 'عدد النتائج';
 
   @override
-  String get searchQuery => 'استعلام البحث';
-
-  @override
-  String get searchHint => 'ابحث عن موضوع أو كلمة…';
-
-  @override
-  String get resultLimit => 'حد النتائج';
-
-  @override
-  String rangeLimit(Object min, Object max) {
-    return 'النطاق: $min–$max';
+  String rangeLimit(int min, int max) {
+    return 'من $min إلى $max';
   }
 
   @override
@@ -407,21 +212,10 @@ class AppLocalizationsAr extends AppLocalizations {
   String get searching => 'جارٍ البحث…';
 
   @override
-  String get askAi => 'اسأل الذكاء الاصطناعي';
-
-  @override
-  String askQuestionAboutProject(int id) {
-    return 'اطرح سؤالًا عن مستنداتك في المشروع $id.';
-  }
+  String get askAi => 'اطرح سؤالًا';
 
   @override
   String get yourQuestion => 'سؤالك';
-
-  @override
-  String get askHint => 'اطرح أي شيء عن معرفتك المرفوعة…';
-
-  @override
-  String get retrievedChunksLimit => 'عدد المصادر المستخدمة';
 
   @override
   String get thinking => 'جارٍ التفكير…';
@@ -430,74 +224,40 @@ class AppLocalizationsAr extends AppLocalizations {
   String get ask => 'اسأل';
 
   @override
-  String get searchResultsTitle => 'نتائج البحث';
+  String get searchResultsTitle => 'النتائج';
 
   @override
   String get noMatchingChunks => 'لا توجد نتائج مطابقة.';
 
   @override
-  String resultsForQuery(Object count, Object query) {
-    return '$count نتيجة لـ \"$query\".';
+  String resultsForQuery(int count, String query) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count نتيجة',
+      many: '$count نتيجة',
+      few: '$count نتائج',
+      two: 'نتيجتان',
+      one: 'نتيجة واحدة',
+      zero: 'لا نتائج',
+    );
+    return '$_temp0 عن «$query»';
   }
-
-  @override
-  String ms(Object ms) {
-    return '$ms مل';
-  }
-
-  @override
-  String get hideDetails => 'إخفاء التفاصيل';
-
-  @override
-  String get showDetails => 'عرض التفاصيل';
-
-  @override
-  String get metadata => 'البيانات الوصفية';
-
-  @override
-  String get createJob => 'إنشاء مهمة';
-
-  @override
-  String submitTranslationRequest(int id) {
-    return 'أرسل طلب ترجمة لملف في المشروع $id.';
-  }
-
-  @override
-  String get fileId => 'معرّف الملف';
-
-  @override
-  String get createdJob => 'المهمة المنشأة';
 
   @override
   String get translationStatus => 'حالة الترجمة';
 
   @override
-  String get trackLatestTranslation => 'سنُتابع أحدث طلب ترجمة لك.';
+  String get advanced => 'خيارات متقدمة';
 
   @override
-  String get advanced => 'متقدم';
+  String get sourceLanguage => 'الترجمة من';
 
   @override
-  String get lookUpById => 'ابحث عن طلب مختلف بواسطة المعرّف';
-
-  @override
-  String get languagesLabel => 'اللغات';
-
-  @override
-  String get sourceLanguage => 'لغة المصدر';
-
-  @override
-  String get targetLanguage => 'لغة الهدف';
+  String get targetLanguage => 'الترجمة إلى';
 
   @override
   String get updateKnowledgeBase => 'تحديث قاعدة المعرفة';
-
-  @override
-  String get finishPreparingDocument => 'انهِ تحضير المستند أولًا.';
-
-  @override
-  String get makeDocumentAvailable =>
-      'يجعل المستند المُعد متاحًا للبحث والإجابات.';
 
   @override
   String get fullRebuild => 'إعادة بناء كاملة';
@@ -506,34 +266,10 @@ class AppLocalizationsAr extends AppLocalizations {
   String get fullRebuildSubtitle => 'يعيد بناء قاعدة المعرفة من الصفر (أبطأ).';
 
   @override
-  String get indexing => 'جارٍ الفهرسة…';
-
-  @override
-  String get updateKnowledgeBaseLabel => 'تحديث قاعدة المعرفة';
-
-  @override
   String get creating => 'جارٍ الإنشاء…';
 
   @override
-  String get jobCreatedHeader => 'تم إنشاء المهمة';
-
-  @override
-  String get statusLabel => 'الحالة';
-
-  @override
-  String get assetLabel => 'الموارد';
-
-  @override
-  String get routeLabel => 'المسار';
-
-  @override
-  String get refreshStatus => 'تحديث الحالة';
-
-  @override
   String get checking => 'جارٍ التحقق…';
-
-  @override
-  String get refreshNow => 'تحديث الآن';
 
   @override
   String get refreshIntervalLabel => 'فاصل التحديث';
@@ -542,18 +278,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get keepUpdatingAutomatically => 'استمر بالتحديث تلقائيًا';
 
   @override
-  String refreshEverySeconds(Object s) {
-    return 'التحديث كل $s ثانية حتى الاكتمال';
-  }
-
-  @override
   String get prepareDocument => 'تحضير المستند';
-
-  @override
-  String get uploadFirstToUnlock => 'ارفع ملفًا أولًا لفتح هذه الخطوة.';
-
-  @override
-  String get preparesYourDocument => 'يُعد مستندك للبحث والإجابة.';
 
   @override
   String get replacePreviousPreparation => 'استبدال التحضير السابق';
@@ -567,25 +292,6 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get overlapSize => 'تداخل المقاطع';
-
-  @override
-  String get onlyChangeIfKnow =>
-      'غيّر هذه القيم فقط إذا عرفت ما الذي تحسّن من أجله.';
-
-  @override
-  String get preparing => 'جارٍ التحضير…';
-
-  @override
-  String get prepareDocumentLabel => 'تحضير المستند';
-
-  @override
-  String get processingComplete => 'اكتمل المعالجة';
-
-  @override
-  String get chunksInserted => 'المقاطع المضافة';
-
-  @override
-  String get filesProcessed => 'الملفات المعالجة';
 
   @override
   String get loginTitle => 'مرحبًا بعودتك';
@@ -618,7 +324,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get registerTitle => 'إنشاء حساب';
 
   @override
-  String get registerSubtitle => 'أنشئ حسابك في محرك المعرفة';
+  String get registerSubtitle => 'أنشئ حسابك في Voxora';
 
   @override
   String get username => 'اسم المستخدم';
@@ -785,16 +491,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get authErrorGeneric => 'حدث خطأ ما. يرجى المحاولة مرة أخرى.';
 
   @override
-  String get agentTitle => 'الوكيل';
-
-  @override
-  String get agentSubtitle => 'إجابات تحادثية مع ذاكرة';
-
-  @override
-  String get agentInputHint => 'راسل الوكيل…';
-
-  @override
-  String get agentSend => 'إرسال';
+  String get agentInputHint => 'اكتب سؤالك…';
 
   @override
   String get agentNewChat => 'محادثة جديدة';
@@ -806,16 +503,10 @@ class AppLocalizationsAr extends AppLocalizations {
   String get agentNoSessions => 'لا توجد محادثات بعد';
 
   @override
-  String get agentEmptyTitle => 'اسأل الوكيل أي شيء';
+  String get agentEmptyTitle => 'اسأل عن مستنداتك';
 
   @override
   String get agentEmptyBody => 'يجيب من مستندات مشروعك ويتذكر سياق المحادثة.';
-
-  @override
-  String get agentThinking => 'يفكّر…';
-
-  @override
-  String get agentSources => 'المصادر';
 
   @override
   String a11yYouMessage(Object message) {
@@ -840,12 +531,6 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get agentDeleteSessionBody => 'سيتم حذف هذه المحادثة نهائيًا.';
-
-  @override
-  String get featureAgentTitle => 'محادثة الوكيل';
-
-  @override
-  String get featureAgentDesc => 'محادثة بذاكرة عبر معرفتك';
 
   @override
   String get logout => 'تسجيل الخروج';
@@ -876,8 +561,613 @@ class AppLocalizationsAr extends AppLocalizations {
   String get feedbackCommentHint => 'ما الخطأ في الإجابة؟ (اختياري)';
 
   @override
-  String get feedbackSend => 'إرسال';
+  String get newProject => 'مشروع جديد';
 
   @override
-  String get feedbackError => 'تعذّر إرسال الملاحظة. حاول مرة أخرى.';
+  String get continueWithGoogle => 'المتابعة باستخدام Google';
+
+  @override
+  String get googleSignInFailed =>
+      'تعذّر تسجيل الدخول عبر Google. حاول مرة أخرى.';
+
+  @override
+  String get activityLog => 'ما حدث في هذه الصفحة';
+
+  @override
+  String get addAnotherDocument => 'إضافة مستند آخر';
+
+  @override
+  String get addDocument => 'إضافة مستند';
+
+  @override
+  String get addDocumentHint => 'اختر ملفًا ونجهّزه لتسأل عنه.';
+
+  @override
+  String get addToProject => 'إضافة إلى المشروع';
+
+  @override
+  String get adding => 'جارٍ الإضافة…';
+
+  @override
+  String get appearance => 'المظهر';
+
+  @override
+  String get askAiHint =>
+      'سؤال واحد وإجابة واحدة. للأسئلة المتتابعة استخدم المحادثة.';
+
+  @override
+  String get askByVoice => 'اسأل بصوتك';
+
+  @override
+  String get askByVoiceHint =>
+      'سجّل سؤالًا أو اختر ملفًا صوتيًا، ثم احصل على إجابة أو على نص الكلام.';
+
+  @override
+  String get backToProjects => 'العودة إلى المشاريع';
+
+  @override
+  String get change => 'تغيير';
+
+  @override
+  String get chatNeedsDocuments => 'أضف مستندًا أولًا';
+
+  @override
+  String get chatNeedsDocumentsBody =>
+      'الإجابات تأتي من مستندات هذا المشروع، ولا توجد فيه مستندات بعد.';
+
+  @override
+  String get continueAdding => 'متابعة';
+
+  @override
+  String get copied => 'تم النسخ';
+
+  @override
+  String createdOn(String date) {
+    return 'أُنشئ في $date';
+  }
+
+  @override
+  String get creatingAudio => 'جارٍ إنشاء الصوت…';
+
+  @override
+  String get defaultsWork => 'الإعدادات المعتادة تناسب معظم المستندات.';
+
+  @override
+  String get deleting => 'جارٍ الحذف…';
+
+  @override
+  String get documentReady => 'المستند جاهز، ويمكنك السؤال عنه الآن.';
+
+  @override
+  String get download => 'تنزيل';
+
+  @override
+  String get downloading => 'جارٍ التنزيل…';
+
+  @override
+  String get findTranslation => 'البحث عن ترجمة سابقة';
+
+  @override
+  String get getVoiceAnswer => 'احصل على إجابة صوتية';
+
+  @override
+  String get hideTranslation => 'إخفاء هذه الترجمة';
+
+  @override
+  String get languageAr => 'العربية';
+
+  @override
+  String get languageDe => 'الألمانية';
+
+  @override
+  String get languageEn => 'الإنجليزية';
+
+  @override
+  String get languageEs => 'الإسبانية';
+
+  @override
+  String get languageFr => 'الفرنسية';
+
+  @override
+  String get languageJa => 'اليابانية';
+
+  @override
+  String get languageKo => 'الكورية';
+
+  @override
+  String get languagePt => 'البرتغالية';
+
+  @override
+  String get languageRu => 'الروسية';
+
+  @override
+  String get languageZh => 'الصينية';
+
+  @override
+  String lastUpdated(String time) {
+    return 'آخر تحديث $time';
+  }
+
+  @override
+  String get listenToAnswer => 'استمع إلى الإجابة';
+
+  @override
+  String get modeAnswer => 'إجابة';
+
+  @override
+  String get modePassages => 'مقاطع من المستندات';
+
+  @override
+  String moreActionsFor(Object id) {
+    return 'إجراءات أخرى للمشروع $id';
+  }
+
+  @override
+  String get navAsk => 'اسأل';
+
+  @override
+  String get navChat => 'المحادثة';
+
+  @override
+  String get navTranslate => 'الترجمة';
+
+  @override
+  String get navVoice => 'الصوت';
+
+  @override
+  String get noAnswer => 'لم تصل إجابة. جرّب صياغة السؤال بطريقة أخرى.';
+
+  @override
+  String get noProjectsHint =>
+      'يجمع المشروع مستنداتك والأسئلة التي تطرحها عنها.';
+
+  @override
+  String get openByNumber => 'فتح برقم المشروع';
+
+  @override
+  String get openSettings => 'فتح الإعدادات';
+
+  @override
+  String get options => 'خيارات';
+
+  @override
+  String pageNumber(String page) {
+    return 'الصفحة $page';
+  }
+
+  @override
+  String percent(int value) {
+    return '$value%';
+  }
+
+  @override
+  String projectDeleted(Object id) {
+    return 'تم حذف المشروع $id';
+  }
+
+  @override
+  String get projectFiles => 'ملفات هذا المشروع';
+
+  @override
+  String get recordingReady => 'التسجيل جاهز';
+
+  @override
+  String get refresh => 'تحديث';
+
+  @override
+  String get runOneStep => 'إعادة خطوة واحدة';
+
+  @override
+  String get searchKnowledgeHint => 'اعثر على أجزاء مستنداتك التي تطابق عبارة.';
+
+  @override
+  String sectionCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count مقطع',
+      many: '$count مقطعًا',
+      few: '$count مقاطع',
+      two: 'مقطعان',
+      one: 'مقطع واحد',
+      zero: 'لا مقاطع',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get sentToModel => 'ما أُرسل إلى النموذج';
+
+  @override
+  String get showLess => 'عرض أقل';
+
+  @override
+  String get showMore => 'عرض المزيد';
+
+  @override
+  String get showStatus => 'عرض الحالة';
+
+  @override
+  String sizeBytes(String size) {
+    return '$size بايت';
+  }
+
+  @override
+  String sizeKilobytes(String size) {
+    return '$size ك.ب';
+  }
+
+  @override
+  String sizeMegabytes(String size) {
+    return '$size م.ب';
+  }
+
+  @override
+  String sourceCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count مصدر',
+      many: '$count مصدرًا',
+      few: '$count مصادر',
+      two: 'مصدران',
+      one: 'مصدر واحد',
+      zero: 'لا مصادر',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get sourcesToUse => 'عدد المصادر المستخدمة';
+
+  @override
+  String get spokenLanguage => 'لغة الكلام';
+
+  @override
+  String get spokenLanguageHint =>
+      'رمز من حرفين مثل ar أو en. اتركه فارغًا للتعرف تلقائيًا.';
+
+  @override
+  String get startingTranslation => 'جارٍ البدء…';
+
+  @override
+  String get statusCompleted => 'مكتملة';
+
+  @override
+  String get statusFailed => 'فشلت';
+
+  @override
+  String get statusPending => 'بالانتظار';
+
+  @override
+  String get statusProcessing => 'قيد التنفيذ';
+
+  @override
+  String stepOf(int current, int total) {
+    return 'الخطوة $current من $total';
+  }
+
+  @override
+  String get supportedFiles => 'PDF أو DOCX أو TXT أو Markdown أو CSV أو HTML';
+
+  @override
+  String get technicalDetails => 'تفاصيل تقنية';
+
+  @override
+  String get textToRead => 'النص المراد قراءته';
+
+  @override
+  String get textToSpeechHint => 'اكتب نصًا واستمع إليه.';
+
+  @override
+  String get transcribing => 'جارٍ تحويل الكلام إلى نص…';
+
+  @override
+  String get translate => 'ترجم';
+
+  @override
+  String get translateFile => 'ترجمة ملف';
+
+  @override
+  String get translateFileHint =>
+      'اختر أحد ملفات المشروع واحصل على نسخة مترجمة.';
+
+  @override
+  String get translationFailed => 'تعذّر إكمال الترجمة. حاول مرة أخرى.';
+
+  @override
+  String translationNumber(Object number) {
+    return 'رقم الترجمة: $number';
+  }
+
+  @override
+  String get translationNumberLabel => 'رقم الترجمة';
+
+  @override
+  String get translationRunning =>
+      'يمكنك متابعة استخدام التطبيق في هذه الأثناء.';
+
+  @override
+  String get translationSaved => 'تم حفظ الترجمة';
+
+  @override
+  String get uploadOnly => 'رفع فقط (للترجمة)';
+
+  @override
+  String msgSegmentSizeRange(String min, String max) {
+    return 'يجب أن يكون حجم المقطع بين $min و$max.';
+  }
+
+  @override
+  String msgSegmentOverlapRange(String min, String max) {
+    return 'يجب أن يكون تداخل المقاطع بين $min و$max.';
+  }
+
+  @override
+  String msgNumberRange(String min, String max) {
+    return 'يجب أن يكون العدد بين $min و$max.';
+  }
+
+  @override
+  String msgSelected(String name) {
+    return 'تم اختيار $name';
+  }
+
+  @override
+  String msgUploading(String name) {
+    return 'جارٍ رفع $name';
+  }
+
+  @override
+  String msgUploaded(String name) {
+    return 'تم رفع $name';
+  }
+
+  @override
+  String msgPrepared(String count) {
+    return 'تم تحضير المستند، عدد المقاطع: $count';
+  }
+
+  @override
+  String get msgServerReturnedEmptyAudioResponse =>
+      'وصل رد صوتي فارغ من الخادم.';
+
+  @override
+  String get msgSegmentOverlapSmallerThanSegment =>
+      'يجب أن يكون تداخل المقاطع أصغر من حجم المقطع.';
+
+  @override
+  String get msgFileCannotReadOnDevice =>
+      'لا يمكن قراءة هذا الملف على هذا الجهاز. اختر ملفًا آخر.';
+
+  @override
+  String get msgFileTypeSupported => 'نوع الملف غير مدعوم.';
+
+  @override
+  String get msgFileListCouldOpened => 'تعذّر فتح قائمة الملفات.';
+
+  @override
+  String get msgChooseFileBeforeUploading => 'اختر ملفًا قبل الرفع.';
+
+  @override
+  String get msgUploadFailed => 'فشل الرفع. حاول مرة أخرى.';
+
+  @override
+  String get msgUploadFileFirst => 'ارفع ملفًا أولًا.';
+
+  @override
+  String get msgPreparingDocument => 'جارٍ تحضير المستند';
+
+  @override
+  String get msgDocumentCouldPrepared => 'تعذّر تحضير المستند. حاول مرة أخرى.';
+
+  @override
+  String get msgPrepareDocumentFirst => 'حضّر المستند أولًا.';
+
+  @override
+  String get msgUpdatingKnowledgeBase => 'جارٍ تحديث قاعدة المعرفة';
+
+  @override
+  String get msgDocumentReady => 'المستند جاهز';
+
+  @override
+  String get msgCouldntUpdateKnowledgeBase =>
+      'تعذّر تحديث قاعدة المعرفة. حاول مرة أخرى.';
+
+  @override
+  String get msgSegmentSizeNumber => 'يجب أن يكون حجم المقطع رقمًا.';
+
+  @override
+  String get msgSegmentOverlapNumber => 'يجب أن يكون تداخل المقاطع رقمًا.';
+
+  @override
+  String get msgCorrectSegmentSettings =>
+      'صحّح إعدادات المقاطع وحاول مرة أخرى.';
+
+  @override
+  String get msgEnterProjectNumber => 'أدخل رقم المشروع.';
+
+  @override
+  String get msgProjectNumber1More => 'يجب أن يكون رقم المشروع 1 أو أكثر.';
+
+  @override
+  String get msgCouldntCreateProject => 'تعذّر إنشاء المشروع. حاول مرة أخرى.';
+
+  @override
+  String get msgCouldntSaveProjectRecents =>
+      'تعذّر حفظ المشروع في قائمة المشاريع الأخيرة. حاول مرة أخرى.';
+
+  @override
+  String get msgCouldntDeleteProject => 'تعذّر حذف المشروع. حاول مرة أخرى.';
+
+  @override
+  String get msgSomethingWentWrong => 'حدث خطأ ما. حاول مرة أخرى.';
+
+  @override
+  String get msgCouldntReachServerCheckYour =>
+      'تعذّر الوصول إلى الخادم. تحقق من اتصالك وحاول مرة أخرى.';
+
+  @override
+  String get msgRequestTookTooLong =>
+      'استغرق الطلب وقتًا طويلًا. حاول مرة أخرى.';
+
+  @override
+  String get msgReceivedUnexpectedResponse =>
+      'وصل رد غير متوقع. حاول مرة أخرى.';
+
+  @override
+  String get msgRequestLooksInvalidCheck =>
+      'الطلب غير صحيح. راجعه وحاول مرة أخرى.';
+
+  @override
+  String get msgDontHavePermission => 'ليست لديك صلاحية لهذا الإجراء.';
+
+  @override
+  String get msgCouldntFindWhatRequested => 'لم نعثر على ما طلبته.';
+
+  @override
+  String get msgServerErrorMoment => 'خطأ في الخادم. حاول مرة أخرى بعد قليل.';
+
+  @override
+  String get msgAiLimit =>
+      'وصلت خدمة الذكاء الاصطناعي إلى حد الاستخدام. حاول لاحقًا.';
+
+  @override
+  String get msgAiDown => 'خدمة الذكاء الاصطناعي غير متاحة الآن. حاول لاحقًا.';
+
+  @override
+  String get msgNoTextInFile => 'لم نتمكن من قراءة أي نص في هذا الملف.';
+
+  @override
+  String get msgAnswerCutOff => 'انقطعت الإجابة قبل أن تكتمل. حاول مرة أخرى.';
+
+  @override
+  String get msgMicrophoneAccessOffEnableSystem =>
+      'إمكانية استخدام الميكروفون متوقفة. فعّلها في إعدادات النظام.';
+
+  @override
+  String get msgRecordingAvailableOnDevice =>
+      'التسجيل غير متاح على هذا الجهاز.';
+
+  @override
+  String get msgCouldStartRecording => 'تعذّر بدء التسجيل.';
+
+  @override
+  String get msgCouldStopRecording => 'تعذّر إيقاف التسجيل.';
+
+  @override
+  String get msgNoRecordingCaptured => 'لم يُسجَّل أي صوت.';
+
+  @override
+  String get msgAudioFileMissingRecord =>
+      'الملف الصوتي غير موجود. سجّل مرة أخرى.';
+
+  @override
+  String get msgNoSpeechDetected => 'لم يُسمع أي كلام.';
+
+  @override
+  String get msgRecordAudioPickFileFirst => 'سجّل صوتًا أو اختر ملفًا أولًا.';
+
+  @override
+  String get msgAudioFileMissingRecordPick =>
+      'الملف الصوتي غير موجود. سجّل أو اختر ملفًا مرة أخرى.';
+
+  @override
+  String get msgEnterTextSpeak => 'أدخل النص المراد قراءته.';
+
+  @override
+  String get msgVoiceChatFailed =>
+      'تعذّر الحصول على إجابة صوتية. حاول مرة أخرى.';
+
+  @override
+  String get msgThereNoAudioPlayYet => 'لا يوجد صوت لتشغيله بعد.';
+
+  @override
+  String get msgLastAnswerCameWithoutAudio => 'وصلت الإجابة الأخيرة بدون صوت.';
+
+  @override
+  String get msgPlaybackFailed => 'تعذّر تشغيل الصوت.';
+
+  @override
+  String get msgCouldntSubmitFeedback => 'تعذّر إرسال ملاحظتك. حاول مرة أخرى.';
+
+  @override
+  String get msgQuestionCouldAnswered =>
+      'تعذّرت الإجابة عن السؤال. حاول مرة أخرى.';
+
+  @override
+  String get msgCouldntLoadConversations => 'تعذّر تحميل المحادثات.';
+
+  @override
+  String get msgCouldntOpenConversation => 'تعذّر فتح المحادثة.';
+
+  @override
+  String get msgCouldntDeleteConversation => 'تعذّر حذف المحادثة.';
+
+  @override
+  String get msgChooseFileFirst => 'اختر ملفًا أولًا.';
+
+  @override
+  String get msgChooseTwoDifferentLanguages => 'اختر لغتين مختلفتين.';
+
+  @override
+  String get msgTranslationCouldStarted => 'تعذّر بدء الترجمة. حاول مرة أخرى.';
+
+  @override
+  String get msgEnterTranslationNumber => 'أدخل رقم الترجمة.';
+
+  @override
+  String get msgCouldntRefreshStatus => 'تعذّر تحديث الحالة. حاول مرة أخرى.';
+
+  @override
+  String get msgStartTranslationFirst => 'ابدأ ترجمة أولًا.';
+
+  @override
+  String get msgTranslationFinishedYet => 'لم تكتمل الترجمة بعد.';
+
+  @override
+  String get msgTranslationNumberValid => 'رقم الترجمة غير صحيح.';
+
+  @override
+  String get msgCouldntDownloadFile => 'تعذّر تنزيل الملف. حاول مرة أخرى.';
+
+  @override
+  String get msgEnterSomethingSearch => 'أدخل ما تبحث عنه.';
+
+  @override
+  String get msgCouldntSearchRightNow => 'تعذّر البحث الآن. حاول مرة أخرى.';
+
+  @override
+  String get msgEnterQuestionFirst => 'أدخل سؤالًا أولًا.';
+
+  @override
+  String get msgCouldntGenerateAnswer => 'تعذّر إنشاء إجابة. حاول مرة أخرى.';
+
+  @override
+  String get msgHaveAccessProject => 'لا يمكنك الوصول إلى هذا المشروع';
+
+  @override
+  String get msgProjectFound => 'المشروع غير موجود';
+
+  @override
+  String get msgTooManyAttemptsLater => 'محاولات كثيرة. حاول مرة أخرى لاحقًا.';
+
+  @override
+  String get msgTranslationJobFound => 'الترجمة غير موجودة';
+
+  @override
+  String get msgAgentSessionFound => 'المحادثة غير موجودة';
+
+  @override
+  String get msgSpeechToTextFailed =>
+      'تعذّر تحويل الكلام إلى نص. حاول مرة أخرى.';
+
+  @override
+  String get msgTextToSpeechFailed => 'تعذّر إنشاء الصوت. حاول مرة أخرى.';
+
+  @override
+  String get notAddedYet => 'جاهز للإضافة';
+
+  @override
+  String get homeHeadline => 'مستنداتك تجيب عن أسئلتك';
 }

@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 /// A softly pulsing placeholder block used to compose loading skeletons.
 ///
@@ -26,7 +25,18 @@ class _SkeletonBoxState extends State<SkeletonBox>
   late final AnimationController _controller = AnimationController(
     vsync: this,
     duration: const Duration(milliseconds: 1100),
-  )..repeat(reverse: true);
+  );
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    // Stay still for people who asked their device to reduce motion.
+    if (MediaQuery.disableAnimationsOf(context)) {
+      _controller.stop();
+    } else if (!_controller.isAnimating) {
+      _controller.repeat(reverse: true);
+    }
+  }
 
   @override
   void dispose() {
@@ -40,11 +50,11 @@ class _SkeletonBoxState extends State<SkeletonBox>
     return AnimatedBuilder(
       animation: _controller,
       builder: (context, _) => Container(
-        width: widget.width?.w,
-        height: widget.height.h,
+        width: widget.width,
+        height: widget.height,
         decoration: BoxDecoration(
           color: base.withValues(alpha: 0.05 + 0.09 * _controller.value),
-          borderRadius: BorderRadius.circular(widget.borderRadius.r),
+          borderRadius: BorderRadius.circular(widget.borderRadius),
         ),
       ),
     );

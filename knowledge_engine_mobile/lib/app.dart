@@ -1,11 +1,13 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:go_router/go_router.dart';
 import 'core/localization/locale_controller.dart';
 import 'core/onboarding/onboarding_provider.dart';
+import 'core/theme/app_icons.dart';
 import 'core/theme/app_theme.dart';
+import 'core/widgets/app_button.dart';
+import 'core/widgets/empty_state.dart';
 import 'core/theme/theme_controller.dart';
 import 'l10n/l10n.dart';
 import 'features/auth/presentation/pages/forgot_password_page.dart';
@@ -14,14 +16,9 @@ import 'features/auth/presentation/pages/register_page.dart';
 import 'features/auth/presentation/pages/reset_password_page.dart';
 import 'features/auth/presentation/pages/verify_email_page.dart';
 import 'features/auth/presentation/providers/auth_notifier.dart';
-import 'features/agent/presentation/pages/agent_chat_page.dart';
 import 'features/onboarding/presentation/pages/onboarding_page.dart';
 import 'features/projects/presentation/pages/projects_page.dart';
 import 'features/dashboard/presentation/pages/dashboard_page.dart';
-import 'features/files/presentation/pages/files_page.dart';
-import 'features/rag/presentation/pages/ask_page.dart';
-import 'features/translation/presentation/pages/translate_page.dart';
-import 'features/voice/presentation/pages/voice_page.dart';
 
 const _supportedLocales = [
   Locale('en'),
@@ -34,6 +31,25 @@ const _localizationsDelegates = [
   GlobalWidgetsLocalizations.delegate,
   GlobalCupertinoLocalizations.delegate,
 ];
+
+/// The app's single router. Theme or language changes must not recreate it, or
+/// the user would be thrown back to the first page; sign-in and sign-out only
+/// re-run its redirect.
+final routerProvider = Provider<GoRouter>((ref) {
+  final refresh = ValueNotifier<int>(0);
+  ref.listen(authNotifierProvider, (_, _) => refresh.value++);
+  final router = createRouter(
+    hasSeenOnboarding: () =>
+        ref.read(onboardingCompletedProvider).asData?.value ?? false,
+    authStatus: () => ref.read(authNotifierProvider),
+    refreshListenable: refresh,
+  );
+  ref.onDispose(() {
+    router.dispose();
+    refresh.dispose();
+  });
+  return router;
+});
 
 /// Main application widget with routing configuration
 class KnowledgeEngineApp extends ConsumerWidget {
@@ -48,7 +64,7 @@ class KnowledgeEngineApp extends ConsumerWidget {
 
     if (onboardingCompleted.isLoading || authStatus == AuthStatus.unknown) {
       return MaterialApp(
-        title: 'Knowledge Engine',
+        title: 'Voxora',
         locale: locale,
         localizationsDelegates: _localizationsDelegates,
         supportedLocales: _supportedLocales,
@@ -60,13 +76,8 @@ class KnowledgeEngineApp extends ConsumerWidget {
       );
     }
 
-    final hasSeenOnboarding = onboardingCompleted.maybeWhen(
-      data: (value) => value,
-      orElse: () => false,
-    );
-
     return MaterialApp.router(
-      title: 'Knowledge Engine',
+      title: 'Voxora',
       locale: locale,
       onGenerateTitle: (context) => context.l10n.appTitle,
       localizationsDelegates: _localizationsDelegates,
@@ -74,10 +85,7 @@ class KnowledgeEngineApp extends ConsumerWidget {
       theme: AppTheme.lightTheme(),
       darkTheme: AppTheme.darkTheme(),
       themeMode: themeMode,
-      routerConfig: createRouter(
-        hasSeenOnboarding: hasSeenOnboarding,
-        authStatus: authStatus,
-      ),
+      routerConfig: ref.watch(routerProvider),
       debugShowCheckedModeBanner: false,
     );
   }
@@ -95,18 +103,20 @@ const Set<String> _publicPaths = {
 
 /// GoRouter configuration
 GoRouter createRouter({
-  required bool hasSeenOnboarding,
-  required AuthStatus authStatus,
+  required bool Function() hasSeenOnboarding,
+  required AuthStatus Function() authStatus,
+  Listenable? refreshListenable,
 }) => GoRouter(
+  refreshListenable: refreshListenable,
   // An authenticated user must always land in the app, even if the cached
   // onboarding flag is stale from the pre-login session.
-  initialLocation: authStatus == AuthStatus.authenticated
+  initialLocation: authStatus() == AuthStatus.authenticated
       ? '/projects'
-      : !hasSeenOnboarding
+      : !hasSeenOnboarding()
           ? '/onboarding'
           : '/login',
   redirect: (context, state) {
-    final isAuthenticated = authStatus == AuthStatus.authenticated;
+    final isAuthenticated = authStatus() == AuthStatus.authenticated;
     final location = state.matchedLocation;
     final isPublic = _publicPaths.contains(location);
 
@@ -152,80 +162,35 @@ GoRouter createRouter({
       path: '/projects',
       builder: (context, state) => const ProjectsPage(),
     ),
-    GoRoute(
-      path: '/dashboard',
-      builder: (context, state) {
-        final projectId = state.extra as int?;
-        if (projectId == null) {
-          return const ProjectsPage();
-        }
-        return DashboardPage(projectId: projectId);
-      },
-    ),
-    GoRoute(
-      path: '/files',
-      builder: (context, state) {
-        final projectId = state.extra as int?;
-        if (projectId == null) {
-          return const ProjectsPage();
-        }
-        return FilesPage(projectId: projectId);
-      },
-    ),
-    GoRoute(
-      path: '/ask',
-      builder: (context, state) {
-        final projectId = state.extra as int?;
-        if (projectId == null) {
-          return const ProjectsPage();
-        }
-        return AskPage(projectId: projectId);
-      },
-    ),
-    GoRoute(
-      path: '/agent',
-      builder: (context, state) {
-        final projectId = state.extra as int?;
-        if (projectId == null) {
-          return const ProjectsPage();
-        }
-        return AgentChatPage(projectId: projectId);
-      },
-    ),
-    GoRoute(
-      path: '/translate',
-      builder: (context, state) {
-        final projectId = state.extra as int?;
-        if (projectId == null) {
-          return const ProjectsPage();
-        }
-        return TranslatePage(projectId: projectId);
-      },
-    ),
-    GoRoute(
-      path: '/voice',
-      builder: (context, state) {
-        final projectId = state.extra as int?;
-        if (projectId == null) {
-          return const ProjectsPage();
-        }
-        return VoicePage(projectId: projectId);
-      },
-    ),
+    for (final (path, section) in const [
+      ('/dashboard', ProjectSection.chat),
+      ('/files', ProjectSection.documents),
+      ('/ask', ProjectSection.ask),
+      ('/agent', ProjectSection.chat),
+      ('/translate', ProjectSection.translate),
+      ('/voice', ProjectSection.voice),
+    ])
+      GoRoute(
+        path: path,
+        builder: (context, state) {
+          final projectId = state.extra as int?;
+          if (projectId == null) {
+            return const ProjectsPage();
+          }
+          return DashboardPage(projectId: projectId, initialSection: section);
+        },
+      ),
   ],
   errorBuilder: (context, state) => Scaffold(
     appBar: AppBar(title: Text(context.l10n.error)),
     body: Center(
-      child: Column(
-        mainAxisAlignment: MainAxisAlignment.center,
-        children: [
-          Text(context.l10n.routeNotFound(state.matchedLocation)),
-          SizedBox(height: 16.h),
-          ElevatedButton(
-            onPressed: () => context.go('/projects'),
-            child: Text(context.l10n.goToProjects),
-          ),
-        ],
+      child: EmptyState(
+        icon: AppIcons.notFound,
+        title: context.l10n.routeNotFound(state.matchedLocation),
+        action: AppButton(
+          label: context.l10n.goToProjects,
+          onPressed: () => context.go('/projects'),
+        ),
       ),
     ),
   ),

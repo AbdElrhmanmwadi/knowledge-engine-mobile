@@ -1,10 +1,10 @@
-# 📱 Knowledge Engine Mobile
+# 📱 Voxora Mobile
 
 A powerful Flutter mobile client for the RAG (Retrieval-Augmented Generation) Knowledge Engine backend. This application enables seamless file management, semantic search, AI-powered question answering, and document translation workflows.
 
 ## 🎯 Project Overview
 
-Knowledge Engine Mobile is a comprehensive solution for interacting with a RAG knowledge system. Users can upload documents, process them into semantic chunks, push data to a vector database, perform intelligent searches, and leverage AI to answer questions based on their knowledge base.
+Voxora Mobile is a comprehensive solution for interacting with a RAG knowledge system. Users can upload documents, process them into semantic chunks, push data to a vector database, perform intelligent searches, and leverage AI to answer questions based on their knowledge base.
 
 **Status:** 🚀 In Active Development (Phase 1: Foundation)
 

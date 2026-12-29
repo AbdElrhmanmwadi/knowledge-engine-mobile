@@ -14,12 +14,23 @@ class ThemeModeNotifier extends StateNotifier<ThemeMode> {
   Future<void> _load() async {
     final sp = await SharedPreferences.getInstance();
     final s = sp.getString('themeMode') ?? 'system';
-    state = s == 'dark' ? ThemeMode.dark : s == 'light' ? ThemeMode.light : ThemeMode.system;
+    state = s == 'dark'
+        ? ThemeMode.dark
+        : s == 'light'
+        ? ThemeMode.light
+        : ThemeMode.system;
   }
 
   Future<void> setTheme(ThemeMode mode) async {
     state = mode;
     final sp = await SharedPreferences.getInstance();
-    await sp.setString('themeMode', mode == ThemeMode.dark ? 'dark' : mode == ThemeMode.light ? 'light' : 'system');
+    await sp.setString(
+      'themeMode',
+      mode == ThemeMode.dark
+          ? 'dark'
+          : mode == ThemeMode.light
+          ? 'light'
+          : 'system',
+    );
   }
 }

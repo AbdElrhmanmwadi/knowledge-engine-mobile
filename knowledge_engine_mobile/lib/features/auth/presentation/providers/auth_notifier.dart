@@ -1,8 +1,11 @@
 import 'dart:async';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 import '../../../../core/network/dio_client.dart';
+import '../../../projects/data/repositories/projects_repository.dart';
+import '../../../projects/presentation/providers/recent_projects_provider.dart';
 import '../../data/repositories/auth_repository.dart';
 
 /// Global authentication status driving the router guards.
@@ -42,9 +45,11 @@ class AuthNotifier extends Notifier<AuthStatus> {
     try {
       final tokens = await _repository.restoreSession();
       if (state == AuthStatus.unknown) {
-        state = tokens != null
-            ? AuthStatus.authenticated
-            : AuthStatus.unauthenticated;
+        if (tokens == null) {
+          await _endSession();
+        } else {
+          state = AuthStatus.authenticated;
+        }
       }
     } catch (_) {
       if (state == AuthStatus.unknown) {
@@ -101,7 +106,7 @@ class AuthNotifier extends Notifier<AuthStatus> {
       newPassword: newPassword,
     );
     if (state == AuthStatus.authenticated) {
-      state = AuthStatus.unauthenticated;
+      await _endSession();
     }
     return message;
   }
@@ -110,12 +115,25 @@ class AuthNotifier extends Notifier<AuthStatus> {
   /// always clears the local session.
   Future<void> logout() async {
     await _repository.logout();
-    state = AuthStatus.unauthenticated;
+    await _endSession();
   }
 
   void _handleSessionExpired() {
     if (state == AuthStatus.authenticated) {
-      state = AuthStatus.unauthenticated;
+      unawaited(_endSession());
+    }
+  }
+
+  /// Switches to the signed-out state and forgets this user's recent projects,
+  /// so the next account on the device does not see them.
+  Future<void> _endSession() async {
+    state = AuthStatus.unauthenticated;
+    try {
+      final prefs = await SharedPreferences.getInstance();
+      await ProjectsRepository(prefs: prefs).clearRecentProjects();
+      if (ref.mounted) ref.invalidate(recentProjectsProvider);
+    } catch (_) {
+      // Signing out must succeed even if local storage is unavailable.
     }
   }
 }

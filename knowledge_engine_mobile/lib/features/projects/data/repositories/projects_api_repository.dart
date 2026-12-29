@@ -15,6 +15,8 @@ class ProjectsApiRepository {
     return _apiService.listProjects();
   }
 
+  Future<ProjectSummary> createProject() => _apiService.createProject();
+
   Future<List<ProjectFile>> listProjectFiles(int projectId) {
     return _apiService.listProjectFiles(projectId: projectId);
   }

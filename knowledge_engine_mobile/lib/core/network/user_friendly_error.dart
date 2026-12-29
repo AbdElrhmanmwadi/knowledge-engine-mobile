@@ -5,18 +5,13 @@ import 'api_exception.dart';
 class UserFriendlyError {
   static String message(Object error, {String? fallback}) {
     if (error is ApiException) {
-      return _fromApiException(error);
-    }
-
-    final asString = error.toString();
-    if (asString.trim().isNotEmpty) {
-      return fallback ?? 'Something went wrong. Please try again.';
+      return _fromApiException(error, fallback);
     }
 
     return fallback ?? 'Something went wrong. Please try again.';
   }
 
-  static String _fromApiException(ApiException e) {
+  static String _fromApiException(ApiException e, String? fallback) {
     final code = (e.code ?? '').toUpperCase();
     final message = e.message.toLowerCase();
 
@@ -32,6 +27,13 @@ class UserFriendlyError {
 
     // Status-code-ish strings sometimes become codes.
     if (code == '400') {
+      // The server often says exactly what was wrong; prefer that.
+      final reason = e.message.trim();
+      if (reason.isNotEmpty &&
+          reason.length <= 80 &&
+          !_looksTooTechnical(reason)) {
+        return reason;
+      }
       return 'That request looks invalid. Please check and try again.';
     }
     if (code == '401' || code == '403') {
@@ -44,10 +46,12 @@ class UserFriendlyError {
       return 'Server error. Please try again in a moment.';
     }
 
-    
     final raw = e.message.trim();
-    if (raw.isEmpty) {
-      return 'Something went wrong. Please try again.';
+    // Texts the app made up itself because the server gave no reason.
+    if (raw.isEmpty ||
+        raw.startsWith('Failed to ') ||
+        raw.startsWith('Unexpected response status')) {
+      return fallback ?? 'Something went wrong. Please try again.';
     }
     if (raw.length <= 80 && !_looksTooTechnical(raw)) {
       return raw;

@@ -1,33 +1,31 @@
 import 'dart:io';
 
 import 'package:flutter/material.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:path/path.dart' as p;
 import 'package:path_provider/path_provider.dart';
 import 'package:permission_handler/permission_handler.dart';
 import 'package:record/record.dart';
 
 import '../../../../core/network/user_friendly_error.dart';
+import '../../../../core/theme/app_icons.dart';
 import '../../../../l10n/l10n.dart';
+import '../../../../l10n/messages.dart';
 import '../../data/repositories/voice_repository.dart';
 
+/// Records a short question and hands back its text. Sits inside a text field.
 class VoiceInputButton extends StatefulWidget {
   const VoiceInputButton({
     super.key,
     required this.onTranscribed,
     this.onError,
     this.enabled = true,
-    this.color,
-    this.foregroundColor,
-    this.size,
   });
 
   final ValueChanged<String> onTranscribed;
+
+  /// Receives a message that is ready to show.
   final ValueChanged<String>? onError;
   final bool enabled;
-  final Color? color;
-  final Color? foregroundColor;
-  final double? size;
 
   @override
   State<VoiceInputButton> createState() => _VoiceInputButtonState();
@@ -62,7 +60,7 @@ class _VoiceInputButtonState extends State<VoiceInputButton> {
     try {
       final status = await Permission.microphone.request();
       if (!status.isGranted) {
-        _emitError('Microphone permission is required to record.');
+        _emitError('Microphone access is off. Enable it in system settings.');
         return;
       }
       if (!await _recorder.hasPermission()) {
@@ -148,51 +146,35 @@ class _VoiceInputButtonState extends State<VoiceInputButton> {
   }
 
   void _emitError(String message) {
-    widget.onError?.call(message);
+    if (!mounted) return;
+    widget.onError?.call(localizeMessage(context.l10n, message));
   }
 
   @override
   Widget build(BuildContext context) {
     final scheme = Theme.of(context).colorScheme;
-    final size = widget.size ?? 48.w;
-    final color = _isRecording
-        ? scheme.error
-        : widget.color ?? scheme.secondary;
-    final foregroundColor = widget.foregroundColor ?? scheme.onSecondary;
-    final enabled = widget.enabled || _isRecording;
-
-    return Tooltip(
-      message: _isRecording ? context.l10n.stop : context.l10n.tapToRecord,
-      child: SizedBox(
-        width: size,
-        height: size,
-        child: Material(
-          color: enabled ? color : color.withValues(alpha: 0.3),
-          shape: const CircleBorder(),
-          child: InkWell(
-            customBorder: const CircleBorder(),
-            onTap: enabled && !_isTranscribing ? _toggleRecording : null,
-            child: Center(
-              child: _isTranscribing
-                  ? SizedBox(
-                      width: 18.w,
-                      height: 18.w,
-                      child: CircularProgressIndicator(
-                        strokeWidth: 2,
-                        color: foregroundColor,
-                      ),
-                    )
-                  : Icon(
-                      _isRecording
-                          ? Icons.stop_rounded
-                          : Icons.mic_none_rounded,
-                      color: foregroundColor,
-                      size: 22.w,
-                    ),
-            ),
+    if (_isTranscribing) {
+      return SizedBox.square(
+        dimension: 48,
+        child: Padding(
+          padding: const EdgeInsets.all(14),
+          child: CircularProgressIndicator(
+            strokeWidth: 2,
+            semanticsLabel: context.l10n.transcribing,
           ),
         ),
-      ),
+      );
+    }
+    return IconButton(
+      tooltip: _isRecording ? context.l10n.stop : context.l10n.askByVoice,
+      onPressed: widget.enabled || _isRecording ? _toggleRecording : null,
+      style: _isRecording
+          ? IconButton.styleFrom(
+              backgroundColor: scheme.error,
+              foregroundColor: scheme.onError,
+            )
+          : null,
+      icon: Icon(_isRecording ? AppIcons.stop : AppIcons.voice),
     );
   }
 }

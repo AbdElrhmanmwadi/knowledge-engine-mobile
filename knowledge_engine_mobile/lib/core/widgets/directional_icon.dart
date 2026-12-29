@@ -21,7 +21,9 @@ class DirectionalIcon extends StatelessWidget {
   Widget build(BuildContext context) {
     final icon = Icon(this.icon, size: size, color: color);
     final isRtl = Directionality.of(context) == TextDirection.rtl;
-    if (!isRtl) return icon;
+    // Icon already mirrors glyphs marked matchTextDirection; flipping those
+    // again would undo it.
+    if (!isRtl || this.icon.matchTextDirection) return icon;
     return Transform.flip(flipX: true, child: icon);
   }
 }

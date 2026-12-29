@@ -4,6 +4,12 @@ import 'package:dio/dio.dart';
 
 import '../auth/auth_token_storage.dart';
 import '../config/constants.dart';
+import 'request_replay.dart';
+
+/// Whether a refresh response with this status means the refresh token itself
+/// was refused, as opposed to a temporary failure.
+bool isSessionRejection(int? statusCode) =>
+    const {400, 401, 403, 422}.contains(statusCode);
 
 /// Attaches `Authorization: Bearer <access_token>` to protected requests and
 /// transparently refreshes the access token once when a request fails with
@@ -65,12 +71,8 @@ class AuthInterceptor extends Interceptor {
       return;
     }
 
-    final String? newAccessToken;
-    try {
-      newAccessToken = await (_refreshing ??= _refreshTokens());
-    } finally {
-      _refreshing = null;
-    }
+    final newAccessToken = await (_refreshing ??=
+        _refreshTokens().whenComplete(() => _refreshing = null));
 
     if (newAccessToken == null) {
       handler.next(err);
@@ -78,7 +80,7 @@ class AuthInterceptor extends Interceptor {
     }
 
     try {
-      final retryOptions = options
+      final retryOptions = prepareForReplay(options)
         ..extra[_retriedFlag] = true
         ..headers['Authorization'] = 'Bearer $newAccessToken';
       final response = await _dioProvider().fetch<dynamic>(retryOptions);
@@ -113,7 +115,8 @@ class AuthInterceptor extends Interceptor {
           newAccessToken.isEmpty ||
           newRefreshToken is! String ||
           newRefreshToken.isEmpty) {
-        await _expireSession();
+        // Not the backend's answer (e.g. a captive portal page): keep the
+        // session and let the original 401 surface.
         return null;
       }
 
@@ -123,12 +126,11 @@ class AuthInterceptor extends Interceptor {
       );
       return newAccessToken;
     } on DioException catch (error) {
-      final statusCode = error.response?.statusCode;
-      if (statusCode != null) {
-        // The backend rejected the refresh token; session is over.
+      if (isSessionRejection(error.response?.statusCode)) {
         await _expireSession();
       }
-      // Network errors keep the session: the original 401 still surfaces.
+      // Network errors, rate limits (429) and server errors (5xx) say nothing
+      // about the token, so the session is kept and the original 401 surfaces.
       return null;
     }
   }

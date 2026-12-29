@@ -9,18 +9,13 @@ class AppLocalizationsEn extends AppLocalizations {
   AppLocalizationsEn([String locale = 'en']) : super(locale);
 
   @override
-  String get appTitle => 'Knowledge Engine';
+  String get appTitle => 'Voxora';
 
   @override
   String get error => 'Error';
 
   @override
-  String errorWithMessage(Object message) {
-    return 'Error: $message';
-  }
-
-  @override
-  String get goToProjects => 'Go to Projects';
+  String get goToProjects => 'Go to projects';
 
   @override
   String routeNotFound(Object location) {
@@ -29,15 +24,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get language => 'Language';
-
-  @override
-  String get systemLanguage => 'System language';
-
-  @override
-  String get english => 'English';
-
-  @override
-  String get arabic => 'Arabic';
 
   @override
   String get themeLight => 'Light';
@@ -55,7 +41,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get next => 'Next';
 
   @override
-  String get getStarted => 'Get Started';
+  String get getStarted => 'Get started';
 
   @override
   String get onboardingOrganizeTitle => 'Organize knowledge';
@@ -79,13 +65,10 @@ class AppLocalizationsEn extends AppLocalizations {
       'Move between search, translation, and audio workflows from one focused workspace.';
 
   @override
-  String get openProject => 'Open Project';
+  String get openProject => 'Open project';
 
   @override
-  String get recentProjects => 'Recent Projects';
-
-  @override
-  String get yourProjects => 'Your Projects';
+  String get yourProjects => 'Your projects';
 
   @override
   String get noProjectsYet => 'No projects yet.';
@@ -97,10 +80,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get retry => 'Retry';
 
   @override
-  String get tapToOpen => 'Tap to open';
-
-  @override
-  String get projectId => 'Project ID';
+  String get projectId => 'Project number';
 
   @override
   String get projectIdHint => 'e.g. 42';
@@ -109,40 +89,23 @@ class AppLocalizationsEn extends AppLocalizations {
   String get clear => 'Clear';
 
   @override
-  String get opening => 'Opening...';
-
-  @override
-  String get knowledgeEngineUpper => 'KNOWLEDGE ENGINE';
-
-  @override
-  String get projectsHeroTitle => 'Your projects,\nat a glance';
-
-  @override
-  String get projectsHeroSubtitle => 'Enter a project ID or pick a recent one';
-
-  @override
   String couldNotDeleteProject(int id) {
     return 'Couldn\'t delete Project $id.';
   }
 
   @override
-  String errorLoadingRecentProjects(Object message) {
-    return 'Error loading recent projects: $message';
+  String projectNumber(Object id) {
+    return 'Project $id';
   }
 
   @override
-  String get noRecentProjects => 'No recent projects yet';
-
-  @override
-  String get openProjectAbove => 'Open a project above to see it here';
-
-  @override
-  String projectNumber(int id) {
-    return 'Project #$id';
+  String deleteProjectConfirmTitle(Object id) {
+    return 'Delete Project $id?';
   }
 
   @override
-  String get tapToOpenSwipeToDelete => 'Tap to open · swipe to delete';
+  String get deleteProjectConfirmBody =>
+      'Its files, index and answers will be permanently deleted.';
 
   @override
   String get delete => 'Delete';
@@ -151,33 +114,16 @@ class AppLocalizationsEn extends AppLocalizations {
   String get documents => 'Documents';
 
   @override
-  String projectBadge(int id) {
-    return 'PROJECT $id';
-  }
-
-  @override
-  String get ready => 'READY';
-
-  @override
-  String addYourDocuments(Object projectId) {
-    return 'Add your${projectId}documents';
-  }
-
-  @override
-  String get uploadPrepareIndexSubtitle =>
-      'Upload · prepare · index into knowledge base';
-
-  @override
   String get stepUpload => 'Upload';
 
   @override
-  String get stepPrepare => 'Prepare';
+  String get stepPrepare => 'Read and split the text';
 
   @override
-  String get stepIndex => 'Index';
+  String get stepIndex => 'Make it searchable';
 
   @override
-  String get chooseFile => 'Choose file';
+  String get chooseFile => 'Choose a file';
 
   @override
   String get selectFileToTranslate => 'Select a file to translate';
@@ -189,19 +135,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String get couldNotLoadFiles => 'Couldn’t load this project’s files.';
 
   @override
-  String get statusLogCopied => 'Status log copied.';
+  String get synthesize => 'Create audio';
 
   @override
-  String get synthesize => 'Synthesize';
-
-  @override
-  String get pickAudioFile => 'Pick audio file';
+  String get pickAudioFile => 'Choose an audio file';
 
   @override
   String get copy => 'Copy';
-
-  @override
-  String get promptCopied => 'Prompt copied to clipboard.';
 
   @override
   String secondsWithCount(Object s) {
@@ -212,82 +152,17 @@ class AppLocalizationsEn extends AppLocalizations {
   String get askPageTitle => 'Ask & Search';
 
   @override
-  String get askLeftLabel => 'Search';
-
-  @override
-  String get askRightLabel => 'Ask AI';
-
-  @override
-  String askHeroTitle(Object projectId) {
-    return 'Search & ask across${projectId}your knowledge';
-  }
-
-  @override
-  String get askHeroSubtitle => 'Search your documents and get answers';
-
-  @override
-  String get workspaceTitle => 'Workspace';
-
-  @override
-  String get dashboardPrompt => 'What would you like to do?';
-
-  @override
-  String get featureDocumentsDesc => 'Upload & index files';
-
-  @override
-  String get featureAskDesc => 'Search & get answers';
-
-  @override
-  String get featureVoiceTitle => 'Voice';
-
-  @override
-  String get featureVoiceDesc => 'Speak, transcribe, listen';
-
-  @override
-  String get featureTranslateDesc => 'Translate & download';
-
-  @override
-  String projectReadyTitle(Object projectId) {
-    return 'Your project${projectId}is ready';
-  }
-
-  @override
-  String get projectReadySubtitle => 'Pick what you want to do next.';
-
-  @override
-  String get voiceTitle => 'Voice Studio';
-
-  @override
   String get micAccessOff =>
       'Microphone access is off. Enable it in system settings.';
-
-  @override
-  String get audioSource => 'Audio Source';
 
   @override
   String get settings => 'Settings';
 
   @override
-  String get ragLimit => 'Sources to use';
+  String get speechToText => 'Turn it into text';
 
   @override
-  String get actions => 'Actions';
-
-  @override
-  String speechToText(Object projectId) {
-    return 'Speech${projectId}to Text';
-  }
-
-  @override
-  String voiceChat(Object projectId) {
-    return 'Voice${projectId}Chat';
-  }
-
-  @override
-  String get textToSpeech => 'Text to Speech';
-
-  @override
-  String get ttsHint => 'Enter text to synthesize…';
+  String get textToSpeech => 'Read text aloud';
 
   @override
   String get transcript => 'Transcript';
@@ -296,66 +171,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get answerLabel => 'Answer';
 
   @override
-  String get fileTranslationTitle => 'File Translation';
-
-  @override
-  String translateHeroTitle(Object projectId) {
-    return 'Translate project${projectId}files';
-  }
-
-  @override
-  String get translateHeroSubtitle =>
-      'Create jobs · track progress · download results';
-
-  @override
-  String get languageExample => 'e.g. en';
-
-  @override
-  String get uploadFile => 'Upload File';
-
-  @override
-  String chooseSupportedFileInstruction(int id) {
-    return 'Choose a supported file and upload it to project $id.';
-  }
-
-  @override
-  String get uploading => 'Uploading…';
-
-  @override
-  String get upload => 'Upload';
-
-  @override
-  String get noFileSelectedYet => 'No file selected yet.';
-
-  @override
-  String get fileIdLabel => 'File ID';
-
-  @override
   String get done => 'Done';
-
-  @override
-  String get statusLog => 'STATUS LOG';
-
-  @override
-  String get noActivityYet => 'No activity yet.';
-
-  @override
-  String get actionsWillAppear => 'Actions will appear here with timestamps.';
-
-  @override
-  String get debugInfo => 'Debug Info';
-
-  @override
-  String get fullPrompt => 'Full Prompt';
-
-  @override
-  String get chatHistory => 'Chat History';
-
-  @override
-  String get chatHistoryCopied => 'Chat history copied to clipboard.';
-
-  @override
-  String get dotSeparator => '·';
 
   @override
   String get recording => 'Recording…';
@@ -367,37 +183,26 @@ class AppLocalizationsEn extends AppLocalizations {
   String get pressStopWhenDone => 'Press stop when done';
 
   @override
-  String get orPickAnAudioFileBelow => 'Or pick an audio file below';
+  String get stop => 'Stop';
 
   @override
-  String get stop => 'Stop';
+  String get send => 'Send';
 
   @override
   String get play => 'Play';
 
   @override
-  String get playLastVoiceReplyTooltip => 'Play last voice-chat reply only';
+  String get searchKnowledge => 'Search the documents';
 
   @override
-  String get searchKnowledge => 'Search Knowledge';
+  String get searchQuery => 'What to look for';
 
   @override
-  String searchRunAgainstProject(int id) {
-    return 'Search across the documents in project $id.';
-  }
+  String get resultLimit => 'Number of results';
 
   @override
-  String get searchQuery => 'Search query';
-
-  @override
-  String get searchHint => 'Find a topic or keyword…';
-
-  @override
-  String get resultLimit => 'Result limit';
-
-  @override
-  String rangeLimit(Object min, Object max) {
-    return 'Range: $min–$max';
+  String rangeLimit(int min, int max) {
+    return 'From $min to $max';
   }
 
   @override
@@ -407,21 +212,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get searching => 'Searching…';
 
   @override
-  String get askAi => 'Ask AI';
-
-  @override
-  String askQuestionAboutProject(int id) {
-    return 'Ask a question about your documents in project $id.';
-  }
+  String get askAi => 'Ask a question';
 
   @override
   String get yourQuestion => 'Your question';
-
-  @override
-  String get askHint => 'Ask anything about your uploaded knowledge…';
-
-  @override
-  String get retrievedChunksLimit => 'Sources to use';
 
   @override
   String get thinking => 'Thinking…';
@@ -430,75 +224,37 @@ class AppLocalizationsEn extends AppLocalizations {
   String get ask => 'Ask';
 
   @override
-  String get searchResultsTitle => 'Search Results';
+  String get searchResultsTitle => 'Results';
 
   @override
   String get noMatchingChunks => 'No matching results found.';
 
   @override
-  String resultsForQuery(Object count, Object query) {
-    return '$count result(s) for \"$query\".';
+  String resultsForQuery(int count, String query) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count results',
+      one: '1 result',
+      zero: 'No results',
+    );
+    return '$_temp0 for “$query”';
   }
 
   @override
-  String ms(Object ms) {
-    return '$ms ms';
-  }
+  String get translationStatus => 'Translation status';
 
   @override
-  String get hideDetails => 'Hide details';
+  String get advanced => 'Advanced options';
 
   @override
-  String get showDetails => 'Show details';
+  String get sourceLanguage => 'Translate from';
 
   @override
-  String get metadata => 'Metadata';
+  String get targetLanguage => 'Translate to';
 
   @override
-  String get createJob => 'Create Job';
-
-  @override
-  String submitTranslationRequest(int id) {
-    return 'Submit a translation request for a file in project $id.';
-  }
-
-  @override
-  String get fileId => 'File ID';
-
-  @override
-  String get createdJob => 'Created job';
-
-  @override
-  String get translationStatus => 'Translation Status';
-
-  @override
-  String get trackLatestTranslation =>
-      'We\'ll track the latest translation request for you.';
-
-  @override
-  String get advanced => 'Advanced';
-
-  @override
-  String get lookUpById => 'Look up a different request by ID';
-
-  @override
-  String get languagesLabel => 'LANGUAGES';
-
-  @override
-  String get sourceLanguage => 'Source language';
-
-  @override
-  String get targetLanguage => 'Target language';
-
-  @override
-  String get updateKnowledgeBase => 'Update Knowledge Base';
-
-  @override
-  String get finishPreparingDocument => 'Finish preparing the document first.';
-
-  @override
-  String get makeDocumentAvailable =>
-      'Makes your prepared document available for search and answers.';
+  String get updateKnowledgeBase => 'Update the knowledge base';
 
   @override
   String get fullRebuild => 'Full rebuild';
@@ -508,34 +264,10 @@ class AppLocalizationsEn extends AppLocalizations {
       'Rebuilds the knowledge base from scratch (slower).';
 
   @override
-  String get indexing => 'Indexing…';
-
-  @override
-  String get updateKnowledgeBaseLabel => 'Update knowledge base';
-
-  @override
   String get creating => 'Creating…';
 
   @override
-  String get jobCreatedHeader => 'JOB CREATED';
-
-  @override
-  String get statusLabel => 'Status';
-
-  @override
-  String get assetLabel => 'Asset';
-
-  @override
-  String get routeLabel => 'Route';
-
-  @override
-  String get refreshStatus => 'Refresh status';
-
-  @override
   String get checking => 'Checking…';
-
-  @override
-  String get refreshNow => 'Refresh now';
 
   @override
   String get refreshIntervalLabel => 'Refresh interval';
@@ -544,19 +276,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get keepUpdatingAutomatically => 'Keep updating automatically';
 
   @override
-  String refreshEverySeconds(Object s) {
-    return 'Refresh every ${s}s until complete';
-  }
-
-  @override
-  String get prepareDocument => 'Prepare Document';
-
-  @override
-  String get uploadFirstToUnlock => 'Upload a file first to unlock this step.';
-
-  @override
-  String get preparesYourDocument =>
-      'Prepares your document for search and question answering.';
+  String get prepareDocument => 'Prepare the document';
 
   @override
   String get replacePreviousPreparation => 'Replace previous preparation';
@@ -570,25 +290,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get overlapSize => 'Segment overlap';
-
-  @override
-  String get onlyChangeIfKnow =>
-      'Only change these if you know what you\'re optimising for.';
-
-  @override
-  String get preparing => 'Preparing…';
-
-  @override
-  String get prepareDocumentLabel => 'Prepare document';
-
-  @override
-  String get processingComplete => 'PROCESSING COMPLETE';
-
-  @override
-  String get chunksInserted => 'Sections added';
-
-  @override
-  String get filesProcessed => 'Files processed';
 
   @override
   String get loginTitle => 'Welcome back';
@@ -621,7 +322,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get registerTitle => 'Create account';
 
   @override
-  String get registerSubtitle => 'Set up your Knowledge Engine account';
+  String get registerSubtitle => 'Set up your Voxora account';
 
   @override
   String get username => 'Username';
@@ -787,16 +488,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get authErrorGeneric => 'Something went wrong. Please try again.';
 
   @override
-  String get agentTitle => 'Agent';
-
-  @override
-  String get agentSubtitle => 'Conversational answers with memory';
-
-  @override
-  String get agentInputHint => 'Message the agent…';
-
-  @override
-  String get agentSend => 'Send';
+  String get agentInputHint => 'Ask a question…';
 
   @override
   String get agentNewChat => 'New chat';
@@ -808,17 +500,11 @@ class AppLocalizationsEn extends AppLocalizations {
   String get agentNoSessions => 'No conversations yet';
 
   @override
-  String get agentEmptyTitle => 'Ask the agent anything';
+  String get agentEmptyTitle => 'Ask about your documents';
 
   @override
   String get agentEmptyBody =>
       'It answers from your project’s documents and remembers the conversation.';
-
-  @override
-  String get agentThinking => 'Thinking…';
-
-  @override
-  String get agentSources => 'Sources';
 
   @override
   String a11yYouMessage(Object message) {
@@ -844,12 +530,6 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get agentDeleteSessionBody =>
       'This conversation will be permanently deleted.';
-
-  @override
-  String get featureAgentTitle => 'Agent chat';
-
-  @override
-  String get featureAgentDesc => 'Chat with memory across your knowledge';
 
   @override
   String get logout => 'Sign out';
@@ -880,8 +560,626 @@ class AppLocalizationsEn extends AppLocalizations {
   String get feedbackCommentHint => 'What went wrong? (optional)';
 
   @override
-  String get feedbackSend => 'Send';
+  String get newProject => 'New project';
 
   @override
-  String get feedbackError => 'Couldn’t submit feedback. Please try again.';
+  String get continueWithGoogle => 'Continue with Google';
+
+  @override
+  String get googleSignInFailed => 'Google sign-in failed. Please try again.';
+
+  @override
+  String get activityLog => 'Activity on this page';
+
+  @override
+  String get addAnotherDocument => 'Add another document';
+
+  @override
+  String get addDocument => 'Add a document';
+
+  @override
+  String get addDocumentHint =>
+      'Choose a file and we’ll make it ready for questions.';
+
+  @override
+  String get addToProject => 'Add to project';
+
+  @override
+  String get adding => 'Adding…';
+
+  @override
+  String get appearance => 'Appearance';
+
+  @override
+  String get askAiHint =>
+      'One question, one answer. Use Chat to ask follow-up questions.';
+
+  @override
+  String get askByVoice => 'Ask by voice';
+
+  @override
+  String get askByVoiceHint =>
+      'Record a question or choose an audio file, then get an answer or its text.';
+
+  @override
+  String get backToProjects => 'Back to projects';
+
+  @override
+  String get change => 'Change';
+
+  @override
+  String get chatNeedsDocuments => 'Add a document first';
+
+  @override
+  String get chatNeedsDocumentsBody =>
+      'Answers come from the documents in this project, and it has none yet.';
+
+  @override
+  String get continueAdding => 'Continue';
+
+  @override
+  String get copied => 'Copied';
+
+  @override
+  String createdOn(String date) {
+    return 'Created $date';
+  }
+
+  @override
+  String get creatingAudio => 'Creating audio…';
+
+  @override
+  String get defaultsWork => 'The usual settings suit most documents.';
+
+  @override
+  String get deleting => 'Deleting…';
+
+  @override
+  String get documentReady =>
+      'Your document is ready. You can ask about it now.';
+
+  @override
+  String get download => 'Download';
+
+  @override
+  String get downloading => 'Downloading…';
+
+  @override
+  String get findTranslation => 'Find an earlier translation';
+
+  @override
+  String get getVoiceAnswer => 'Get a voice answer';
+
+  @override
+  String get hideTranslation => 'Hide this translation';
+
+  @override
+  String get languageAr => 'Arabic';
+
+  @override
+  String get languageDe => 'German';
+
+  @override
+  String get languageEn => 'English';
+
+  @override
+  String get languageEs => 'Spanish';
+
+  @override
+  String get languageFr => 'French';
+
+  @override
+  String get languageJa => 'Japanese';
+
+  @override
+  String get languageKo => 'Korean';
+
+  @override
+  String get languagePt => 'Portuguese';
+
+  @override
+  String get languageRu => 'Russian';
+
+  @override
+  String get languageZh => 'Chinese';
+
+  @override
+  String lastUpdated(String time) {
+    return 'Last updated $time';
+  }
+
+  @override
+  String get listenToAnswer => 'Listen to the answer';
+
+  @override
+  String get modeAnswer => 'Get an answer';
+
+  @override
+  String get modePassages => 'Find passages';
+
+  @override
+  String moreActionsFor(Object id) {
+    return 'More actions for project $id';
+  }
+
+  @override
+  String get navAsk => 'Ask';
+
+  @override
+  String get navChat => 'Chat';
+
+  @override
+  String get navTranslate => 'Translate';
+
+  @override
+  String get navVoice => 'Voice';
+
+  @override
+  String get noAnswer => 'No answer came back. Try asking in another way.';
+
+  @override
+  String get noProjectsHint =>
+      'A project holds your documents and the questions you ask about them.';
+
+  @override
+  String get openByNumber => 'Open by number';
+
+  @override
+  String get openSettings => 'Open settings';
+
+  @override
+  String get options => 'Options';
+
+  @override
+  String pageNumber(String page) {
+    return 'Page $page';
+  }
+
+  @override
+  String percent(int value) {
+    return '$value%';
+  }
+
+  @override
+  String projectDeleted(Object id) {
+    return 'Project $id deleted';
+  }
+
+  @override
+  String get projectFiles => 'Files in this project';
+
+  @override
+  String get recordingReady => 'Recording ready';
+
+  @override
+  String get refresh => 'Refresh';
+
+  @override
+  String get runOneStep => 'Run one step again';
+
+  @override
+  String get searchKnowledgeHint =>
+      'Find the parts of your documents that match a phrase.';
+
+  @override
+  String sectionCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count sections',
+      one: '1 section',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get sentToModel => 'What the model received';
+
+  @override
+  String get showLess => 'Show less';
+
+  @override
+  String get showMore => 'Show more';
+
+  @override
+  String get showStatus => 'Show status';
+
+  @override
+  String sizeBytes(String size) {
+    return '$size B';
+  }
+
+  @override
+  String sizeKilobytes(String size) {
+    return '$size KB';
+  }
+
+  @override
+  String sizeMegabytes(String size) {
+    return '$size MB';
+  }
+
+  @override
+  String sourceCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count sources',
+      one: '1 source',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get sourcesToUse => 'Number of sources to use';
+
+  @override
+  String get spokenLanguage => 'Spoken language';
+
+  @override
+  String get spokenLanguageHint =>
+      'Two-letter code such as ar or en. Leave empty to detect it.';
+
+  @override
+  String get startingTranslation => 'Starting…';
+
+  @override
+  String get statusCompleted => 'Completed';
+
+  @override
+  String get statusFailed => 'Failed';
+
+  @override
+  String get statusPending => 'Waiting';
+
+  @override
+  String get statusProcessing => 'In progress';
+
+  @override
+  String stepOf(int current, int total) {
+    return 'Step $current of $total';
+  }
+
+  @override
+  String get supportedFiles => 'PDF, DOCX, TXT, Markdown, CSV or HTML';
+
+  @override
+  String get technicalDetails => 'Technical details';
+
+  @override
+  String get textToRead => 'Text to read aloud';
+
+  @override
+  String get textToSpeechHint => 'Type a text and listen to it.';
+
+  @override
+  String get transcribing => 'Transcribing…';
+
+  @override
+  String get translate => 'Translate';
+
+  @override
+  String get translateFile => 'Translate a file';
+
+  @override
+  String get translateFileHint =>
+      'Choose one of the project’s files and get a translated copy.';
+
+  @override
+  String get translationFailed =>
+      'The translation could not be completed. Please try again.';
+
+  @override
+  String translationNumber(Object number) {
+    return 'Translation number: $number';
+  }
+
+  @override
+  String get translationNumberLabel => 'Translation number';
+
+  @override
+  String get translationRunning => 'You can keep using the app meanwhile.';
+
+  @override
+  String get translationSaved => 'Translation saved';
+
+  @override
+  String get uploadOnly => 'Upload only (for translation)';
+
+  @override
+  String msgSegmentSizeRange(String min, String max) {
+    return 'Segment size must be between $min and $max.';
+  }
+
+  @override
+  String msgSegmentOverlapRange(String min, String max) {
+    return 'Segment overlap must be between $min and $max.';
+  }
+
+  @override
+  String msgNumberRange(String min, String max) {
+    return 'The number must be between $min and $max.';
+  }
+
+  @override
+  String msgSelected(String name) {
+    return 'Selected $name';
+  }
+
+  @override
+  String msgUploading(String name) {
+    return 'Uploading $name';
+  }
+
+  @override
+  String msgUploaded(String name) {
+    return 'Uploaded $name';
+  }
+
+  @override
+  String msgPrepared(String count) {
+    return 'Document prepared: $count sections';
+  }
+
+  @override
+  String get msgServerReturnedEmptyAudioResponse =>
+      'The server returned an empty audio response.';
+
+  @override
+  String get msgSegmentOverlapSmallerThanSegment =>
+      'Segment overlap must be smaller than the segment size.';
+
+  @override
+  String get msgFileCannotReadOnDevice =>
+      'This file cannot be read on this device. Choose another one.';
+
+  @override
+  String get msgFileTypeSupported => 'This file type is not supported.';
+
+  @override
+  String get msgFileListCouldOpened => 'The file list could not be opened.';
+
+  @override
+  String get msgChooseFileBeforeUploading => 'Choose a file before uploading.';
+
+  @override
+  String get msgUploadFailed => 'Upload failed. Please try again.';
+
+  @override
+  String get msgUploadFileFirst => 'Upload a file first.';
+
+  @override
+  String get msgPreparingDocument => 'Preparing the document';
+
+  @override
+  String get msgDocumentCouldPrepared =>
+      'The document could not be prepared. Please try again.';
+
+  @override
+  String get msgPrepareDocumentFirst => 'Prepare the document first.';
+
+  @override
+  String get msgUpdatingKnowledgeBase => 'Updating the knowledge base';
+
+  @override
+  String get msgDocumentReady => 'The document is ready';
+
+  @override
+  String get msgCouldntUpdateKnowledgeBase =>
+      'Couldn’t update the knowledge base. Please try again.';
+
+  @override
+  String get msgSegmentSizeNumber => 'Segment size must be a number.';
+
+  @override
+  String get msgSegmentOverlapNumber => 'Segment overlap must be a number.';
+
+  @override
+  String get msgCorrectSegmentSettings =>
+      'Correct the segment settings and try again.';
+
+  @override
+  String get msgEnterProjectNumber => 'Enter a project number.';
+
+  @override
+  String get msgProjectNumber1More => 'The project number must be 1 or more.';
+
+  @override
+  String get msgCouldntCreateProject =>
+      'Couldn’t create the project. Please try again.';
+
+  @override
+  String get msgCouldntSaveProjectRecents =>
+      'Couldn’t save this project to Recents. Please try again.';
+
+  @override
+  String get msgCouldntDeleteProject =>
+      'Couldn’t delete this project. Please try again.';
+
+  @override
+  String get msgSomethingWentWrong => 'Something went wrong. Please try again.';
+
+  @override
+  String get msgCouldntReachServerCheckYour =>
+      'Couldn’t reach the server. Check your connection and try again.';
+
+  @override
+  String get msgRequestTookTooLong =>
+      'The request took too long. Please try again.';
+
+  @override
+  String get msgReceivedUnexpectedResponse =>
+      'We received an unexpected response. Please try again.';
+
+  @override
+  String get msgRequestLooksInvalidCheck =>
+      'That request looks invalid. Please check and try again.';
+
+  @override
+  String get msgDontHavePermission => 'You don’t have permission to do that.';
+
+  @override
+  String get msgCouldntFindWhatRequested =>
+      'We couldn’t find what you requested.';
+
+  @override
+  String get msgServerErrorMoment =>
+      'Server error. Please try again in a moment.';
+
+  @override
+  String get msgAiLimit =>
+      'The AI service has reached its usage limit. Please try again later.';
+
+  @override
+  String get msgAiDown =>
+      'The AI service is not available right now. Please try again later.';
+
+  @override
+  String get msgNoTextInFile => 'No text could be read from this file.';
+
+  @override
+  String get msgAnswerCutOff => 'The answer was cut off. Please try again.';
+
+  @override
+  String get msgMicrophoneAccessOffEnableSystem =>
+      'Microphone access is off. Enable it in system settings.';
+
+  @override
+  String get msgRecordingAvailableOnDevice =>
+      'Recording is not available on this device.';
+
+  @override
+  String get msgCouldStartRecording => 'Could not start recording.';
+
+  @override
+  String get msgCouldStopRecording => 'Could not stop recording.';
+
+  @override
+  String get msgNoRecordingCaptured => 'No recording was captured.';
+
+  @override
+  String get msgAudioFileMissingRecord =>
+      'Audio file is missing. Record again.';
+
+  @override
+  String get msgNoSpeechDetected => 'No speech was detected.';
+
+  @override
+  String get msgRecordAudioPickFileFirst =>
+      'Record audio or pick a file first.';
+
+  @override
+  String get msgAudioFileMissingRecordPick =>
+      'Audio file is missing. Record or pick again.';
+
+  @override
+  String get msgEnterTextSpeak => 'Enter text to speak.';
+
+  @override
+  String get msgVoiceChatFailed => 'Voice chat failed. Please try again.';
+
+  @override
+  String get msgThereNoAudioPlayYet => 'There is no audio to play yet.';
+
+  @override
+  String get msgLastAnswerCameWithoutAudio =>
+      'The last answer came without audio.';
+
+  @override
+  String get msgPlaybackFailed => 'Playback failed.';
+
+  @override
+  String get msgCouldntSubmitFeedback =>
+      'Couldn’t submit feedback. Please try again.';
+
+  @override
+  String get msgQuestionCouldAnswered =>
+      'The question could not be answered. Please try again.';
+
+  @override
+  String get msgCouldntLoadConversations => 'Couldn’t load conversations.';
+
+  @override
+  String get msgCouldntOpenConversation => 'Couldn’t open that conversation.';
+
+  @override
+  String get msgCouldntDeleteConversation =>
+      'Couldn’t delete that conversation.';
+
+  @override
+  String get msgChooseFileFirst => 'Choose a file first.';
+
+  @override
+  String get msgChooseTwoDifferentLanguages =>
+      'Choose two different languages.';
+
+  @override
+  String get msgTranslationCouldStarted =>
+      'The translation could not be started. Please try again.';
+
+  @override
+  String get msgEnterTranslationNumber => 'Enter a translation number.';
+
+  @override
+  String get msgCouldntRefreshStatus =>
+      'Couldn’t refresh the status. Please try again.';
+
+  @override
+  String get msgStartTranslationFirst => 'Start a translation first.';
+
+  @override
+  String get msgTranslationFinishedYet =>
+      'The translation is not finished yet.';
+
+  @override
+  String get msgTranslationNumberValid =>
+      'The translation number is not valid.';
+
+  @override
+  String get msgCouldntDownloadFile =>
+      'Couldn’t download the file. Please try again.';
+
+  @override
+  String get msgEnterSomethingSearch => 'Enter something to search for.';
+
+  @override
+  String get msgCouldntSearchRightNow =>
+      'Couldn’t search right now. Please try again.';
+
+  @override
+  String get msgEnterQuestionFirst => 'Enter a question first.';
+
+  @override
+  String get msgCouldntGenerateAnswer =>
+      'Couldn’t generate an answer. Please try again.';
+
+  @override
+  String get msgHaveAccessProject => 'You do not have access to this project';
+
+  @override
+  String get msgProjectFound => 'Project not found';
+
+  @override
+  String get msgTooManyAttemptsLater =>
+      'Too many attempts. Please try again later.';
+
+  @override
+  String get msgTranslationJobFound => 'Translation job not found';
+
+  @override
+  String get msgAgentSessionFound => 'Agent session not found';
+
+  @override
+  String get msgSpeechToTextFailed =>
+      'Speech-to-text failed. Please try again.';
+
+  @override
+  String get msgTextToSpeechFailed =>
+      'Text-to-speech failed. Please try again.';
+
+  @override
+  String get notAddedYet => 'Ready to add';
+
+  @override
+  String get homeHeadline => 'Your documents answer your questions';
 }

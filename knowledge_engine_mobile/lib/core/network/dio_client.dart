@@ -62,6 +62,34 @@ class DioClient {
   }
 }
 
+const Set<String> _secretKeys = {
+  'authorization',
+  'password',
+  'new_password',
+  'access_token',
+  'refresh_token',
+  'id_token',
+  'token',
+};
+
+/// Copy of [value] that is safe to log: credentials are masked at any depth.
+dynamic redactSecrets(dynamic value) {
+  if (value is Map) {
+    return value.map<String, dynamic>(
+      (dynamic key, dynamic item) => MapEntry(
+        '$key',
+        _secretKeys.contains('$key'.toLowerCase())
+            ? '***'
+            : redactSecrets(item),
+      ),
+    );
+  }
+  if (value is List) {
+    return value.map(redactSecrets).toList();
+  }
+  return value;
+}
+
 /// Logging interceptor for debugging
 class _LoggingInterceptor extends Interceptor {
   @override
@@ -69,8 +97,8 @@ class _LoggingInterceptor extends Interceptor {
     if (kDebugMode) {
       AppLogger.debug(
         'REQUEST: ${options.method} ${options.path}\n'
-        'Headers: ${options.headers}'
-        '${options.data != null ? '\nData: ${options.data}' : ''}',
+        'Headers: ${redactSecrets(options.headers)}'
+        '${options.data != null ? '\nData: ${redactSecrets(options.data)}' : ''}',
         name: 'http',
       );
     }
@@ -82,7 +110,7 @@ class _LoggingInterceptor extends Interceptor {
     if (kDebugMode) {
       AppLogger.debug(
         'RESPONSE: ${response.statusCode} ${response.requestOptions.path}\n'
-        'Data: ${response.data}',
+        'Data: ${redactSecrets(response.data)}',
         name: 'http',
       );
     }
@@ -95,7 +123,7 @@ class _LoggingInterceptor extends Interceptor {
       AppLogger.warning(
         'ERROR: ${err.message}\n'
         'Status Code: ${err.response?.statusCode}\n'
-        'Response: ${err.response?.data}',
+        'Response: ${redactSecrets(err.response?.data)}',
         name: 'http',
       );
     }

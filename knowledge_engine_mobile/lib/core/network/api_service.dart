@@ -41,6 +41,9 @@ abstract class ApiService {
     int pageSize = 50,
   });
 
+  /// Create a project under an id chosen by the server.
+  Future<ProjectSummary> createProject();
+
   /// List the files stored under a project.
   Future<List<ProjectFile>> listProjectFiles({
     required int projectId,
@@ -197,6 +200,17 @@ class DioApiService implements ApiService {
         return list.map(ProjectSummary.fromJson).toList(growable: false);
       },
       operation: 'list projects',
+      requireSuccessSignal: false,
+      validateSignalIfPresent: true,
+    );
+  }
+
+  @override
+  Future<ProjectSummary> createProject() {
+    return _post(
+      path: ApiConstants.createProject,
+      parser: ProjectSummary.fromJson,
+      operation: 'create project',
       requireSuccessSignal: false,
       validateSignalIfPresent: true,
     );
@@ -481,8 +495,9 @@ class DioApiService implements ApiService {
       path: ApiConstants.agentSession(projectId, sessionId),
       parser: (JsonMap json) => json,
       operation: 'delete agent session',
+      // The server answers `agent_session_deleted`; its 200 status is the proof.
       requireSuccessSignal: false,
-      validateSignalIfPresent: true,
+      validateSignalIfPresent: false,
     );
   }
 

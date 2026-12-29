@@ -1,19 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:intl/intl.dart';
+
 import 'app.dart';
 
 void main() {
   WidgetsFlutterBinding.ensureInitialized();
-
-  runApp(
-    ScreenUtilInit(
-      designSize: const Size(375, 812),
-      minTextAdapt: true,
-      splitScreenMode: true,
-      builder: (_, child) => const ProviderScope(
-        child: KnowledgeEngineApp(),
-      ),
-    ),
-  );
+  // Dates use the same digits as every other number in the app.
+  DateFormat.useNativeDigitsByDefaultFor('ar', false);
+  runApp(const ProviderScope(child: KnowledgeEngineApp()));
 }

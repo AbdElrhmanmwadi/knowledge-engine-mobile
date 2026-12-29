@@ -128,7 +128,7 @@ class AuthRepository {
       );
       return await _persistTokens(json);
     } on AuthFailure catch (failure) {
-      if (failure.isNetworkError) {
+      if (!failure.isSessionRejected) {
         final accessToken = await _tokenStorage.readAccessToken();
         if (accessToken != null && accessToken.isNotEmpty) {
           return AuthTokens(

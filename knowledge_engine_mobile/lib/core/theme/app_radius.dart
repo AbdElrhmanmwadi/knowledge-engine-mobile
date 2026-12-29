@@ -1,8 +1,16 @@
-import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:flutter/widgets.dart';
 
-class AppRadius {
-  static double get sm => 8.r;
-  static double get md => 12.r;
-  static double get lg => 16.r;
-  static double get xl => 20.r;
+/// Corner radii. Buttons are pills and need none.
+abstract final class AppRadius {
+  static const double md = 16;
+  static const double lg = 24;
+  static const double xl = 32;
+
+  static const BorderRadius control = BorderRadius.all(Radius.circular(md));
+  static const BorderRadius card = BorderRadius.all(Radius.circular(lg));
+
+  /// Content that rises over the green field.
+  static const BorderRadius sheet = BorderRadius.vertical(
+    top: Radius.circular(xl),
+  );
 }

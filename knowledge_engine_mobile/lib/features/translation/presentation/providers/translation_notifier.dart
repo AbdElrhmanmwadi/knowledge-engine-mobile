@@ -1,6 +1,8 @@
 import 'dart:async';
 import 'dart:io';
+import 'dart:typed_data';
 
+import 'package:file_picker/file_picker.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:open_filex/open_filex.dart';
 import 'package:path/path.dart' as p;
@@ -85,16 +87,6 @@ class TranslationState {
 
   bool get hasVisibleStatusCard =>
       createdJobResponse != null || jobStatusResponse != null;
-
-  String? get activeLoadingMessage {
-    if (isCreatingJob) {
-      return 'Creating translation job...';
-    }
-    if (isCheckingStatus) {
-      return 'Refreshing translation job status...';
-    }
-    return null;
-  }
 
   static const Object _unset = Object();
 
@@ -273,14 +265,14 @@ class TranslationNotifier extends AsyncNotifier<TranslationState> {
 
     if (fileId.isEmpty) {
       _updateState(currentState.copyWith(
-        fileIdError: 'Enter a file ID before creating a translation job.',
+        fileIdError: 'Choose a file first.',
       ));
       return;
     }
 
     if (currentState.sourceLang == currentState.targetLang) {
       _updateState(currentState.copyWith(
-        creationError: 'Choose different source and target languages.',
+        creationError: 'Choose two different languages.',
       ));
       return;
     }
@@ -316,17 +308,16 @@ class TranslationNotifier extends AsyncNotifier<TranslationState> {
         jobStatusResponse: bootstrapStatus,
         statusError: null,
         lastRefreshTime: null,
+        // Follow a new job until it finishes; the user can switch this off.
+        autoRefreshEnabled: true,
       ));
-
-      if (_currentState.autoRefreshEnabled) {
-        _startAutoRefresh(response.jobId);
-      }
+      _startAutoRefresh(response.jobId);
     } catch (error) {
       _updateState(_currentState.copyWith(
         isCreatingJob: false,
         creationError: UserFriendlyError.message(
           error,
-          fallback: 'Couldn’t create the translation request. Please try again.',
+          fallback: 'The translation could not be started. Please try again.',
         ),
       ));
     }
@@ -338,7 +329,7 @@ class TranslationNotifier extends AsyncNotifier<TranslationState> {
 
     if (jobId == null || jobId.isEmpty) {
       _updateState(currentState.copyWith(
-        jobStatusIdError: 'Enter a job ID or create a translation job first.',
+        jobStatusIdError: 'Enter a translation number.',
       ));
       return;
     }
@@ -377,7 +368,7 @@ class TranslationNotifier extends AsyncNotifier<TranslationState> {
     final jobId = _currentState.resolvedJobId;
     if (jobId == null || jobId.isEmpty) {
       _updateState(_currentState.copyWith(
-        statusError: 'Create a job or enter a job ID before enabling auto-refresh.',
+        statusError: 'Start a translation first.',
         autoRefreshEnabled: false,
       ));
       return;
@@ -428,7 +419,7 @@ class TranslationNotifier extends AsyncNotifier<TranslationState> {
     final status = job?.status ?? currentState.createdJobResponse?.status;
     if (status == null || status.toLowerCase() != JobStatus.completed) {
       _updateState(currentState.copyWith(
-        downloadError: 'Translation job is not completed yet.',
+        downloadError: 'The translation is not finished yet.',
       ));
       return null;
     }
@@ -437,7 +428,7 @@ class TranslationNotifier extends AsyncNotifier<TranslationState> {
     final jobId = jobIdString == null ? null : int.tryParse(jobIdString);
     if (jobId == null || jobId <= 0) {
       _updateState(currentState.copyWith(
-        downloadError: 'Invalid job ID for download.',
+        downloadError: 'The translation number is not valid.',
       ));
       return null;
     }
@@ -472,8 +463,16 @@ class TranslationNotifier extends AsyncNotifier<TranslationState> {
         lastDownloadedPath: outPath,
       ));
 
-      await OpenFilex.open(outPath);
-      return outPath;
+      final opened = await OpenFilex.open(outPath);
+      if (opened.type == ResultType.done) {
+        return outPath;
+      }
+      // Without an app for this file type the copy would stay in the app's own
+      // folder, where nobody can reach it: let the reader choose a place.
+      return await FilePicker.saveFile(
+        fileName: safeName,
+        bytes: Uint8List.fromList(download.bytes),
+      );
     } catch (e) {
       _updateState(_currentState.copyWith(
         isDownloading: false,
@@ -527,7 +526,7 @@ class TranslationNotifier extends AsyncNotifier<TranslationState> {
           isCheckingStatus: false,
           statusError: UserFriendlyError.message(
             error,
-            fallback: 'Auto-refresh stopped due to an error. Try again.',
+            fallback: 'Couldn’t refresh the status. Please try again.',
           ),
           autoRefreshEnabled: false,
         ));
